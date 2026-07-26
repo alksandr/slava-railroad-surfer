@@ -79,8 +79,13 @@ function buildWheel(
 ) {
   const wheel = new THREE.Group();
   wheel.name = 'wheel';
-  wheel.position.set(side * 0.84, 0.31, z);
+  // The wheel is rolled onto its axle by rotating +90 about Z, which maps the group's local
+  // +Y onto world -X. Every outboard offset below is therefore NEGATED by `side`: writing
+  // `side * offset` pushed both alloy faces toward the car's centreline, where the tyre hid
+  // them from every camera outside the car.
+  wheel.position.set(side * 0.86, 0.31, z);
   wheel.rotation.z = Math.PI / 2;
+  const outboard = -side;
   parent.add(wheel);
 
   const tyre = part(wheel, 'tyre', new THREE.Mesh(
@@ -91,7 +96,7 @@ function buildWheel(
 
   const face = part(wheel, 'alloy-face', new THREE.Mesh(
     geo('car:alloy', () => new THREE.CylinderGeometry(0.185, 0.185, 0.06, 20)), mats.alloy));
-  face.position.y = side * 0.055;
+  face.position.y = outboard * 0.055;
 
   const spokeGeo = geo('car:spoke', () => new THREE.BoxGeometry(0.055, 0.05, 0.15));
   const spokes = new THREE.InstancedMesh(spokeGeo, mats.alloy, 5);
@@ -100,7 +105,7 @@ function buildWheel(
   for (let i = 0; i < 5; i++) {
     const a = (i / 5) * Math.PI * 2;
     matrix.compose(
-      new THREE.Vector3(Math.cos(a) * 0.105, side * 0.06, Math.sin(a) * 0.105),
+      new THREE.Vector3(Math.cos(a) * 0.105, outboard * 0.06, Math.sin(a) * 0.105),
       new THREE.Quaternion().setFromEuler(new THREE.Euler(0, -a, 0)),
       new THREE.Vector3(1, 1, 1),
     );
@@ -112,7 +117,7 @@ function buildWheel(
 
   const caliper = part(wheel, 'brake-caliper', new THREE.Mesh(
     geo('car:caliper', () => new THREE.BoxGeometry(0.05, 0.09, 0.11)), mats.caliper));
-  caliper.position.set(-0.13, side * 0.02, 0.02);
+  caliper.position.set(-0.13, outboard * 0.02, 0.02);
   return wheel;
 }
 
@@ -135,7 +140,11 @@ export function createCarModel(): THREE.Group {
   // greenhouse as a separate volume stacked on a slab reads as a canopy on a pickup; a car
   // silhouette is a single continuous surface that rises into the roof and falls at both
   // ends. Glass is then inset into that surface as panels, not modelled as its own box.
-  const BODY_DEPTH = 1.72;
+  // Narrower than the collision box on purpose: the wheels have to stand PROUD of the
+  // flanks or the car reads as a slab. At depth 1.72 the bevelled half-width was 0.94 and
+  // the tread's outer face 0.925, so every wheel sat inside the body and rendered as a
+  // black sliver under the sill. 1.62 puts the flank at 0.89 against a 0.945 tread.
+  const BODY_DEPTH = 1.62;
   const BODY_BEVEL = 0.08;
   const shell = part(root, 'body-shell', new THREE.Mesh(bodyProfile('shell', [
     [1.88, 0.34],            // nose, low
@@ -149,8 +158,20 @@ export function createCarModel(): THREE.Group {
     [-1.82, 1.16],           // tail shoulder
     [-1.88, 0.96],
     [-1.88, 0.42],           // tail, low
-    [-1.40, 0.30],           // underside
-    [1.40, 0.30],
+    // Underside, running nose-ward. The two notches are the wheel arches: without them the
+    // sill line crosses y=0.30 straight over wheels whose crowns reach 0.62, burying them.
+    // The bevel eats 0.08 off every edge, so each crown is authored 0.08 higher than the
+    // clearance it needs to end up with.
+    [-1.78, 0.30],
+    [-1.74, 0.66],           // rear arch, trailing edge
+    [-1.32, 0.80],           // crown over the rear wheel
+    [-0.90, 0.66],
+    [-0.86, 0.30],           // back down to the rocker
+    [0.82, 0.30],            // sill between the axles
+    [0.86, 0.66],            // front arch, trailing edge
+    [1.28, 0.80],            // crown over the front wheel
+    [1.70, 0.66],
+    [1.74, 0.30],
   ], BODY_DEPTH, BODY_BEVEL), paintMat));
   shell.position.y = 1.00;   // profile is centred by the builder; lift it back onto y=0
 
@@ -160,9 +181,15 @@ export function createCarModel(): THREE.Group {
   greenhouse.name = 'greenhouse';
   root.add(greenhouse);
 
+  // The screen spans exactly the profile's rake segment, cowl [0.94, 1.14] to roof start
+  // [0.40, 1.64] — length 0.735 along the rake, midpoint (0.67, 1.39). Sized at 0.86 it ran
+  // to z=1.04 and overhung the bonnet, reading as a plate laid on the nose.
   const windscreen = part(greenhouse, 'windscreen', new THREE.Mesh(
-    geo('car:windscreen', () => new THREE.BoxGeometry(1.56, 0.86, 0.05)), glassMat));
-  windscreen.position.set(0, 1.434, 0.711);
+    geo('car:windscreen', () => new THREE.BoxGeometry(1.42, 0.735, 0.04)), glassMat));
+  // Seated along the screen's own rake normal (0, sin 0.824, cos 0.824). BODY_BEVEL pushes
+  // the shell surface 0.08 proud of the nominal profile line, so glass placed on that line
+  // ends up under the paint; 0.092 clears the bevel without floating off the body.
+  windscreen.position.set(0, 1.39 + 0.733 * 0.092, 0.67 + 0.680 * 0.092);
   windscreen.rotation.x = -0.824;
 
   const rearScreen = part(greenhouse, 'rear-screen', new THREE.Mesh(
@@ -171,17 +198,20 @@ export function createCarModel(): THREE.Group {
   rearScreen.rotation.x = -2.00;
 
   for (const side of [-1, 1] as const) {
+    // Kept clear of the A-pillar: at 0.42 tall and 0.86 long this panel reached y=1.61 and
+    // z=0.59, where the cabin rake has already fallen to 1.587, so its front corner stood
+    // proud of the paint as a glass fin.
     const front = part(greenhouse, 'side-window', new THREE.Mesh(
-      geo('car:sideWindowF', () => new THREE.BoxGeometry(0.05, 0.42, 0.86)), glassMat));
-    front.position.set(side * 0.945, 1.40, 0.16);
+      geo('car:sideWindowF', () => new THREE.BoxGeometry(0.05, 0.36, 0.78)), glassMat));
+    front.position.set(side * 0.878, 1.35, 0.10);
     const rear = part(greenhouse, 'side-window', new THREE.Mesh(
       geo('car:sideWindowR', () => new THREE.BoxGeometry(0.05, 0.38, 0.66)), glassMat));
-    rear.position.set(side * 0.945, 1.42, -0.74);
+    rear.position.set(side * 0.878, 1.42, -0.74);
   }
 
   // -- front end (photographed): bumper, grille, twin round lamps, fog lamps
   const frontBumper = part(root, 'front-bumper', new THREE.Mesh(
-    geo('car:frontBumper', () => new THREE.BoxGeometry(1.84, 0.50, 0.30)), paintMat));
+    geo('car:frontBumper', () => new THREE.BoxGeometry(1.72, 0.50, 0.30)), paintMat));
   frontBumper.position.set(0, 0.52, HALF_L - 0.17);
 
   const grille = part(root, 'grille', new THREE.Mesh(
@@ -237,7 +267,7 @@ export function createCarModel(): THREE.Group {
 
   // -- rear end (INFERRED — this is the face the player actually looks at)
   const rearBumper = part(root, 'rear-bumper', new THREE.Mesh(
-    geo('car:rearBumper', () => new THREE.BoxGeometry(1.80, 0.46, 0.26)), paintMat));
+    geo('car:rearBumper', () => new THREE.BoxGeometry(1.68, 0.46, 0.26)), paintMat));
   rearBumper.position.set(0, 0.54, -HALF_L + 0.15);
 
   for (const side of [-1, 1] as const) {
@@ -255,39 +285,45 @@ export function createCarModel(): THREE.Group {
   plateRecess.position.set(0, 0.66, -HALF_L + 0.03);
 
   // -- flank detail: rocker skirt, shoulder crease, door shut lines, handles, mirrors
+  // Applied detail rides the flank at 0.89 (BODY_DEPTH/2 + BODY_BEVEL). Each part is seated
+  // so its inboard face is INSIDE that plane and only its proud face shows; anything placed
+  // at or beyond 0.89 becomes a slab hanging in space next to the car.
+  const FLANK = 0.89;
   for (const side of [-1, 1] as const) {
     const skirt = part(root, 'rocker-skirt', new THREE.Mesh(
       geo('car:skirt', () => new THREE.BoxGeometry(0.06, 0.13, 2.30)), paintMat));
-    skirt.position.set(side * 0.92, 0.34, -0.05);
+    skirt.position.set(side * (FLANK - 0.015), 0.34, -0.05);
 
     const crease = part(root, 'shoulder-crease', new THREE.Mesh(
       geo('car:crease', () => new THREE.BoxGeometry(0.03, 0.035, 3.10)), paintMat));
-    crease.position.set(side * 0.945, 0.94, -0.10);
+    crease.position.set(side * (FLANK - 0.005), 0.94, -0.10);
 
     for (const z of [0.62, -0.52]) {
       const shut = part(root, 'door-shut-line', new THREE.Mesh(
         geo('car:shutLine', () => new THREE.BoxGeometry(0.012, 0.66, 0.012)), darkTrimMat));
-      shut.position.set(side * 0.95, 0.80, z);
+      shut.position.set(side * FLANK, 0.80, z);
 
       const handle = part(root, 'door-handle', new THREE.Mesh(
         geo('car:handle', () => new THREE.BoxGeometry(0.04, 0.045, 0.16)), chromeMat));
-      handle.position.set(side * 0.965, 1.02, z - 0.28);
+      handle.position.set(side * (FLANK + 0.008), 1.02, z - 0.28);
     }
 
     const windowBead = part(root, 'window-bead', new THREE.Mesh(
       geo('car:bead', () => new THREE.BoxGeometry(0.02, 0.022, 1.90)), chromeMat));
-    windowBead.position.set(side * 0.952, 1.18, -0.28);
+    windowBead.position.set(side * FLANK, 1.18, -0.28);
 
     const pillar = part(root, 'b-pillar', new THREE.Mesh(
       geo('car:pillar', () => new THREE.BoxGeometry(0.03, 0.52, 0.10)), darkTrimMat));
-    pillar.position.set(side * 0.952, 1.42, -0.32);
+    pillar.position.set(side * (FLANK - 0.004), 1.42, -0.32);
 
+    // The mirror hangs off the A-pillar at window-base height. At y=1.22/z=0.86 it sat
+    // ABOVE the cowl (the profile tops out near 1.21 there) and floated over the bonnet.
     const mirrorArm = part(root, 'mirror-arm', new THREE.Mesh(
       geo('car:mirrorArm', () => new THREE.BoxGeometry(0.06, 0.05, 0.06)), darkTrimMat));
-    mirrorArm.position.set(side * 0.93, 1.22, 0.86);
+    mirrorArm.position.set(side * (FLANK - 0.02), 1.06, 0.70);
     const mirror = part(root, 'door-mirror', new THREE.Mesh(
       geo('car:mirror', () => new THREE.BoxGeometry(0.08, 0.10, 0.16)), paintMat));
-    mirror.position.set(side * 0.955, 1.22, 0.86);
+    mirror.position.set(side * (FLANK + 0.015), 1.06, 0.70);
   }
 
   // -- wheels

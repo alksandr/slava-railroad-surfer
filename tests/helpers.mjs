@@ -54,8 +54,12 @@ export async function vec(x, y, z) {
 export async function assertFrontmost(model, name, from, message, minExposure = 0.25) {
   const THREE = await import('three');
   model.updateMatrixWorld(true);
-  const target = named(model, name)[0];
-  assert.ok(target, `${name} does not exist at all`);
+  // `name` may be a picker when a model has several same-named parts and only one of them
+  // faces the camera — asking whether the LEFT wheel is visible from the right measures the
+  // right wheel's occlusion, not a defect.
+  const target = typeof name === 'function' ? name(model) : named(model, name)[0];
+  const label = typeof name === 'function' ? (message ?? 'selected part') : name;
+  assert.ok(target, `${label} does not exist at all`);
 
   const direction = from.clone().normalize();
   const radius = new THREE.Box3().setFromObject(model).getBoundingSphere(new THREE.Sphere()).radius;
@@ -89,11 +93,11 @@ export async function assertFrontmost(model, name, from, message, minExposure = 
       if (isTarget(all[0].object)) exposed++;
     }
   }
-  assert.ok(touching > 0, `${name}: no ray reached it from ${JSON.stringify(from.toArray?.() ?? from)}`);
+  assert.ok(touching > 0, `${label}: no ray reached it from ${JSON.stringify(from.toArray?.() ?? from)}`);
   const exposure = exposed / touching;
   assert.ok(
     exposure >= minExposure,
-    `${message ?? name} is buried: only ${(exposure * 100).toFixed(0)}% of its front surface is ` +
+    `${message ?? label} is buried: only ${(exposure * 100).toFixed(0)}% of its front surface is ` +
       `visible from ${JSON.stringify(from.toArray?.() ?? from)} (need ${(minExposure * 100).toFixed(0)}%)`,
   );
 }

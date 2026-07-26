@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { Materials, geo } from '../render/Materials';
 import { createCarModel } from './CarModel';
+import { createVanModel } from './VanModel';
 import { createTrainCarModel } from './TrainModel';
 
 export type DodgeAction = 'lane' | 'jump' | 'roll' | 'jumpOrLane' | 'rollOrLane';
@@ -64,9 +65,12 @@ function trainCar(color: number, key: string, length: number, oncoming = false):
 }
 
 function roadVehicle(kind: 'car' | 'van'): THREE.Object3D {
-  // The car is reference-matched (artifacts/img2threejs-batch3/city-car); the van still
-  // uses the original generic builder until its own batch-3 pass lands.
+  // Both road vehicles are reference-matched now: the car from
+  // artifacts/img2threejs-batch3/city-car, the van from .../delivery-van. The generic
+  // builder below is dead for these two kinds and kept only as the shape the pooling and
+  // collision code was originally written against.
   if (kind === 'car') return createCarModel();
+  if (kind === 'van') return createVanModel();
 
   const g = new THREE.Group();
   const isVan = kind === 'van';

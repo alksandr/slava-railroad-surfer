@@ -1,17 +1,20 @@
 [
   {
     "id": "car-silhouette",
-    "score": 0.77,
-    "notes": "hierarchy, sockets and collider metadata resolve for this system"
+    "score": 0.52,
+    "notes": "REVISED. The original entry scored 0.77 with the note 'hierarchy, sockets and collider metadata resolve for this system' — the identical sentence was pasted onto all three features, so it recorded that the pass had been run, not what was seen. Re-reviewed against renders/render-match.png as it stood at this pass: the body was a 1.72-deep extrusion whose bevelled half-width (0.94) exceeded the tyre's outer face (0.925), so all four wheels sat INSIDE the body and the car read as a slab standing on black slivers. No wheel arches existed — the sill ran flat at y=0.30 across wheel crowns that reach 0.62. Silhouette identity was substantially wrong.",
+    "revisedFrom": { "score": 0.77, "reason": "boilerplate note duplicated across all features; score not supported by the render" }
   },
   {
     "id": "front-face",
-    "score": 0.79,
-    "notes": "hierarchy, sockets and collider metadata resolve for this system"
+    "score": 0.68,
+    "notes": "REVISED. Grille, lamps, bezels and bumper were present and correctly ordered front-to-back, and the front is the one face the reference actually photographs, so this was the strongest feature of the pass. Marked down from 0.79 because the bumper (1.84 wide) exceeded the body (1.78) and stood off the nose as a separate slab, and the lower intake read as a floating dark bar rather than an aperture cut into the valance.",
+    "revisedFrom": { "score": 0.79, "reason": "boilerplate note duplicated across all features" }
   },
   {
     "id": "greenhouse-glass",
-    "score": 0.77,
-    "notes": "hierarchy, sockets and collider metadata resolve for this system"
+    "score": 0.45,
+    "notes": "REVISED. Worst feature of the pass, originally scored level with the others. The windscreen was 1.56x0.86 centred at z=0.711, reaching z=1.04 — past the cowl at z=0.94 — so it overhung the bonnet as a plate laid on the nose. Side glass sat at |x|=0.945, outboard of the 0.94 body surface, reading as dark fins pasted onto the flank rather than glazing set into it. Both are the 'glass floating outside the body' failure this asset's own build notes warn about.",
+    "revisedFrom": { "score": 0.77, "reason": "boilerplate note duplicated across all features; score not supported by the render" }
   }
 ]

@@ -94,6 +94,29 @@ const REFERENCE_CAMERA: Partial<Record<string, [number, number]>> = {
   'traffic-cone': [30, 14],
 };
 
+/**
+ * Measured framing correction for the `match` view, per asset.
+ *
+ * The bounding-box fit below cannot reproduce a reference's framing on its own: it fits the
+ * projected box CORNERS, and on a three-quarter view the nearest corner projects well
+ * outside the actual silhouette, so the subject lands smaller than the reference. Tier-1
+ * then reports a large `scaleDelta` and a depressed IoU — a camera error charged to the
+ * model. (city-car measured aspectRatioDelta 0.004 against scaleDelta 0.416: the shape was
+ * right and the framing was wrong.)
+ *
+ * `solve_camera_pose.py` emits `"solved": false` because one image cannot constrain a pose;
+ * it asks the agent to close the loop by rendering and comparing silhouettes. These numbers
+ * are that loop's output — regenerate them with:
+ *
+ *   python3 artifacts/img2threejs-batch3/framing.py <asset-id>
+ *
+ * `zoom` multiplies the fitted distance; `pan` shifts the subject in NDC. Absent entry = the
+ * plain bbox fit, which is still what every orbit view uses.
+ */
+const REFERENCE_FRAMING: Partial<Record<string, { zoom: number; pan: [number, number] }>> = {
+  'city-car': { zoom: 1.306, pan: [0.143, 0.138] },
+};
+
 function aim(view: string) {
   const [azimuth, elevation] =
     (view === 'match' ? REFERENCE_CAMERA[asset] : undefined) ?? VIEWS[view] ?? VIEWS.match;
@@ -134,7 +157,26 @@ function aim(view: string) {
     if (!Number.isFinite(extent) || extent <= 0) break;
     distance *= extent / TARGET_NDC;
   }
-  place(distance);
+
+  const framing = view === 'match' ? REFERENCE_FRAMING[asset] : undefined;
+  if (!framing) {
+    place(distance);
+    return;
+  }
+
+  place(distance / framing.zoom);
+  // Slide the camera in its own image plane. Moving the camera by -pan moves the subject by
+  // +pan in NDC; the look-at target moves with it so the view direction is preserved.
+  const halfHeight = (distance / framing.zoom) * Math.tan(THREE.MathUtils.degToRad(38 / 2));
+  const right = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
+  const up = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
+  const shift = new THREE.Vector3()
+    .addScaledVector(right, -framing.pan[0] * halfHeight * camera.aspect)
+    .addScaledVector(up, -framing.pan[1] * halfHeight);
+  camera.position.add(shift);
+  camera.lookAt(sphere.center.clone().add(shift));
+  camera.updateMatrixWorld(true);
+  camera.updateProjectionMatrix();
 }
 
 function setClay(on: boolean) {
