@@ -1,0 +1,3019 @@
+{
+  "targetName": "Traffic Cone",
+  "targetId": "traffic-cone",
+  "schemaVersion": "2.1",
+  "terminologyProfile": {
+    "domain": "real-time procedural Three.js asset",
+    "geometryTerms": [
+      "silhouette",
+      "topology",
+      "primitive",
+      "bevel",
+      "chamfer",
+      "taper",
+      "bend",
+      "boolean cut",
+      "edge loop",
+      "surface normal",
+      "displacement"
+    ],
+    "materialTerms": [
+      "albedo",
+      "baseColor",
+      "roughness",
+      "metalness",
+      "normal map",
+      "bump map",
+      "ambient occlusion",
+      "cavity dirt",
+      "edge wear",
+      "clearcoat"
+    ],
+    "lightingTerms": [
+      "key light",
+      "fill light",
+      "rim light",
+      "HDRI/environment reflection",
+      "contact shadow"
+    ],
+    "descriptionRule": "Use measurable 3D graphics terms. Avoid vague words unless they are paired with concrete geometry/material/shader parameters."
+  },
+  "sourceImage": "assets/img2threejs/traffic-cone.png",
+  "referenceCamera": {
+    "solved": false,
+    "fovDegrees": 40.0,
+    "aspect": 1.0,
+    "orientation": {
+      "yaw": 0.0,
+      "pitch": 0.0,
+      "roll": 0.0
+    },
+    "positionHint": [
+      0.0,
+      0.0,
+      3.0
+    ],
+    "note": "For likeness work, solve the reference camera (forge/stage1_intake/solve_camera_pose.py) so the review render aligns with the photo and the reference can be projected. Confirm by overlay review."
+  },
+  "suitability": "pass",
+  "scores": {
+    "object_isolation": 0,
+    "silhouette_readability": 0,
+    "depth_inference": 0,
+    "primitive_decomposition": 0,
+    "material_procedurality": 0,
+    "occlusion_risk": 0,
+    "interaction_fit": 0
+  },
+  "preSpecAssessment": {
+    "objectClass": {
+      "primaryType": "traffic delineator cone",
+      "primaryDomain": "object",
+      "formLanguage": [
+        "continuous revolved taper",
+        "open hollow apex",
+        "conforming reflective sleeve",
+        "chevron-ribbed base slab"
+      ],
+      "structureKind": [
+        "single revolved body on a slab",
+        "rotationally symmetric about the vertical axis"
+      ],
+      "motionPotential": [
+        "topple and roll when struck",
+        "shatter into fragments under the dash boost"
+      ],
+      "materialFamilies": [
+        "moulded PVC",
+        "retroreflective sheeting",
+        "base rubber"
+      ],
+      "notes": "Orange moulded cone with a single wide off-white reflective sleeve on the upper taper, an OPEN hollow apex ringed by a moulded rim, a raised step ring around the lower cone, and a square dark rubber base carrying radiating chevron grip ribs, joined by a soft fillet."
+    },
+    "complexity": {
+      "tier": "moderate",
+      "scores": {
+        "silhouetteComplexity": 1,
+        "componentCount": 1,
+        "hierarchyDepth": 1,
+        "repetitionDensity": 1,
+        "materialLayerCount": 1,
+        "localDetailDensity": 1,
+        "occlusionRisk": 1,
+        "actionReadinessNeed": 2
+      },
+      "estimatedCounts": {
+        "macroComponents": 2,
+        "mesoComponents": 3,
+        "microFeatureGroups": 1,
+        "materialLayers": 3,
+        "repetitionSystems": 1
+      },
+      "reasoning": [
+        "A single revolved form; complexity is in the taper profile and the conforming band.",
+        "Rotational symmetry means the hidden side is genuinely known, unlike the vehicles.",
+        "Breakable in gameplay, so it needs fracture-ready grouping."
+      ]
+    },
+    "specDepthDecision": {
+      "requiredDepth": "moderate",
+      "minimumComponentLevels": [
+        "macro",
+        "meso"
+      ],
+      "needsRepetitionSystems": false,
+      "needsMaterialLocalOverrides": false,
+      "needsMultipleReviewViews": true,
+      "needsActionReadyHierarchy": true,
+      "rationale": "Choose simple/moderate/complex/ultra-complex from observed structure, not from a hardcoded domain."
+    },
+    "unknownsToResolveBeforeImplementation": [],
+    "detailInventory": {
+      "scanMethod": "grid-3x3 zone scan plus full-frame inspection",
+      "targetMinDetails": 6,
+      "note": "Enumerate every identity-defining small detail before authoring the spec. Each detail must map to a component.localFeatures entry or material.localOverrides entry, never prose only. Use forge/stage1_intake/build_detail_inventory.py to scan zones.",
+      "details": [
+        {
+          "id": "d-taper",
+          "kind": "contour",
+          "description": "continuous taper from a wide skirt to a rounded tip",
+          "region": {
+            "x": 0.2,
+            "y": 0.05,
+            "width": 0.6,
+            "height": 0.85,
+            "units": "normalized"
+          },
+          "scale": "macro",
+          "affects": "the cone's entire silhouette",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "taper-profile"
+          },
+          "evidenceRef": "zones/zone-r1c1.png",
+          "confidence": 0.96
+        },
+        {
+          "id": "d-band",
+          "kind": "decal",
+          "description": "wide off-white reflective sleeve around the upper cone",
+          "region": {
+            "x": 0.25,
+            "y": 0.28,
+            "width": 0.5,
+            "height": 0.2,
+            "units": "normalized"
+          },
+          "scale": "macro",
+          "affects": "the defining two-tone marking",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "band-retro"
+          },
+          "evidenceRef": "zones/zone-r1c1.png",
+          "confidence": 0.95
+        },
+        {
+          "id": "d-base",
+          "kind": "contour",
+          "description": "square dark rubber slab the cone stands on",
+          "region": {
+            "x": 0.1,
+            "y": 0.75,
+            "width": 0.8,
+            "height": 0.2,
+            "units": "normalized"
+          },
+          "scale": "macro",
+          "affects": "footprint and stability read",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "base-chamfer"
+          },
+          "evidenceRef": "zones/zone-r2c1.png",
+          "confidence": 0.93
+        },
+        {
+          "id": "d-fillet",
+          "kind": "bevel",
+          "description": "soft fillet where the cone flares into the slab",
+          "region": {
+            "x": 0.2,
+            "y": 0.68,
+            "width": 0.6,
+            "height": 0.14,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "stops the cone looking stuck onto a plate",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "base-fillet"
+          },
+          "evidenceRef": "zones/zone-r2c1.png",
+          "confidence": 0.88
+        },
+        {
+          "id": "d-tip",
+          "kind": "hole",
+          "description": "the apex is an open bore ringed by a moulded rim",
+          "region": {
+            "x": 0.44,
+            "y": 0.05,
+            "width": 0.14,
+            "height": 0.08,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "reads as a hollow moulding rather than a solid cone",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "tip-bore"
+          },
+          "evidenceRef": "zones/zone-r0c1.png",
+          "confidence": 0.92
+        },
+        {
+          "id": "d-stepring",
+          "kind": "ridge",
+          "description": "raised ring moulded around the lower cone",
+          "region": {
+            "x": 0.3,
+            "y": 0.55,
+            "width": 0.42,
+            "height": 0.08,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "breaks the long taper",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "step-ring-shoulder"
+          },
+          "evidenceRef": "zones/zone-r1c1.png",
+          "confidence": 0.88
+        },
+        {
+          "id": "d-scuff",
+          "kind": "scratch",
+          "description": "pale scuffs and grime from site use",
+          "region": {
+            "x": 0.2,
+            "y": 0.2,
+            "width": 0.6,
+            "height": 0.6,
+            "units": "normalized"
+          },
+          "scale": "micro",
+          "affects": "keeps the plastic from reading as new CG",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "scuff-marks"
+          },
+          "evidenceRef": "zones/zone-r1c0.png",
+          "confidence": 0.78
+        },
+        {
+          "id": "d-grip",
+          "kind": "ridge",
+          "description": "chevron grip ribs radiating across the base slab",
+          "region": {
+            "x": 0.15,
+            "y": 0.62,
+            "width": 0.7,
+            "height": 0.26,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "base reads as moulded rubber, not a painted box",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "base-grip"
+          },
+          "evidenceRef": "zones/zone-r2c1.png",
+          "confidence": 0.9
+        }
+      ]
+    },
+    "anatomy": {
+      "applies": false,
+      "styleHeads": 0.0,
+      "proportions": {
+        "headUnit": 0.0,
+        "torso": 0.0,
+        "legs": 0.0,
+        "shoulderWidth": 0.0,
+        "hipWidth": 0.0
+      },
+      "pose": {
+        "type": "unassessed",
+        "jointAngles": {}
+      },
+      "faceLandmarks": {
+        "eyeLine": 0.0,
+        "eyeSpacing": 0.0,
+        "noseBase": 0.0,
+        "mouthLine": 0.0,
+        "hairline": 0.0
+      },
+      "features": [],
+      "confidence": 0.0,
+      "note": "Only meaningful when objectClass.primaryDomain is character or hybrid. Set applies=true and fill from forge/stage1_intake/extract_landmarks.py. See grimoire/character/reconstruction.md and grimoire/character/likeness_maximization.md."
+    },
+    "sourceImage": "assets/img2threejs/traffic-cone.png",
+    "approximations": [
+      "Only the near two faces of the base slab are visible; the chevron rib pattern is mirrored onto the far faces.",
+      "The underside of the base slab is not visible and is assumed flat.",
+      "Dimensions are dictated by OBSTACLES.cone (half [0.28, 0.34, 0.28]), not by the reference's own proportions."
+    ]
+  },
+  "qualityContract": {
+    "qualityBar": "moderate",
+    "definitionOfDone": [
+      "The rendered model matches the reference silhouette, primary proportions, visible component hierarchy, material response, and most recognizable local features for the selected fidelity tier."
+    ],
+    "minimumSpecDepth": {
+      "macroComponents": 2,
+      "mesoComponents": 3,
+      "microFeatureGroups": 2,
+      "materialLayers": 2,
+      "repetitionSystems": 0,
+      "reviewViewpoints": 3
+    },
+    "featureGroups": [
+      {
+        "id": "overall-silhouette",
+        "name": "Overall silhouette and proportions",
+        "required": true,
+        "qualityCriteria": [
+          "Bounding shape, dominant curves, negative spaces, and scale relationships are explicitly described."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "model reads as a generic placeholder instead of the reference object",
+          "major proportions are guessed without evidence"
+        ]
+      },
+      {
+        "id": "primary-structure",
+        "name": "Primary structure and hierarchy",
+        "required": true,
+        "qualityCriteria": [
+          "Major parts, joints, seams, contact points, and parent-child relationships are named before code generation."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "large visible parts are merged into one mesh",
+          "component hierarchy is too shallow for the observed complexity"
+        ]
+      },
+      {
+        "id": "attachment-joint-correctness",
+        "name": "Attachment and joint correctness",
+        "required": true,
+        "qualityCriteria": [
+          "Every visible child appendage, branch, limb, handle, connector, tube, cable, horn, wing, leg, or hinged part has an attachment contract with parent socket, localStart/localEnd, contact type, embed/overlap, and gap tolerance."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "child part root floats away from the parent",
+          "branch/limb/tube is centered in space instead of pivoting from its root",
+          "parent-child transform mixes world and local coordinates"
+        ]
+      },
+      {
+        "id": "surface-material-response",
+        "name": "Surface material response",
+        "required": true,
+        "qualityCriteria": [
+          "Albedo zones, roughness, normal/bump/displacement intent, cavity dirt, edge wear, and local overrides are specified where visible.",
+          "Important materials define independent albedo, roughness, height/normal, and AO responses instead of reusing one texture for unrelated PBR channels.",
+          "Surface response is decomposed into macro, meso, and micro frequency bands with scale and amplitude tied to object scale."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "surface looks like flat plastic",
+          "local material variation is missing or not tied to image evidence"
+        ]
+      },
+      {
+        "id": "reference-lookdev",
+        "name": "Reference color, material, and lighting response",
+        "required": true,
+        "qualityCriteria": [
+          "Material-pass names the reference-derived albedo palette, roughness variation, tactile normal/bump/displacement response, and local masks.",
+          "When a source image is available, run reference PBR extraction and require confidence >= 0.7 before treating maps as implementation-ready.",
+          "Lighting-pass names key/fill/rim or environment light, exposure, tone mapping, background, and contact shadow behavior.",
+          "Neutral, grazing-angle, and reference-matched renders prove that surface relief survives relighting and is not painted into albedo."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "model has acceptable shape but reads as flat shaded or plastic",
+          "colors are a generic average instead of reference-observed local color zones",
+          "lighting is evenly ambient and cannot reproduce the source value range"
+        ]
+      }
+    ],
+    "visualDeltaChecks": [
+      "silhouette and negative-space delta",
+      "component hierarchy depth delta",
+      "repetition density and distribution delta",
+      "material albedo/roughness/normal response delta",
+      "local feature placement and scale delta"
+    ],
+    "antiShallowSpecRules": [
+      "Do not proceed to code if qualityContract.qualityBar is unassessed.",
+      "Do not proceed to code if the spec only contains a root component for a moderate or complex object.",
+      "Do not proceed to code if required featureGroups are not represented by componentTree, materials, or repetitionSystems.",
+      "Do not proceed to code if visible local features are described only in prose and not attached to components/materials/evidenceRefs.",
+      "Do not proceed past structural-pass if attached child parts lack attachment.parentSocket, localStart, localEnd, embedDepth/overlap, and gapTolerance.",
+      "Do not pass material look-dev when albedo is reused as roughness, height, normal, or AO.",
+      "Do not pass material look-dev without macro, meso, and micro surface frequency bands for close-up materials.",
+      "Do not pass reference-fidelity material look-dev from a source image without usable referencePbr maps or an explicit documented limitation.",
+      "Do not patch a spec with extracted PBR maps when extraction confidence is below the target threshold unless the user explicitly accepts lower fidelity.",
+      "Do not place adjacent separate-geometry parts below 0.02 world-unit seam overlap (source: grimoire/build/geometry_patterns.md).",
+      "Do not satisfy raised or recessed relief, fasteners, or grip structure with a map alone when the feature affects form; use geometry or displacement (source: grimoire/build/geometry_patterns.md).",
+      "Adjacent components must overlap by at least 0.02 world units at shared seams (source: grimoire/build/geometry_patterns.md).",
+      "Raised or recessed relief and fasteners must be geometry, instanced micro-parts, or displacement; a map alone is an approximation (source: grimoire/build/geometry_patterns.md)."
+    ],
+    "mustNotDo": [
+      "Do not proceed to code if qualityContract.qualityBar is unassessed.",
+      "Do not proceed to code if the spec only contains a root component for a moderate or complex object.",
+      "Do not proceed to code if required featureGroups are not represented by componentTree, materials, or repetitionSystems.",
+      "Do not proceed to code if visible local features are described only in prose and not attached to components/materials/evidenceRefs.",
+      "Do not proceed past structural-pass if attached child parts lack attachment.parentSocket, localStart, localEnd, embedDepth/overlap, and gapTolerance.",
+      "Do not pass material look-dev when albedo is reused as roughness, height, normal, or AO.",
+      "Do not pass material look-dev without macro, meso, and micro surface frequency bands for close-up materials.",
+      "Do not pass reference-fidelity material look-dev from a source image without usable referencePbr maps or an explicit documented limitation.",
+      "Do not patch a spec with extracted PBR maps when extraction confidence is below the target threshold unless the user explicitly accepts lower fidelity.",
+      "Do not place adjacent separate-geometry parts below 0.02 world-unit seam overlap (source: grimoire/build/geometry_patterns.md).",
+      "Do not satisfy raised or recessed relief, fasteners, or grip structure with a map alone when the feature affects form; use geometry or displacement (source: grimoire/build/geometry_patterns.md).",
+      "Adjacent components must overlap by at least 0.02 world units at shared seams (source: grimoire/build/geometry_patterns.md).",
+      "Raised or recessed relief and fasteners must be geometry, instanced micro-parts, or displacement; a map alone is an approximation (source: grimoire/build/geometry_patterns.md)."
+    ]
+  },
+  "qualityTargets": {
+    "targetFidelity": 0.7,
+    "mustMatch": [
+      "macro silhouette and proportions",
+      "primary material albedo/roughness response",
+      "reference-derived PBR material response at or above 0.7 confidence when source pixels are usable",
+      "most recognizable local features"
+    ],
+    "niceToHave": [
+      "micro scratches, stains, chips, and dirt masks",
+      "secondary lighting match"
+    ],
+    "fpsTarget": 60,
+    "reviewViewpoints": [
+      "match",
+      "orbitLeft",
+      "orbitRear",
+      "orbitTop"
+    ],
+    "reviewViewpointDetail": [
+      {
+        "id": "match",
+        "description": "reference-matched three-quarter front",
+        "azimuth": 35,
+        "elevation": 15,
+        "purpose": "direct reference comparison"
+      },
+      {
+        "id": "orbitLeft",
+        "description": "orbited left profile",
+        "azimuth": -75,
+        "elevation": 12,
+        "purpose": "verify the form is volumetric, not a flat card"
+      },
+      {
+        "id": "orbitRear",
+        "description": "orbited rear three-quarter",
+        "azimuth": 160,
+        "elevation": 20,
+        "purpose": "expose the inferred rear, which the single reference never shows"
+      },
+      {
+        "id": "orbitTop",
+        "description": "raised three-quarter",
+        "azimuth": 35,
+        "elevation": 55,
+        "purpose": "check the roof, which the player sees when landing on it"
+      }
+    ]
+  },
+  "selfCorrectLoop": {
+    "enabled": true,
+    "visualAcceptance": {
+      "reviewer": "ai-vision",
+      "threshold": 0.7,
+      "comparisonArtifactRequired": true,
+      "layerScoresRequired": true,
+      "codePixelDiffIsAcceptanceAuthority": false,
+      "scoringRule": "AI vision must inspect a side-by-side reference/render sheet and score the current pass from 0 to 1. Pixel-diff code may assist diagnostics but cannot approve a pass.",
+      "requiredLayerScores": [
+        "silhouetteProportion",
+        "componentStructure",
+        "formDetail",
+        "materialSurface",
+        "lightingCamera"
+      ],
+      "featureReviewPolicy": {
+        "enabled": true,
+        "reviewUnit": "semantic-subsystem",
+        "maxCriticalFeaturesPerPass": 5,
+        "maxImportantFeaturesPerPass": 3,
+        "criticalDefaultThreshold": 0.8,
+        "importantAverageThreshold": 0.65,
+        "adaptiveEscalation": true,
+        "singleImagePairOnly": true,
+        "selectionRule": "Choose only the most visually salient, identity-defining, user-prioritized, or high-risk semantic systems. Group repeated parts instead of reviewing every mesh. AI vision scores every selected feature from the same full reference/render pair."
+      }
+    },
+    "reviewAfterPasses": [
+      "blockout",
+      "structural-pass",
+      "form-refinement",
+      "material-pass",
+      "surface-pass",
+      "lighting-pass",
+      "interaction-pass",
+      "optimization-pass"
+    ],
+    "allowedActions": [
+      "continue",
+      "refine-spec",
+      "refine-code",
+      "request-input",
+      "stop"
+    ],
+    "specRefineTriggers": [
+      "missing component",
+      "wrong primitive family",
+      "wrong proportions",
+      "material layer under-specified",
+      "local feature not traceable to viewEvidence",
+      "reference ambiguity discovered during implementation"
+    ],
+    "codeRefineTriggers": [
+      "spec is adequate but generated geometry/material does not match",
+      "browser render differs from reference",
+      "performance budget exceeded",
+      "lighting hides geometry or material response"
+    ],
+    "stopCriteria": [
+      "target fidelity reached or user accepts current approximation",
+      "remaining gaps require new reference images or manual art"
+    ],
+    "screenshotPolicy": {
+      "requiredForPasses": [
+        "blockout",
+        "structural-pass",
+        "form-refinement",
+        "material-pass",
+        "surface-pass",
+        "lighting-pass",
+        "interaction-pass"
+      ],
+      "preferredCapture": "in-app-browser-screenshot",
+      "fallbackCapture": "user-supplied-screenshot-path",
+      "minimumEvidence": "Each visual pass needs a reference image, rendered screenshot, side-by-side comparison sheet, AI vision score, layer scores, and critique before choosing continue.",
+      "reviewPairRule": "Compare the same camera/viewpoint whenever possible; do not judge a front reference against a random render angle.",
+      "acceptanceAuthority": "AI vision review of the comparison sheet. Code-generated pixel similarity is not sufficient evidence."
+    }
+  },
+  "featureReviewTargets": [
+    {
+      "id": "cone-taper",
+      "name": "Continuous taper with a rounded tip",
+      "tier": "critical",
+      "acceptanceCriteria": [
+        "the wall tapers smoothly from skirt to tip with no visible steps",
+        "the apex is rounded, and the taper holds up when orbited"
+      ],
+      "minScore": 0.75,
+      "failureModes": [
+        "stacked cylinders",
+        "sharp geometric point"
+      ],
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "reflective-band",
+      "name": "Single off-white reflective sleeve",
+      "tier": "critical",
+      "acceptanceCriteria": [
+        "exactly one wide pale band wraps the upper cone and conforms to the taper"
+      ],
+      "minScore": 0.75,
+      "failureModes": [
+        "band missing",
+        "band floats off the surface",
+        "more than one band"
+      ],
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "open-apex",
+      "name": "Open hollow apex",
+      "tier": "important",
+      "acceptanceCriteria": [
+        "the tip terminates in a visible rim around an open bore, not a solid point"
+      ],
+      "minScore": 0.6,
+      "failureModes": [
+        "solid rounded tip"
+      ],
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "base-slab",
+      "name": "Square dark base with a fillet",
+      "tier": "important",
+      "acceptanceCriteria": [
+        "a square dark slab under the cone, joined by a soft fillet rather than a hard step"
+      ],
+      "minScore": 0.65,
+      "failureModes": [
+        "no base",
+        "cone sits on a plain flat disc"
+      ],
+      "evidenceRefs": [
+        "full-object"
+      ]
+    }
+  ],
+  "sculptPipeline": {
+    "passGateMode": "locked-sequential",
+    "passOrder": [
+      "blockout",
+      "structural-pass",
+      "form-refinement",
+      "material-pass",
+      "surface-pass",
+      "lighting-pass",
+      "interaction-pass",
+      "optimization-pass"
+    ],
+    "currentPass": "blockout",
+    "completedPasses": [],
+    "lastCompletedPass": "",
+    "blockedReason": "blockout requires a browser screenshot and self-correction review before structural-pass unlocks",
+    "nextRequiredEvidence": [
+      "blockout browser render screenshot from your agent's browser/screenshot tool",
+      "side-by-side reference/render comparison sheet",
+      "AI vision score >= 0.7 with layer scores and mismatch critique",
+      "critical semantic feature scores from the same image pair meeting their individual thresholds",
+      "reviewHistory entry for blockout with action=continue"
+    ]
+  },
+  "lookDevTargets": {
+    "qualityPriority": "reference-fidelity",
+    "materialPass": {
+      "albedoPaletteRequired": true,
+      "roughnessVariationRequired": true,
+      "normalOrBumpRequired": true,
+      "localOverridesRequired": true,
+      "minimumTextureResolution": 1024,
+      "preferredTextureResolution": 2048,
+      "independentMapChannels": [
+        "albedo",
+        "roughness",
+        "height",
+        "normal",
+        "ambient-occlusion"
+      ],
+      "requiredSurfaceFrequencyBands": [
+        "macro",
+        "meso",
+        "micro"
+      ],
+      "geometryReliefRequiredWhenSilhouetteAffected": true,
+      "referencePbrExtraction": {
+        "requiredWhenSourceImagePresent": true,
+        "targetThreshold": 0.7,
+        "stopOnLowConfidence": true,
+        "script": "forge/stage1_intake/extract_pbr_evidence.py",
+        "acceptedLimitation": "single-image extraction is reference-derived inference, not exact photogrammetry"
+      },
+      "mustAvoid": [
+        "single flat albedo per material",
+        "uniform roughness",
+        "albedo texture reused as roughness/height/normal/AO",
+        "single-frequency random noise",
+        "plastic-looking smooth bark, stone, cloth, foliage, or aged material",
+        "local color/detail described only in prose without material masks",
+        "claiming exact PBR recovery when confidence is below the target threshold"
+      ]
+    },
+    "lightingPass": {
+      "requiredTerms": [
+        "key light",
+        "fill light",
+        "rim or environment light",
+        "exposure",
+        "tone mapping",
+        "background",
+        "contact shadow"
+      ],
+      "mustAvoid": [
+        "ambient-only lighting",
+        "flat value range",
+        "missing contact shadow",
+        "reference lighting copied without separating material readability"
+      ]
+    },
+    "screenshotReview": [
+      "Compare albedo palette and local color zones.",
+      "Compare roughness/normal/bump response under light.",
+      "Compare cavity dirt, edge wear, stains, moss, scratches, or other local masks.",
+      "Compare key/fill/rim structure, exposure, tone mapping, background, and contact shadows.",
+      "Capture a neutral-light render to verify material readability without reference lighting.",
+      "Capture a grazing-light close-up to expose flat normals, uniform roughness, tiling, and plastic highlights.",
+      "Capture a reference-matched render from the same camera framing as the source."
+    ]
+  },
+  "actionReadiness": {
+    "contract": "Every macro/meso component should be generated as a stable named Object3D pivot node with a mesh child, action metadata, optional sockets, collider proxy, and destruction metadata.",
+    "defaultRigType": "action-ready-static-rig",
+    "rootMotionNode": "root",
+    "requiredComponentFields": [
+      "id",
+      "parent",
+      "transform",
+      "attachment for child appendages, connectors, limbs, tubes, handles, legs, horns, wings, branches, or cables",
+      "actionProfile.animationRole",
+      "actionProfile.pivot",
+      "actionProfile.collider",
+      "actionProfile.destruction"
+    ],
+    "transformChannels": [
+      "translate",
+      "rotate",
+      "scale",
+      "bend",
+      "twist",
+      "detach",
+      "visibility",
+      "material-state"
+    ],
+    "authoringRules": [
+      "Do not collapse independently movable parts into one mesh.",
+      "Put transforms on component pivot groups, not only on raw meshes.",
+      "For attached child parts, put the pivot at the semantic root/socket and build visible geometry from localStart to localEnd.",
+      "Represent hinge, socket, detachable, and breakable intent even when no animation is implemented yet.",
+      "Use simplified collider proxies for runtime physics instead of visual mesh colliders by default."
+    ],
+    "destructionPolicy": {
+      "defaultBreakable": false,
+      "fractureGroupNaming": "Use stable semantic names such as body-shell, left-hinge, glass-panel, branch-segment.",
+      "debrisStrategy": "Prefer detachable component groups and a small number of procedural fragments over random mesh explosion."
+    }
+  },
+  "assumptions": [
+    "Only the near two faces of the base slab are visible; the chevron rib pattern is mirrored onto the far faces.",
+    "The underside of the base slab is not visible and is assumed flat.",
+    "Dimensions are dictated by OBSTACLES.cone (half [0.28, 0.34, 0.28]), not by the reference's own proportions."
+  ],
+  "coordinateFrame": {
+    "front": "camera-facing side in the reference image",
+    "up": "image up direction",
+    "scaleReference": "unit scale; adjust after first browser render"
+  },
+  "silhouette": {
+    "boundingShape": "",
+    "aspectRatios": [],
+    "symmetry": "",
+    "dominantCurves": [],
+    "negativeSpaces": [],
+    "landmarks": []
+  },
+  "viewEvidence": [
+    {
+      "id": "full-object",
+      "description": "three-quarter view of the cone",
+      "imageRegion": {
+        "x": 0.05,
+        "y": 0.03,
+        "width": 0.9,
+        "height": 0.94
+      },
+      "confidence": 0.95
+    },
+    {
+      "id": "zone-r0c1",
+      "description": "cone tip",
+      "imageRegion": {
+        "x": 0.33,
+        "y": 0.0,
+        "width": 0.34,
+        "height": 0.34
+      },
+      "confidence": 0.88
+    },
+    {
+      "id": "zone-r1c0",
+      "description": "left taper and scuffing",
+      "imageRegion": {
+        "x": 0.0,
+        "y": 0.33,
+        "width": 0.34,
+        "height": 0.34
+      },
+      "confidence": 0.84
+    },
+    {
+      "id": "zone-r1c1",
+      "description": "reflective band on the taper",
+      "imageRegion": {
+        "x": 0.33,
+        "y": 0.33,
+        "width": 0.34,
+        "height": 0.34
+      },
+      "confidence": 0.95
+    },
+    {
+      "id": "zone-r2c1",
+      "description": "base slab, fillet and grip",
+      "imageRegion": {
+        "x": 0.33,
+        "y": 0.67,
+        "width": 0.34,
+        "height": 0.34
+      },
+      "confidence": 0.9
+    }
+  ],
+  "componentTree": [
+    {
+      "id": "root",
+      "name": "Traffic Cone",
+      "level": "macro",
+      "role": "body",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "lathe",
+      "topologyClass": "continuous-sculpt",
+      "topologyRationale": "a moulded cone is one continuous revolved surface from base fillet to tip; a stack of cylinders would step the taper",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": null,
+      "attachment": null,
+      "dimensions": {
+        "width": 0.56,
+        "height": 0.68,
+        "depth": 0.56,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          0,
+          0.34,
+          0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(232, 92, 26, 1.0)",
+        "secondaryAlbedo": "rgba(168, 58, 12, 1.0)",
+        "materialClass": "plastic",
+        "materialClassConfidence": 0.92
+      },
+      "actionProfile": {
+        "animationRole": "root",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [
+          {
+            "id": "tip",
+            "localPosition": [
+              0,
+              0.68,
+              0
+            ],
+            "purpose": "cone apex"
+          },
+          {
+            "id": "groundContact",
+            "localPosition": [
+              0,
+              0,
+              0
+            ],
+            "purpose": "base contact plane"
+          }
+        ],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.56,
+            0.68,
+            0.56
+          ],
+          "isTrigger": false,
+          "notes": "mirrors OBSTACLES.cone half-extents; breakable — the dash boost smashes it"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "root",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "cone-plastic"
+        }
+      },
+      "material": "cone-plastic",
+      "materialLayers": [
+        "cone-plastic"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "taper-profile",
+          "description": "the wall tapers from a wide skirt to a small rounded tip",
+          "treatment": "base radius 0.13 to tip radius 0.022 over 0.62 m"
+        },
+        {
+          "id": "base-fillet",
+          "description": "the cone flares into the base slab with a soft fillet",
+          "treatment": "0.05 m fillet radius"
+        },
+        {
+          "id": "tip-aperture",
+          "description": "the apex is open — the moulding is hollow, with a visible rim and bore",
+          "treatment": "0.030 m outer rim, 0.018 m bore, wall 0.006 m"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    },
+    {
+      "id": "base-slab",
+      "name": "Base slab",
+      "level": "macro",
+      "role": "support",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "box",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "a separately moulded square slab the cone stands on, with its own chamfer and grip pattern",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": "root",
+      "attachment": {
+        "parentId": "root",
+        "parentSocket": "groundContact",
+        "localStart": [
+          0,
+          -0.34,
+          0
+        ],
+        "localEnd": [
+          0,
+          -0.28,
+          0
+        ],
+        "contactType": "moulded-continuous",
+        "embedDepth": 0.02,
+        "gapTolerance": 0.002,
+        "contactNormal": [
+          0,
+          1,
+          0
+        ]
+      },
+      "dimensions": {
+        "width": 0.56,
+        "height": 0.06,
+        "depth": 0.56,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          0,
+          -0.31,
+          0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(38, 38, 41, 1.0)",
+        "secondaryAlbedo": "rgba(60, 60, 64, 1.0)",
+        "materialClass": "rubber",
+        "materialClassConfidence": 0.9
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.56,
+            0.06,
+            0.56
+          ],
+          "isTrigger": false,
+          "notes": "axis-aligned proxy sized to the component bounding box"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "base-slab",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "cone-base"
+        }
+      },
+      "material": "cone-base",
+      "materialLayers": [
+        "cone-base"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "base-chamfer",
+          "description": "the slab edges are chamfered all round",
+          "treatment": "0.012 m chamfer"
+        },
+        {
+          "id": "base-grip",
+          "description": "chevron grip ribs radiate across the slab top face",
+          "treatment": "angled ribs at 0.035 m pitch, mirrored about each edge"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    },
+    {
+      "id": "reflective-band",
+      "name": "Reflective band",
+      "level": "meso",
+      "role": "rib",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "lathe",
+      "topologyClass": "conforming-shell",
+      "topologyRationale": "a sleeve wrapped around the cone, conforming to its taper rather than sitting flat",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": "root",
+      "attachment": {
+        "parentId": "root",
+        "parentSocket": "tip",
+        "localStart": [
+          0,
+          0.08,
+          0
+        ],
+        "localEnd": [
+          0,
+          0.21,
+          0
+        ],
+        "contactType": "moulded-continuous",
+        "embedDepth": 0.01,
+        "gapTolerance": 0.002,
+        "contactNormal": [
+          0,
+          1,
+          0
+        ],
+        "evidenceRefs": [
+          "zone-r1c1"
+        ]
+      },
+      "dimensions": {
+        "width": 0.36,
+        "height": 0.13,
+        "depth": 0.36,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          0,
+          0.14,
+          0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(238, 236, 230, 1.0)",
+        "secondaryAlbedo": "rgba(190, 188, 182, 1.0)",
+        "materialClass": "plastic",
+        "materialClassConfidence": 0.9
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.36,
+            0.13,
+            0.36
+          ],
+          "isTrigger": false,
+          "notes": "axis-aligned proxy sized to the component bounding box"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "reflective-band",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "cone-band"
+        }
+      },
+      "material": "cone-band",
+      "materialLayers": [
+        "cone-band"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "band-edges",
+          "description": "the sleeve's top and bottom edges stand very slightly proud",
+          "treatment": "0.002 m lip"
+        },
+        {
+          "id": "band-retro",
+          "description": "the sleeve is retroreflective and reads brighter than the plastic",
+          "treatment": "low roughness, high backscatter"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    },
+    {
+      "id": "tip-collar",
+      "name": "Open tip collar",
+      "level": "meso",
+      "role": "connector",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "lathe",
+      "topologyClass": "continuous-sculpt",
+      "topologyRationale": "the apex terminates in an open rim: a revolved lip around a bore, which is what makes it read as a hollow moulding",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": "root",
+      "attachment": {
+        "parentId": "root",
+        "parentSocket": "tip",
+        "localStart": [
+          0,
+          0.3,
+          0
+        ],
+        "localEnd": [
+          0,
+          0.35,
+          0
+        ],
+        "contactType": "moulded-continuous",
+        "embedDepth": 0.008,
+        "gapTolerance": 0.002,
+        "contactNormal": [
+          0,
+          1,
+          0
+        ],
+        "evidenceRefs": [
+          "zone-r0c1"
+        ]
+      },
+      "dimensions": {
+        "width": 0.06,
+        "height": 0.05,
+        "depth": 0.06,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          0,
+          0.33,
+          0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(168, 58, 12, 1.0)",
+        "secondaryAlbedo": "rgba(232, 92, 26, 1.0)",
+        "materialClass": "plastic",
+        "materialClassConfidence": 0.9
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.06,
+            0.05,
+            0.06
+          ],
+          "isTrigger": false,
+          "notes": "axis-aligned proxy sized to the component bounding box"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "tip-collar",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "cone-plastic"
+        }
+      },
+      "material": "cone-plastic",
+      "materialLayers": [
+        "cone-plastic"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "tip-bore",
+          "description": "an open bore runs down into the cone",
+          "treatment": "0.018 m radius aperture"
+        },
+        {
+          "id": "tip-rim-wear",
+          "description": "the rim is scuffed darker than the surrounding plastic",
+          "treatment": "albedo darkening at the lip"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    },
+    {
+      "id": "mid-step-ring",
+      "name": "Mid step ring",
+      "level": "meso",
+      "role": "rib",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "lathe",
+      "topologyClass": "continuous-sculpt",
+      "topologyRationale": "a raised ring moulded around the lower cone where the wall thickness steps",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": "root",
+      "attachment": {
+        "parentId": "root",
+        "parentSocket": "groundContact",
+        "localStart": [
+          0,
+          -0.13,
+          0
+        ],
+        "localEnd": [
+          0,
+          -0.07,
+          0
+        ],
+        "contactType": "moulded-continuous",
+        "embedDepth": 0.01,
+        "gapTolerance": 0.002,
+        "contactNormal": [
+          0,
+          1,
+          0
+        ],
+        "evidenceRefs": [
+          "zone-r1c1"
+        ]
+      },
+      "dimensions": {
+        "width": 0.24,
+        "height": 0.05,
+        "depth": 0.24,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          0,
+          -0.1,
+          0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(232, 92, 26, 1.0)",
+        "secondaryAlbedo": "rgba(168, 58, 12, 1.0)",
+        "materialClass": "plastic",
+        "materialClassConfidence": 0.88
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.24,
+            0.05,
+            0.24
+          ],
+          "isTrigger": false,
+          "notes": "axis-aligned proxy sized to the component bounding box"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "mid-step-ring",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "cone-plastic"
+        }
+      },
+      "material": "cone-plastic",
+      "materialLayers": [
+        "cone-plastic"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "step-ring-shoulder",
+          "description": "the ring stands proud of the taper with a soft shoulder",
+          "treatment": "0.008 m proud, 0.02 m fillet"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    },
+    {
+      "id": "skirt",
+      "name": "Base skirt",
+      "level": "meso",
+      "role": "rib",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "lathe",
+      "topologyClass": "continuous-sculpt",
+      "topologyRationale": "the flared foot of the cone where it meets the slab, a continuous curve not a step",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": "root",
+      "attachment": {
+        "parentId": "root",
+        "parentSocket": "groundContact",
+        "localStart": [
+          0,
+          -0.3,
+          0
+        ],
+        "localEnd": [
+          0,
+          -0.22,
+          0
+        ],
+        "contactType": "moulded-continuous",
+        "embedDepth": 0.015,
+        "gapTolerance": 0.002,
+        "contactNormal": [
+          0,
+          1,
+          0
+        ]
+      },
+      "dimensions": {
+        "width": 0.3,
+        "height": 0.08,
+        "depth": 0.3,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          0,
+          -0.26,
+          0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(232, 92, 26, 1.0)",
+        "secondaryAlbedo": "rgba(168, 58, 12, 1.0)",
+        "materialClass": "plastic",
+        "materialClassConfidence": 0.9
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.3,
+            0.08,
+            0.3
+          ],
+          "isTrigger": false,
+          "notes": "axis-aligned proxy sized to the component bounding box"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "skirt",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "cone-plastic"
+        }
+      },
+      "material": "cone-plastic",
+      "materialLayers": [
+        "cone-plastic"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "skirt-flare",
+          "description": "the wall flares out sharply into the slab",
+          "treatment": "radius growing 0.10 to 0.15 m over 0.08 m"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    },
+    {
+      "id": "wear-set",
+      "name": "Wear set",
+      "level": "micro",
+      "role": "socket",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "instanced-cluster",
+      "topologyClass": "surface-relief",
+      "topologyRationale": "scuffs and grime picked up from being knocked about on a worksite",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": "root",
+      "attachment": {
+        "parentId": "root",
+        "parentSocket": "groundContact",
+        "localStart": [
+          -0.28,
+          -0.34,
+          -0.28
+        ],
+        "localEnd": [
+          0.28,
+          0.34,
+          0.28
+        ],
+        "contactType": "engraved-groove",
+        "embedDepth": 0.002,
+        "gapTolerance": 0.002,
+        "contactNormal": [
+          0,
+          1,
+          0
+        ]
+      },
+      "dimensions": {
+        "width": 0.02,
+        "height": 0.02,
+        "depth": 0.002,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(200, 90, 40, 1.0)",
+        "secondaryAlbedo": "rgba(70, 60, 55, 1.0)",
+        "materialClass": "plastic",
+        "materialClassConfidence": 0.78
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.02,
+            0.02,
+            0.002
+          ],
+          "isTrigger": false,
+          "notes": "axis-aligned proxy sized to the component bounding box"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "wear-set",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "cone-plastic"
+        }
+      },
+      "material": "cone-plastic",
+      "materialLayers": [
+        "cone-plastic"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "scuff-marks",
+          "description": "pale scuffs where the cone has been scraped",
+          "treatment": "albedo lift along the taper"
+        },
+        {
+          "id": "base-grime",
+          "description": "dirt collected around the base fillet",
+          "treatment": "AO-correlated darkening"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    }
+  ],
+  "materials": [
+    {
+      "id": "cone-plastic",
+      "name": "Cone plastic",
+      "type": "standard",
+      "shaderModel": "MeshStandardMaterial / PBR approximation",
+      "baseColor": "#e85c1a",
+      "color": "#e85c1a",
+      "albedo": {
+        "dominant": "#F05416",
+        "secondary": [
+          "#FB7847",
+          "#E24C14",
+          "#CE4515"
+        ],
+        "samplingNotes": "Reference-derived from foreground pixels; de-lit to reduce baked shadows/highlights.",
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-plastic/cone-plastic_albedo.png",
+          "url": "cone-plastic_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "colorVariation": {
+        "palette": [
+          "#F05416",
+          "#FB7847",
+          "#E24C14",
+          "#CE4515",
+          "#F86631"
+        ],
+        "pattern": "reference-derived pixel palette",
+        "amplitude": 0.09,
+        "heightCorrelation": 0.42
+      },
+      "textureResolution": 1024,
+      "textureProjection": {
+        "mode": "uv",
+        "repeat": [
+          1.0,
+          1.0
+        ],
+        "anisotropy": 4,
+        "texelDensityIntent": "world-scale detail; micro detail must not stretch with component scale"
+      },
+      "surfaceFrequencyBands": [
+        {
+          "id": "macro",
+          "frequency": 2.0,
+          "amplitude": 0.355,
+          "role": "reference-derived broad albedo and height breakup"
+        },
+        {
+          "id": "meso",
+          "frequency": 14.0,
+          "amplitude": 0.27,
+          "role": "reference-derived cracks, ridges, pores, grain, or leaf clusters"
+        },
+        {
+          "id": "micro",
+          "frequency": 72.0,
+          "amplitude": 0.124,
+          "role": "reference-derived micro highlight breakup under grazing light"
+        }
+      ],
+      "roughness": {
+        "base": 0.7,
+        "variation": 0.05,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-plastic/cone-plastic_roughness.png",
+          "url": "cone-plastic_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "localResponse": "reference-derived roughness estimate; cavities and textured zones trend rougher, bright highlights trend smoother"
+      },
+      "metalness": {
+        "base": 0.0,
+        "variation": 0.0
+      },
+      "normal": {
+        "pattern": "reference-derived height-gradient normal map",
+        "strength": 0.19,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-plastic/cone-plastic_normal.png",
+          "url": "cone-plastic_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "heightSource": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-plastic/cone-plastic_height.png",
+          "url": "cone-plastic_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "space": "tangent"
+      },
+      "ambientOcclusion": {
+        "cavityStrength": 0.38,
+        "contactShadowBias": 0.35,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-plastic/cone-plastic_ao.png",
+          "url": "cone-plastic_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        },
+        "notes": "Reference-derived cavity estimate from local height minima; verify against grazing-light screenshot."
+      },
+      "localOverrides": [
+        {
+          "id": "scuff-marks",
+          "description": "scuffs go paler and slightly smoother",
+          "albedo": "#f08c5a",
+          "roughness": 0.5
+        },
+        {
+          "id": "base-grime",
+          "description": "grime darkens the base fillet",
+          "roughness": 0.72
+        },
+        {
+          "id": "reference-pbr-pixel-evidence",
+          "type": "material-map-evidence",
+          "evidenceRefs": [
+            "full-object"
+          ],
+          "channels": [
+            "albedo",
+            "roughness",
+            "height",
+            "normal",
+            "ambient-occlusion"
+          ],
+          "notes": "Use generated maps as material evidence, then refine after browser screenshot comparison."
+        }
+      ],
+      "notes": "soft moulded PVC: zero metalness, mid roughness, slight sheen on the taper",
+      "referencePbr": {
+        "version": "1.0",
+        "sourceImage": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/crops/cone-plastic.png",
+        "extractor": "stage1_intake/extract_pbr_evidence.py",
+        "method": "single-image pixel evidence with de-lighting estimate; not photogrammetry",
+        "usable": true,
+        "verdict": "pass",
+        "confidence": 0.763,
+        "estimatedFidelity": 0.763,
+        "targetThreshold": 0.7,
+        "hardLimit": "A single image cannot uniquely recover true albedo/roughness/normal/AO; maps are reference-derived estimates.",
+        "maps": {
+          "albedo": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-plastic/cone-plastic_albedo.png",
+            "url": "cone-plastic_albedo.png",
+            "channel": "albedo",
+            "source": "reference-pixel-extraction"
+          },
+          "roughness": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-plastic/cone-plastic_roughness.png",
+            "url": "cone-plastic_roughness.png",
+            "channel": "roughness",
+            "source": "reference-pixel-extraction"
+          },
+          "height": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-plastic/cone-plastic_height.png",
+            "url": "cone-plastic_height.png",
+            "channel": "height",
+            "source": "reference-pixel-extraction"
+          },
+          "normal": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-plastic/cone-plastic_normal.png",
+            "url": "cone-plastic_normal.png",
+            "channel": "normal",
+            "source": "reference-pixel-extraction"
+          },
+          "ao": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-plastic/cone-plastic_ao.png",
+            "url": "cone-plastic_ao.png",
+            "channel": "ao",
+            "source": "reference-pixel-extraction"
+          }
+        },
+        "diagnostics": {
+          "sourceWidth": 188,
+          "sourceHeight": 163,
+          "mapSize": 1024,
+          "cropBBoxPixels": {
+            "x": 0,
+            "y": 0,
+            "width": 188,
+            "height": 163
+          },
+          "mask": {
+            "backgroundColor": "#F85F22",
+            "backgroundNoise": 56.045,
+            "transparentPixelFraction": 0.0,
+            "foregroundCoverage": 1.0
+          },
+          "mapStats": {
+            "valueRange": 0.2132,
+            "heightP90Gradient": 0.0286,
+            "roughnessBase": 0.7,
+            "roughnessVariation": 0.05,
+            "normalStrength": 0.19,
+            "blurRadius": 21
+          },
+          "palette": [
+            "#F05416",
+            "#FB7847",
+            "#E24C14",
+            "#CE4515",
+            "#F86631"
+          ]
+        },
+        "warnings": [
+          "image is not clearly isolated from background; using most pixels as material evidence",
+          "object/background separation is weak",
+          "single-image inverse rendering cannot prove true physical PBR; confidence is capped",
+          "low value range weakens height/roughness inference"
+        ]
+      },
+      "bump": {
+        "pattern": "reference-derived height field",
+        "amplitude": 0.013,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-plastic/cone-plastic_height.png",
+          "url": "cone-plastic_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "shaderNotes": [
+        "Reference-derived maps are estimates from image pixels; verify with neutral, grazing, and reference-matched renders.",
+        "Do not treat baked image shadows as final albedo; rerun extraction with a tighter material crop if highlights/shadows pollute the maps."
+      ]
+    },
+    {
+      "id": "cone-band",
+      "name": "Reflective sleeve",
+      "type": "standard",
+      "shaderModel": "MeshStandardMaterial / PBR approximation",
+      "baseColor": "#eeece6",
+      "color": "#eeece6",
+      "albedo": {
+        "dominant": "#DDD9D3",
+        "secondary": [
+          "#A29E9A",
+          "#B3AFAA",
+          "#EEEAE6"
+        ],
+        "samplingNotes": "Reference-derived from foreground pixels; de-lit to reduce baked shadows/highlights.",
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-band/cone-band_albedo.png",
+          "url": "cone-band_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "colorVariation": {
+        "palette": [
+          "#DDD9D3",
+          "#A29E9A",
+          "#B3AFAA",
+          "#EEEAE6",
+          "#C9C5BF"
+        ],
+        "pattern": "reference-derived pixel palette",
+        "amplitude": 0.139,
+        "heightCorrelation": 0.42
+      },
+      "textureResolution": 1024,
+      "textureProjection": {
+        "mode": "uv",
+        "repeat": [
+          1.0,
+          1.0
+        ],
+        "anisotropy": 4,
+        "texelDensityIntent": "world-scale detail; micro detail must not stretch with component scale"
+      },
+      "surfaceFrequencyBands": [
+        {
+          "id": "macro",
+          "frequency": 2.0,
+          "amplitude": 0.396,
+          "role": "reference-derived broad albedo and height breakup"
+        },
+        {
+          "id": "meso",
+          "frequency": 14.0,
+          "amplitude": 0.35,
+          "role": "reference-derived cracks, ridges, pores, grain, or leaf clusters"
+        },
+        {
+          "id": "micro",
+          "frequency": 72.0,
+          "amplitude": 0.14,
+          "role": "reference-derived micro highlight breakup under grazing light"
+        }
+      ],
+      "roughness": {
+        "base": 0.735,
+        "variation": 0.107,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-band/cone-band_roughness.png",
+          "url": "cone-band_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "localResponse": "reference-derived roughness estimate; cavities and textured zones trend rougher, bright highlights trend smoother"
+      },
+      "metalness": {
+        "base": 0.05,
+        "variation": 0.0
+      },
+      "normal": {
+        "pattern": "reference-derived height-gradient normal map",
+        "strength": 0.217,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-band/cone-band_normal.png",
+          "url": "cone-band_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "heightSource": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-band/cone-band_height.png",
+          "url": "cone-band_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "space": "tangent"
+      },
+      "ambientOcclusion": {
+        "cavityStrength": 0.38,
+        "contactShadowBias": 0.35,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-band/cone-band_ao.png",
+          "url": "cone-band_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        },
+        "notes": "Reference-derived cavity estimate from local height minima; verify against grazing-light screenshot."
+      },
+      "localOverrides": [
+        {
+          "id": "band-retro",
+          "description": "retroreflective sheeting reads brighter than its surroundings",
+          "roughness": 0.28
+        },
+        {
+          "id": "reference-pbr-pixel-evidence",
+          "type": "material-map-evidence",
+          "evidenceRefs": [
+            "full-object"
+          ],
+          "channels": [
+            "albedo",
+            "roughness",
+            "height",
+            "normal",
+            "ambient-occlusion"
+          ],
+          "notes": "Use generated maps as material evidence, then refine after browser screenshot comparison."
+        }
+      ],
+      "notes": "",
+      "referencePbr": {
+        "version": "1.0",
+        "sourceImage": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/crops/cone-band.png",
+        "extractor": "stage1_intake/extract_pbr_evidence.py",
+        "method": "single-image pixel evidence with de-lighting estimate; not photogrammetry",
+        "usable": true,
+        "verdict": "pass",
+        "confidence": 0.757,
+        "estimatedFidelity": 0.757,
+        "targetThreshold": 0.7,
+        "hardLimit": "A single image cannot uniquely recover true albedo/roughness/normal/AO; maps are reference-derived estimates.",
+        "maps": {
+          "albedo": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-band/cone-band_albedo.png",
+            "url": "cone-band_albedo.png",
+            "channel": "albedo",
+            "source": "reference-pixel-extraction"
+          },
+          "roughness": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-band/cone-band_roughness.png",
+            "url": "cone-band_roughness.png",
+            "channel": "roughness",
+            "source": "reference-pixel-extraction"
+          },
+          "height": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-band/cone-band_height.png",
+            "url": "cone-band_height.png",
+            "channel": "height",
+            "source": "reference-pixel-extraction"
+          },
+          "normal": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-band/cone-band_normal.png",
+            "url": "cone-band_normal.png",
+            "channel": "normal",
+            "source": "reference-pixel-extraction"
+          },
+          "ao": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-band/cone-band_ao.png",
+            "url": "cone-band_ao.png",
+            "channel": "ao",
+            "source": "reference-pixel-extraction"
+          }
+        },
+        "diagnostics": {
+          "sourceWidth": 188,
+          "sourceHeight": 101,
+          "mapSize": 1024,
+          "cropBBoxPixels": {
+            "x": 0,
+            "y": 0,
+            "width": 188,
+            "height": 101
+          },
+          "mask": {
+            "backgroundColor": "#D5CFC9",
+            "backgroundNoise": 73.396,
+            "transparentPixelFraction": 0.0,
+            "foregroundCoverage": 1.0
+          },
+          "mapStats": {
+            "valueRange": 0.3319,
+            "heightP90Gradient": 0.05205,
+            "roughnessBase": 0.735,
+            "roughnessVariation": 0.107,
+            "normalStrength": 0.217,
+            "blurRadius": 21
+          },
+          "palette": [
+            "#DDD9D3",
+            "#A29E9A",
+            "#B3AFAA",
+            "#EEEAE6",
+            "#C9C5BF"
+          ]
+        },
+        "warnings": [
+          "foreground mask is tiny; material extraction is likely unreliable",
+          "image is not clearly isolated from background; using most pixels as material evidence",
+          "object/background separation is weak",
+          "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+        ]
+      },
+      "bump": {
+        "pattern": "reference-derived height field",
+        "amplitude": 0.023,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-band/cone-band_height.png",
+          "url": "cone-band_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "shaderNotes": [
+        "Reference-derived maps are estimates from image pixels; verify with neutral, grazing, and reference-matched renders.",
+        "Do not treat baked image shadows as final albedo; rerun extraction with a tighter material crop if highlights/shadows pollute the maps."
+      ]
+    },
+    {
+      "id": "cone-base",
+      "name": "Base rubber",
+      "type": "standard",
+      "shaderModel": "MeshStandardMaterial / PBR approximation",
+      "baseColor": "#262629",
+      "color": "#262629",
+      "albedo": {
+        "dominant": "#EBEAEA",
+        "secondary": [
+          "#454340",
+          "#D5D4D4",
+          "#B4B3B2"
+        ],
+        "samplingNotes": "Reference-derived from foreground pixels; de-lit to reduce baked shadows/highlights.",
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-base/cone-base_albedo.png",
+          "url": "cone-base_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "colorVariation": {
+        "palette": [
+          "#EBEAEA",
+          "#454340",
+          "#D5D4D4",
+          "#B4B3B2",
+          "#7C7B7A"
+        ],
+        "pattern": "reference-derived pixel palette",
+        "amplitude": 0.291,
+        "heightCorrelation": 0.42
+      },
+      "textureResolution": 1024,
+      "textureProjection": {
+        "mode": "uv",
+        "repeat": [
+          1.0,
+          1.0
+        ],
+        "anisotropy": 4,
+        "texelDensityIntent": "world-scale detail; micro detail must not stretch with component scale"
+      },
+      "surfaceFrequencyBands": [
+        {
+          "id": "macro",
+          "frequency": 2.0,
+          "amplitude": 0.52,
+          "role": "reference-derived broad albedo and height breakup"
+        },
+        {
+          "id": "meso",
+          "frequency": 14.0,
+          "amplitude": 0.194,
+          "role": "reference-derived cracks, ridges, pores, grain, or leaf clusters"
+        },
+        {
+          "id": "micro",
+          "frequency": 72.0,
+          "amplitude": 0.08,
+          "role": "reference-derived micro highlight breakup under grazing light"
+        }
+      ],
+      "roughness": {
+        "base": 0.683,
+        "variation": 0.05,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-base/cone-base_roughness.png",
+          "url": "cone-base_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "localResponse": "reference-derived roughness estimate; cavities and textured zones trend rougher, bright highlights trend smoother"
+      },
+      "metalness": {
+        "base": 0.0,
+        "variation": 0.0
+      },
+      "normal": {
+        "pattern": "reference-derived height-gradient normal map",
+        "strength": 0.169,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-base/cone-base_normal.png",
+          "url": "cone-base_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "heightSource": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-base/cone-base_height.png",
+          "url": "cone-base_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "space": "tangent"
+      },
+      "ambientOcclusion": {
+        "cavityStrength": 0.38,
+        "contactShadowBias": 0.35,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-base/cone-base_ao.png",
+          "url": "cone-base_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        },
+        "notes": "Reference-derived cavity estimate from local height minima; verify against grazing-light screenshot."
+      },
+      "localOverrides": [
+        {
+          "id": "base-grip",
+          "description": "grip ribs catch a slight highlight",
+          "roughness": 0.8
+        },
+        {
+          "id": "reference-pbr-pixel-evidence",
+          "type": "material-map-evidence",
+          "evidenceRefs": [
+            "full-object"
+          ],
+          "channels": [
+            "albedo",
+            "roughness",
+            "height",
+            "normal",
+            "ambient-occlusion"
+          ],
+          "notes": "Use generated maps as material evidence, then refine after browser screenshot comparison."
+        }
+      ],
+      "notes": "",
+      "referencePbr": {
+        "version": "1.0",
+        "sourceImage": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/crops/cone-base.png",
+        "extractor": "stage1_intake/extract_pbr_evidence.py",
+        "method": "single-image pixel evidence with de-lighting estimate; not photogrammetry",
+        "usable": true,
+        "verdict": "pass",
+        "confidence": 0.722,
+        "estimatedFidelity": 0.722,
+        "targetThreshold": 0.7,
+        "hardLimit": "A single image cannot uniquely recover true albedo/roughness/normal/AO; maps are reference-derived estimates.",
+        "maps": {
+          "albedo": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-base/cone-base_albedo.png",
+            "url": "cone-base_albedo.png",
+            "channel": "albedo",
+            "source": "reference-pixel-extraction"
+          },
+          "roughness": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-base/cone-base_roughness.png",
+            "url": "cone-base_roughness.png",
+            "channel": "roughness",
+            "source": "reference-pixel-extraction"
+          },
+          "height": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-base/cone-base_height.png",
+            "url": "cone-base_height.png",
+            "channel": "height",
+            "source": "reference-pixel-extraction"
+          },
+          "normal": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-base/cone-base_normal.png",
+            "url": "cone-base_normal.png",
+            "channel": "normal",
+            "source": "reference-pixel-extraction"
+          },
+          "ao": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-base/cone-base_ao.png",
+            "url": "cone-base_ao.png",
+            "channel": "ao",
+            "source": "reference-pixel-extraction"
+          }
+        },
+        "diagnostics": {
+          "sourceWidth": 188,
+          "sourceHeight": 100,
+          "mapSize": 1024,
+          "cropBBoxPixels": {
+            "x": 0,
+            "y": 0,
+            "width": 188,
+            "height": 100
+          },
+          "mask": {
+            "backgroundColor": "#EAE9E9",
+            "backgroundNoise": 226.34,
+            "transparentPixelFraction": 0.0,
+            "foregroundCoverage": 1.0
+          },
+          "mapStats": {
+            "valueRange": 0.6936,
+            "heightP90Gradient": 0.01057,
+            "roughnessBase": 0.683,
+            "roughnessVariation": 0.05,
+            "normalStrength": 0.169,
+            "blurRadius": 21
+          },
+          "palette": [
+            "#EBEAEA",
+            "#454340",
+            "#D5D4D4",
+            "#B4B3B2",
+            "#7C7B7A"
+          ]
+        },
+        "warnings": [
+          "foreground mask is tiny; material extraction is likely unreliable",
+          "image is not clearly isolated from background; using most pixels as material evidence",
+          "object/background separation is weak",
+          "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+        ]
+      },
+      "bump": {
+        "pattern": "reference-derived height field",
+        "amplitude": 0.01,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-base/cone-base_height.png",
+          "url": "cone-base_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "shaderNotes": [
+        "Reference-derived maps are estimates from image pixels; verify with neutral, grazing, and reference-matched renders.",
+        "Do not treat baked image shadows as final albedo; rerun extraction with a tighter material crop if highlights/shadows pollute the maps."
+      ]
+    }
+  ],
+  "repetitionSystems": [
+    {
+      "id": "base-chevron-ribs",
+      "description": "chevron grip ribs radiating across the base slab",
+      "count": 48,
+      "axis": "surface",
+      "spacing": 0.035,
+      "realization": "instanced-geometry",
+      "buildsGeometry": true,
+      "geometry": "angled rib",
+      "componentRefs": [
+        "base-slab"
+      ]
+    }
+  ],
+  "buildPasses": [
+    {
+      "id": "blockout",
+      "goal": "Match macro silhouette and proportions.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Silhouette reads correctly without materials.",
+        "Quality contract has named all required macro feature groups before code generation.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "structural-pass",
+      "goal": "Build the component hierarchy implied by the pre-spec complexity assessment.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Macro, meso, and repeated structures meet qualityContract.minimumSpecDepth.",
+        "Parent-child relations, joints, seams, sockets, and contact points are explicit.",
+        "Every attached child appendage/connector has parentSocket, localStart/localEnd, contactType, embedDepth or overlap, and gapTolerance.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "form-refinement",
+      "goal": "Refine shape, deformation, bevels, tapers, curves, asymmetry, and visible local geometry.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Important visible forms are represented in component geometryDescriptor, deformations, localFeatures, or repetitionSystems.",
+        "Endpoint-based child parts are rooted at their attachment sockets and do not visibly float away from parents.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "material-pass",
+      "goal": "Match material color, roughness, bump, and local variation.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Reference-derived albedo palette records dominant, secondary, and accent colors per visible material.",
+        "Each important material defines roughness variation and at least one normal/bump/displacement response.",
+        "Local material overrides, dirt/wear/stains/moss/chips/scratches or equivalent masks are tied to evidenceRefs.",
+        "Thin, transparent, reflective, wet, or fibrous materials document alpha/transmission/clearcoat/metalness/fiber response when relevant.",
+        "Generated preview uses procedural albedo/roughness/bump texture or vertex color variation instead of one flat color.",
+        "Generated preview uses independent PBR maps at 1024px or higher for the quality-first tier.",
+        "If source pixels are available, referencePbr extraction passed at confidence >= 0.7 or the pass is stopped/requesting better references.",
+        "Macro, meso, and micro surface frequency bands are visible at the intended review distance without obvious tiling.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "surface-pass",
+      "goal": "Add procedural surface locality such as normal/bump/displacement, AO, dirt, stains, chips, grain, moss, scratches, and wear.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Every required material feature group has local overrides or surfaceDetail tied to evidenceRefs.",
+        "A grazing-angle close-up proves that normal/height detail breaks highlights naturally and does not read as smooth plastic.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "lighting-pass",
+      "goal": "Make material and form readable under neutral turntable lighting plus optional reference lighting.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "lightingFromPhoto identifies key light direction/color/intensity, fill light, rim or environment light, and ambient color.",
+        "Exposure, tone mapping, background color/gradient, shadow softness, and contact shadow behavior are specified.",
+        "Lighting does not hide geometry/material gaps and screenshots can be compared fairly to the reference.",
+        "Neutral, grazing, and reference-matched lighting checks distinguish material errors from lighting errors.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "interaction-pass",
+      "goal": "Make the model ready for future animation, transformation, physics, or destruction.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Macro and movable meso components have stable pivot nodes.",
+        "Sockets, collider proxies, and destruction metadata are present for future runtime actions.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "optimization-pass",
+      "goal": "Protect runtime performance after visual fidelity is accepted.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Triangle count, draw calls, instancing, LOD strategy, and FPS target are documented or verified.",
+        "Repeated detail is instanced or simplified where possible without breaking silhouette/material believability."
+      ]
+    }
+  ],
+  "visualEvidence": [],
+  "reviewHistory": [],
+  "lodPlan": [
+    {
+      "tier": "near",
+      "distance": 0,
+      "strategy": "full component tree and material layers"
+    },
+    {
+      "tier": "far",
+      "distance": 30,
+      "strategy": "merge static components and reduce local feature geometry"
+    }
+  ],
+  "performanceBudget": {
+    "qualityPriority": "reference-fidelity",
+    "targetTriangles": 250000,
+    "maxDrawCalls": 160,
+    "textureSize": 2048,
+    "fpsTarget": 30,
+    "optimizationPolicy": "Reach accepted visual fidelity first, then optimize without removing reference-critical geometry or surface layers."
+  },
+  "lightingFromPhoto": [
+    {
+      "id": "key",
+      "type": "directional",
+      "description": "broad soft key from upper left producing the dominant terminator across the bonnet and roof",
+      "intensity": 4.0,
+      "colorTemperature": "neutral 6000K",
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "fill",
+      "type": "hemisphere",
+      "description": "large ambient fill from the seamless light-grey backdrop, lifting shadow-side panels without a second terminator",
+      "intensity": 2.2,
+      "colorTemperature": "cool 7000K",
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "rim",
+      "type": "directional",
+      "description": "weak rear rim separating the silhouette from the backdrop",
+      "intensity": 1.5,
+      "colorTemperature": "neutral 6500K",
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "contact",
+      "type": "shadow",
+      "description": "soft contact shadow under the object; no cast shadow reaches the backdrop",
+      "intensity": 0.5,
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "exposure",
+      "type": "camera",
+      "description": "ACES filmic tone mapping, exposure 1.1, no blowout on the brightest paint highlight",
+      "evidenceRefs": [
+        "full-object"
+      ]
+    }
+  ],
+  "proceduralStrategy": [
+    "Block out macro silhouette first.",
+    "Add component hierarchy and joints.",
+    "Create stable pivot groups, sockets, collider proxies, and destruction metadata before visual polish.",
+    "Refine forms with bevels, tapers, bends, and procedural noise.",
+    "Run reference PBR extraction for important source-image materials and stop when confidence is below the target threshold.",
+    "Add material variation before adding expensive micro-geometry."
+  ],
+  "animationAnchors": [
+    "root pivot node supports whole-object translation, rotation, scale, and visibility changes",
+    "component pivot groups support later local transforms without rebuilding geometry"
+  ],
+  "destructionAnchors": [
+    "actionProfile.destruction.fractureGroup marks detachable or breakable component sets",
+    "component seams and sockets define plausible break points instead of random explosions"
+  ],
+  "risks": [],
+  "localSpecSearch": {
+    "collection": "core_3d",
+    "query": "Traffic Cone",
+    "index": {
+      "status": "hit",
+      "reason": "current",
+      "fingerprint": "6857e5ab528b42ac12f4f411f862610a0bffce8e47aee3610a7603c318072fe8"
+    },
+    "matches": []
+  },
+  "pbrExtractionHistory": [
+    {
+      "materialId": "cone-plastic",
+      "confidence": 0.763,
+      "verdict": "pass",
+      "usable": true,
+      "maps": {
+        "albedo": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-plastic/cone-plastic_albedo.png",
+          "url": "cone-plastic_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        },
+        "roughness": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-plastic/cone-plastic_roughness.png",
+          "url": "cone-plastic_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "height": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-plastic/cone-plastic_height.png",
+          "url": "cone-plastic_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "normal": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-plastic/cone-plastic_normal.png",
+          "url": "cone-plastic_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "ao": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-plastic/cone-plastic_ao.png",
+          "url": "cone-plastic_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        }
+      }
+    },
+    {
+      "materialId": "cone-band",
+      "confidence": 0.757,
+      "verdict": "pass",
+      "usable": true,
+      "maps": {
+        "albedo": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-band/cone-band_albedo.png",
+          "url": "cone-band_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        },
+        "roughness": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-band/cone-band_roughness.png",
+          "url": "cone-band_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "height": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-band/cone-band_height.png",
+          "url": "cone-band_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "normal": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-band/cone-band_normal.png",
+          "url": "cone-band_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "ao": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-band/cone-band_ao.png",
+          "url": "cone-band_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        }
+      }
+    },
+    {
+      "materialId": "cone-base",
+      "confidence": 0.722,
+      "verdict": "pass",
+      "usable": true,
+      "maps": {
+        "albedo": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-base/cone-base_albedo.png",
+          "url": "cone-base_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        },
+        "roughness": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-base/cone-base_roughness.png",
+          "url": "cone-base_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "height": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-base/cone-base_height.png",
+          "url": "cone-base_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "normal": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-base/cone-base_normal.png",
+          "url": "cone-base_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "ao": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/traffic-cone/pbr/cone-base/cone-base_ao.png",
+          "url": "cone-base_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        }
+      }
+    }
+  ]
+}

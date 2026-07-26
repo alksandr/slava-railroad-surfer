@@ -89,6 +89,9 @@ const REFERENCE_CAMERA: Partial<Record<string, [number, number]>> = {
   'boost-dash-canister': [10, 9],
   'upgrade-token': [34, 12],
   'hoverboard-refill-crate': [36, 26],
+  'city-car': [38, 14],
+  'delivery-van': [38, 16],
+  'traffic-cone': [30, 14],
 };
 
 function aim(view: string) {

@@ -1,0 +1,5757 @@
+{
+  "targetName": "City Car",
+  "targetId": "city-car",
+  "schemaVersion": "2.1",
+  "terminologyProfile": {
+    "domain": "real-time procedural Three.js asset",
+    "geometryTerms": [
+      "silhouette",
+      "topology",
+      "primitive",
+      "bevel",
+      "chamfer",
+      "taper",
+      "bend",
+      "boolean cut",
+      "edge loop",
+      "surface normal",
+      "displacement"
+    ],
+    "materialTerms": [
+      "albedo",
+      "baseColor",
+      "roughness",
+      "metalness",
+      "normal map",
+      "bump map",
+      "ambient occlusion",
+      "cavity dirt",
+      "edge wear",
+      "clearcoat"
+    ],
+    "lightingTerms": [
+      "key light",
+      "fill light",
+      "rim light",
+      "HDRI/environment reflection",
+      "contact shadow"
+    ],
+    "descriptionRule": "Use measurable 3D graphics terms. Avoid vague words unless they are paired with concrete geometry/material/shader parameters."
+  },
+  "sourceImage": "assets/img2threejs/city-car.png",
+  "referenceCamera": {
+    "solved": false,
+    "fovDegrees": 40.0,
+    "aspect": 1.0,
+    "orientation": {
+      "yaw": 0.0,
+      "pitch": 0.0,
+      "roll": 0.0
+    },
+    "positionHint": [
+      0.0,
+      0.0,
+      3.0
+    ],
+    "note": "For likeness work, solve the reference camera (forge/stage1_intake/solve_camera_pose.py) so the review render aligns with the photo and the reference can be projected. Confirm by overlay review."
+  },
+  "suitability": "pass",
+  "scores": {
+    "object_isolation": 0,
+    "silhouette_readability": 0,
+    "depth_inference": 0,
+    "primitive_decomposition": 0,
+    "material_procedurality": 0,
+    "occlusion_risk": 0,
+    "interaction_fit": 0
+  },
+  "preSpecAssessment": {
+    "objectClass": {
+      "primaryType": "compact passenger hatchback",
+      "primaryDomain": "object",
+      "formLanguage": [
+        "continuous swept body shell",
+        "curved glasshouse canopy",
+        "flared wheel arches",
+        "moulded bumper fascias"
+      ],
+      "structureKind": [
+        "monocoque shell with fitted glass, lamps and wheels",
+        "bilateral symmetry about the centreline"
+      ],
+      "motionPotential": [
+        "wheel rotation",
+        "door hinge",
+        "lamp emissive toggling"
+      ],
+      "materialFamilies": [
+        "metallic clearcoat paint",
+        "tinted glass",
+        "polished chrome",
+        "dark grille mesh",
+        "lamp lens",
+        "tyre rubber",
+        "machined alloy"
+      ],
+      "notes": "Red five-door hatchback, three-quarter front-left. Chrome-framed honeycomb grille between twin round lit headlamps, flared arches on five-spoke alloys, chrome window bead and door pulls, gloss black pillars."
+    },
+    "complexity": {
+      "tier": "complex",
+      "scores": {
+        "silhouetteComplexity": 2,
+        "componentCount": 2,
+        "hierarchyDepth": 2,
+        "repetitionDensity": 2,
+        "materialLayerCount": 3,
+        "localDetailDensity": 2,
+        "occlusionRisk": 2,
+        "actionReadinessNeed": 2
+      },
+      "estimatedCounts": {
+        "macroComponents": 3,
+        "mesoComponents": 9,
+        "microFeatureGroups": 2,
+        "materialLayers": 7,
+        "repetitionSystems": 3
+      },
+      "reasoning": [
+        "The body is a continuous swept surface — box stacking would destroy the arches and crease.",
+        "Seven material families including clearcoat, glass and chrome.",
+        "It is a gameplay obstacle with a landable roof, so the collision contract fixes every major dimension."
+      ]
+    },
+    "specDepthDecision": {
+      "requiredDepth": "complex",
+      "minimumComponentLevels": [
+        "macro",
+        "meso",
+        "micro"
+      ],
+      "needsRepetitionSystems": true,
+      "needsMaterialLocalOverrides": true,
+      "needsMultipleReviewViews": true,
+      "needsActionReadyHierarchy": true,
+      "rationale": "Choose simple/moderate/complex/ultra-complex from observed structure, not from a hardcoded domain."
+    },
+    "unknownsToResolveBeforeImplementation": [],
+    "detailInventory": {
+      "scanMethod": "grid-3x3 zone scan plus full-frame inspection",
+      "targetMinDetails": 10,
+      "note": "Enumerate every identity-defining small detail before authoring the spec. Each detail must map to a component.localFeatures entry or material.localOverrides entry, never prose only. Use forge/stage1_intake/build_detail_inventory.py to scan zones.",
+      "details": [
+        {
+          "id": "d-grille",
+          "kind": "linework",
+          "description": "chrome-framed dark honeycomb grille across the nose",
+          "region": {
+            "x": 0.1,
+            "y": 0.5,
+            "width": 0.34,
+            "height": 0.16,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "the strongest front-end identity cue",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "grille-honeycomb"
+          },
+          "evidenceRef": "zones/zone-r1c0.png",
+          "confidence": 0.94
+        },
+        {
+          "id": "d-headlamps",
+          "kind": "gloss",
+          "description": "twin round headlamps in chrome bezels, lit",
+          "region": {
+            "x": 0.04,
+            "y": 0.44,
+            "width": 0.44,
+            "height": 0.18,
+            "units": "normalized"
+          },
+          "scale": "macro",
+          "affects": "reads as a face; defines the front",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "lamp-chrome-bezel"
+          },
+          "evidenceRef": "zones/zone-r1c0.png",
+          "confidence": 0.95
+        },
+        {
+          "id": "d-paint",
+          "kind": "gloss",
+          "description": "metallic red clearcoat with a sharp rolling highlight down the flank",
+          "region": {
+            "x": 0.1,
+            "y": 0.2,
+            "width": 0.8,
+            "height": 0.6,
+            "units": "normalized"
+          },
+          "scale": "macro",
+          "affects": "the single biggest material cue",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "shoulder-crease"
+          },
+          "evidenceRef": "zones/zone-r1c1.png",
+          "confidence": 0.93
+        },
+        {
+          "id": "d-arches",
+          "kind": "contour",
+          "description": "flared wheel arches standing proud of the flank",
+          "region": {
+            "x": 0.4,
+            "y": 0.45,
+            "width": 0.55,
+            "height": 0.35,
+            "units": "normalized"
+          },
+          "scale": "macro",
+          "affects": "gives the car its stance",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "wheel-arch-flare"
+          },
+          "evidenceRef": "zones/zone-r1c2.png",
+          "confidence": 0.9
+        },
+        {
+          "id": "d-alloys",
+          "kind": "ridge",
+          "description": "five-spoke silver alloys with a coloured brake caliper behind",
+          "region": {
+            "x": 0.42,
+            "y": 0.55,
+            "width": 0.5,
+            "height": 0.32,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "wheels read as machined, not black discs",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "alloy-spokes"
+          },
+          "evidenceRef": "zones/zone-r2c1.png",
+          "confidence": 0.92
+        },
+        {
+          "id": "d-window-chrome",
+          "kind": "linework",
+          "description": "bright bead following the side window lower edge",
+          "region": {
+            "x": 0.5,
+            "y": 0.22,
+            "width": 0.44,
+            "height": 0.16,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "separates greenhouse from body",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "window-bead"
+          },
+          "evidenceRef": "zones/zone-r0c2.png",
+          "confidence": 0.88
+        },
+        {
+          "id": "d-handles",
+          "kind": "fastener",
+          "description": "chrome pull handles on both doors",
+          "region": {
+            "x": 0.6,
+            "y": 0.36,
+            "width": 0.3,
+            "height": 0.1,
+            "units": "normalized"
+          },
+          "scale": "micro",
+          "affects": "scale cue on a large flat flank",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "handle-bar"
+          },
+          "evidenceRef": "zones/zone-r1c2.png",
+          "confidence": 0.86
+        },
+        {
+          "id": "d-shutlines",
+          "kind": "groove",
+          "description": "panel gaps around bonnet and between the doors",
+          "region": {
+            "x": 0.3,
+            "y": 0.25,
+            "width": 0.5,
+            "height": 0.4,
+            "units": "normalized"
+          },
+          "scale": "micro",
+          "affects": "stops the shell reading as one moulded lump",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "door-shut-line"
+          },
+          "evidenceRef": "zones/zone-r1c1.png",
+          "confidence": 0.87
+        },
+        {
+          "id": "d-pillars",
+          "kind": "decal",
+          "description": "gloss black B and C pillars against the red body",
+          "region": {
+            "x": 0.55,
+            "y": 0.18,
+            "width": 0.3,
+            "height": 0.2,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "the greenhouse reads as glass, not painted metal",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "pillar-blackout"
+          },
+          "evidenceRef": "zones/zone-r0c2.png",
+          "confidence": 0.85
+        },
+        {
+          "id": "d-fog",
+          "kind": "emissive",
+          "description": "small round fog lamps low in the bumper",
+          "region": {
+            "x": 0.06,
+            "y": 0.62,
+            "width": 0.35,
+            "height": 0.1,
+            "units": "normalized"
+          },
+          "scale": "micro",
+          "affects": "completes the front fascia",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "fog-recess"
+          },
+          "evidenceRef": "zones/zone-r2c0.png",
+          "confidence": 0.82
+        },
+        {
+          "id": "d-skirt",
+          "kind": "ridge",
+          "description": "rocker skirt running between the wheel arches",
+          "region": {
+            "x": 0.35,
+            "y": 0.6,
+            "width": 0.5,
+            "height": 0.12,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "visually lowers the car",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "rocker-skirt"
+          },
+          "evidenceRef": "zones/zone-r2c1.png",
+          "confidence": 0.8
+        },
+        {
+          "id": "d-mirror",
+          "kind": "contour",
+          "description": "body-colour door mirror on a dark stalk",
+          "region": {
+            "x": 0.55,
+            "y": 0.3,
+            "width": 0.16,
+            "height": 0.12,
+            "units": "normalized"
+          },
+          "scale": "micro",
+          "affects": "silhouette break at the shoulder",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "mirror-glass"
+          },
+          "evidenceRef": "zones/zone-r1c1.png",
+          "confidence": 0.84
+        }
+      ]
+    },
+    "anatomy": {
+      "applies": false,
+      "styleHeads": 0.0,
+      "proportions": {
+        "headUnit": 0.0,
+        "torso": 0.0,
+        "legs": 0.0,
+        "shoulderWidth": 0.0,
+        "hipWidth": 0.0
+      },
+      "pose": {
+        "type": "unassessed",
+        "jointAngles": {}
+      },
+      "faceLandmarks": {
+        "eyeLine": 0.0,
+        "eyeSpacing": 0.0,
+        "noseBase": 0.0,
+        "mouthLine": 0.0,
+        "hairline": 0.0
+      },
+      "features": [],
+      "confidence": 0.0,
+      "note": "Only meaningful when objectClass.primaryDomain is character or hybrid. Set applies=true and fill from forge/stage1_intake/extract_landmarks.py. See grimoire/character/reconstruction.md and grimoire/character/likeness_maximization.md."
+    },
+    "sourceImage": "assets/img2threejs/city-car.png",
+    "approximations": [
+      "The entire rear (tailgate, tail lamps, rear bumper) is hidden in the single reference and is inferred by mirroring the front-end language.",
+      "The cabin interior is visible only as dark shapes through the glass; it is modelled as an opaque dark volume.",
+      "The underbody and suspension are not visible and are not modelled.",
+      "Dimensions are dictated by OBSTACLES.car (half [0.95, 0.78, 2.05], roof 1.78), not by the reference's own proportions."
+    ]
+  },
+  "qualityContract": {
+    "qualityBar": "complex",
+    "definitionOfDone": [
+      "The rendered model matches the reference silhouette, primary proportions, visible component hierarchy, material response, and most recognizable local features for the selected fidelity tier."
+    ],
+    "minimumSpecDepth": {
+      "macroComponents": 3,
+      "mesoComponents": 8,
+      "microFeatureGroups": 5,
+      "materialLayers": 3,
+      "repetitionSystems": 1,
+      "reviewViewpoints": 4
+    },
+    "featureGroups": [
+      {
+        "id": "overall-silhouette",
+        "name": "Overall silhouette and proportions",
+        "required": true,
+        "qualityCriteria": [
+          "Bounding shape, dominant curves, negative spaces, and scale relationships are explicitly described."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "model reads as a generic placeholder instead of the reference object",
+          "major proportions are guessed without evidence"
+        ]
+      },
+      {
+        "id": "primary-structure",
+        "name": "Primary structure and hierarchy",
+        "required": true,
+        "qualityCriteria": [
+          "Major parts, joints, seams, contact points, and parent-child relationships are named before code generation."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "large visible parts are merged into one mesh",
+          "component hierarchy is too shallow for the observed complexity"
+        ]
+      },
+      {
+        "id": "attachment-joint-correctness",
+        "name": "Attachment and joint correctness",
+        "required": true,
+        "qualityCriteria": [
+          "Every visible child appendage, branch, limb, handle, connector, tube, cable, horn, wing, leg, or hinged part has an attachment contract with parent socket, localStart/localEnd, contact type, embed/overlap, and gap tolerance."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "child part root floats away from the parent",
+          "branch/limb/tube is centered in space instead of pivoting from its root",
+          "parent-child transform mixes world and local coordinates"
+        ]
+      },
+      {
+        "id": "surface-material-response",
+        "name": "Surface material response",
+        "required": true,
+        "qualityCriteria": [
+          "Albedo zones, roughness, normal/bump/displacement intent, cavity dirt, edge wear, and local overrides are specified where visible.",
+          "Important materials define independent albedo, roughness, height/normal, and AO responses instead of reusing one texture for unrelated PBR channels.",
+          "Surface response is decomposed into macro, meso, and micro frequency bands with scale and amplitude tied to object scale."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "surface looks like flat plastic",
+          "local material variation is missing or not tied to image evidence"
+        ]
+      },
+      {
+        "id": "reference-lookdev",
+        "name": "Reference color, material, and lighting response",
+        "required": true,
+        "qualityCriteria": [
+          "Material-pass names the reference-derived albedo palette, roughness variation, tactile normal/bump/displacement response, and local masks.",
+          "When a source image is available, run reference PBR extraction and require confidence >= 0.7 before treating maps as implementation-ready.",
+          "Lighting-pass names key/fill/rim or environment light, exposure, tone mapping, background, and contact shadow behavior.",
+          "Neutral, grazing-angle, and reference-matched renders prove that surface relief survives relighting and is not painted into albedo."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "model has acceptable shape but reads as flat shaded or plastic",
+          "colors are a generic average instead of reference-observed local color zones",
+          "lighting is evenly ambient and cannot reproduce the source value range"
+        ]
+      }
+    ],
+    "visualDeltaChecks": [
+      "silhouette and negative-space delta",
+      "component hierarchy depth delta",
+      "repetition density and distribution delta",
+      "material albedo/roughness/normal response delta",
+      "local feature placement and scale delta"
+    ],
+    "antiShallowSpecRules": [
+      "Do not proceed to code if qualityContract.qualityBar is unassessed.",
+      "Do not proceed to code if the spec only contains a root component for a moderate or complex object.",
+      "Do not proceed to code if required featureGroups are not represented by componentTree, materials, or repetitionSystems.",
+      "Do not proceed to code if visible local features are described only in prose and not attached to components/materials/evidenceRefs.",
+      "Do not proceed past structural-pass if attached child parts lack attachment.parentSocket, localStart, localEnd, embedDepth/overlap, and gapTolerance.",
+      "Do not pass material look-dev when albedo is reused as roughness, height, normal, or AO.",
+      "Do not pass material look-dev without macro, meso, and micro surface frequency bands for close-up materials.",
+      "Do not pass reference-fidelity material look-dev from a source image without usable referencePbr maps or an explicit documented limitation.",
+      "Do not patch a spec with extracted PBR maps when extraction confidence is below the target threshold unless the user explicitly accepts lower fidelity.",
+      "Do not place adjacent separate-geometry parts below 0.02 world-unit seam overlap (source: grimoire/build/geometry_patterns.md).",
+      "Do not satisfy raised or recessed relief, fasteners, or grip structure with a map alone when the feature affects form; use geometry or displacement (source: grimoire/build/geometry_patterns.md).",
+      "Adjacent components must overlap by at least 0.02 world units at shared seams (source: grimoire/build/geometry_patterns.md).",
+      "Raised or recessed relief and fasteners must be geometry, instanced micro-parts, or displacement; a map alone is an approximation (source: grimoire/build/geometry_patterns.md)."
+    ],
+    "mustNotDo": [
+      "Do not proceed to code if qualityContract.qualityBar is unassessed.",
+      "Do not proceed to code if the spec only contains a root component for a moderate or complex object.",
+      "Do not proceed to code if required featureGroups are not represented by componentTree, materials, or repetitionSystems.",
+      "Do not proceed to code if visible local features are described only in prose and not attached to components/materials/evidenceRefs.",
+      "Do not proceed past structural-pass if attached child parts lack attachment.parentSocket, localStart, localEnd, embedDepth/overlap, and gapTolerance.",
+      "Do not pass material look-dev when albedo is reused as roughness, height, normal, or AO.",
+      "Do not pass material look-dev without macro, meso, and micro surface frequency bands for close-up materials.",
+      "Do not pass reference-fidelity material look-dev from a source image without usable referencePbr maps or an explicit documented limitation.",
+      "Do not patch a spec with extracted PBR maps when extraction confidence is below the target threshold unless the user explicitly accepts lower fidelity.",
+      "Do not place adjacent separate-geometry parts below 0.02 world-unit seam overlap (source: grimoire/build/geometry_patterns.md).",
+      "Do not satisfy raised or recessed relief, fasteners, or grip structure with a map alone when the feature affects form; use geometry or displacement (source: grimoire/build/geometry_patterns.md).",
+      "Adjacent components must overlap by at least 0.02 world units at shared seams (source: grimoire/build/geometry_patterns.md).",
+      "Raised or recessed relief and fasteners must be geometry, instanced micro-parts, or displacement; a map alone is an approximation (source: grimoire/build/geometry_patterns.md)."
+    ]
+  },
+  "qualityTargets": {
+    "targetFidelity": 0.7,
+    "mustMatch": [
+      "macro silhouette and proportions",
+      "primary material albedo/roughness response",
+      "reference-derived PBR material response at or above 0.7 confidence when source pixels are usable",
+      "most recognizable local features"
+    ],
+    "niceToHave": [
+      "micro scratches, stains, chips, and dirt masks",
+      "secondary lighting match"
+    ],
+    "fpsTarget": 60,
+    "reviewViewpoints": [
+      "match",
+      "orbitLeft",
+      "orbitRear",
+      "orbitTop"
+    ],
+    "reviewViewpointDetail": [
+      {
+        "id": "match",
+        "description": "reference-matched three-quarter front",
+        "azimuth": 35,
+        "elevation": 15,
+        "purpose": "direct reference comparison"
+      },
+      {
+        "id": "orbitLeft",
+        "description": "orbited left profile",
+        "azimuth": -75,
+        "elevation": 12,
+        "purpose": "verify the form is volumetric, not a flat card"
+      },
+      {
+        "id": "orbitRear",
+        "description": "orbited rear three-quarter",
+        "azimuth": 160,
+        "elevation": 20,
+        "purpose": "expose the inferred rear, which the single reference never shows"
+      },
+      {
+        "id": "orbitTop",
+        "description": "raised three-quarter",
+        "azimuth": 35,
+        "elevation": 55,
+        "purpose": "check the roof, which the player sees when landing on it"
+      }
+    ]
+  },
+  "selfCorrectLoop": {
+    "enabled": true,
+    "visualAcceptance": {
+      "reviewer": "ai-vision",
+      "threshold": 0.7,
+      "comparisonArtifactRequired": true,
+      "layerScoresRequired": true,
+      "codePixelDiffIsAcceptanceAuthority": false,
+      "scoringRule": "AI vision must inspect a side-by-side reference/render sheet and score the current pass from 0 to 1. Pixel-diff code may assist diagnostics but cannot approve a pass.",
+      "requiredLayerScores": [
+        "silhouetteProportion",
+        "componentStructure",
+        "formDetail",
+        "materialSurface",
+        "lightingCamera"
+      ],
+      "featureReviewPolicy": {
+        "enabled": true,
+        "reviewUnit": "semantic-subsystem",
+        "maxCriticalFeaturesPerPass": 5,
+        "maxImportantFeaturesPerPass": 3,
+        "criticalDefaultThreshold": 0.8,
+        "importantAverageThreshold": 0.65,
+        "adaptiveEscalation": true,
+        "singleImagePairOnly": true,
+        "selectionRule": "Choose only the most visually salient, identity-defining, user-prioritized, or high-risk semantic systems. Group repeated parts instead of reviewing every mesh. AI vision scores every selected feature from the same full reference/render pair."
+      }
+    },
+    "reviewAfterPasses": [
+      "blockout",
+      "structural-pass",
+      "form-refinement",
+      "material-pass",
+      "surface-pass",
+      "lighting-pass",
+      "interaction-pass",
+      "optimization-pass"
+    ],
+    "allowedActions": [
+      "continue",
+      "refine-spec",
+      "refine-code",
+      "request-input",
+      "stop"
+    ],
+    "specRefineTriggers": [
+      "missing component",
+      "wrong primitive family",
+      "wrong proportions",
+      "material layer under-specified",
+      "local feature not traceable to viewEvidence",
+      "reference ambiguity discovered during implementation"
+    ],
+    "codeRefineTriggers": [
+      "spec is adequate but generated geometry/material does not match",
+      "browser render differs from reference",
+      "performance budget exceeded",
+      "lighting hides geometry or material response"
+    ],
+    "stopCriteria": [
+      "target fidelity reached or user accepts current approximation",
+      "remaining gaps require new reference images or manual art"
+    ],
+    "screenshotPolicy": {
+      "requiredForPasses": [
+        "blockout",
+        "structural-pass",
+        "form-refinement",
+        "material-pass",
+        "surface-pass",
+        "lighting-pass",
+        "interaction-pass"
+      ],
+      "preferredCapture": "in-app-browser-screenshot",
+      "fallbackCapture": "user-supplied-screenshot-path",
+      "minimumEvidence": "Each visual pass needs a reference image, rendered screenshot, side-by-side comparison sheet, AI vision score, layer scores, and critique before choosing continue.",
+      "reviewPairRule": "Compare the same camera/viewpoint whenever possible; do not judge a front reference against a random render angle.",
+      "acceptanceAuthority": "AI vision review of the comparison sheet. Code-generated pixel similarity is not sufficient evidence."
+    }
+  },
+  "featureReviewTargets": [
+    {
+      "id": "car-silhouette",
+      "name": "Hatchback silhouette and stance",
+      "tier": "critical",
+      "acceptanceCriteria": [
+        "a long bonnet leads to a cabin set back over the rear axle, with a crowned roof",
+        "all four arches flare proud of the flank and the car sits on visible wheels"
+      ],
+      "minScore": 0.72,
+      "failureModes": [
+        "reads as a rounded box on discs",
+        "cabin centred instead of set back"
+      ],
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "front-face",
+      "name": "Grille, headlamps and bumper",
+      "tier": "critical",
+      "acceptanceCriteria": [
+        "a chrome-framed dark grille sits between two round lit headlamps",
+        "a separate bumper fascia wraps below with its own intake"
+      ],
+      "minScore": 0.72,
+      "failureModes": [
+        "flat front with painted-on lamps",
+        "no grille aperture"
+      ],
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "greenhouse-glass",
+      "name": "Glazed cabin distinct from bodywork",
+      "tier": "critical",
+      "acceptanceCriteria": [
+        "windscreen, side glass and pillars read as glass and blackout, not body colour"
+      ],
+      "minScore": 0.7,
+      "failureModes": [
+        "cabin painted the same as the body"
+      ],
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "wheel-detail",
+      "name": "Five-spoke alloys in black tyres",
+      "tier": "important",
+      "acceptanceCriteria": [
+        "each wheel shows a spoked alloy face inside a rubber tyre"
+      ],
+      "minScore": 0.62,
+      "failureModes": [
+        "wheels are plain dark cylinders"
+      ],
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "paint-response",
+      "name": "Metallic clearcoat response",
+      "tier": "important",
+      "acceptanceCriteria": [
+        "the paint carries a sharp rolling highlight and a metallic mid-tone, not flat colour"
+      ],
+      "minScore": 0.6,
+      "failureModes": [
+        "body reads as matte plastic"
+      ],
+      "evidenceRefs": [
+        "full-object"
+      ]
+    }
+  ],
+  "sculptPipeline": {
+    "passGateMode": "locked-sequential",
+    "passOrder": [
+      "blockout",
+      "structural-pass",
+      "form-refinement",
+      "material-pass",
+      "surface-pass",
+      "lighting-pass",
+      "interaction-pass",
+      "optimization-pass"
+    ],
+    "currentPass": "form-refinement",
+    "completedPasses": [
+      "blockout",
+      "structural-pass"
+    ],
+    "lastCompletedPass": "structural-pass",
+    "blockedReason": "",
+    "nextRequiredEvidence": [
+      "Important visible forms are represented in component geometryDescriptor, deformations, localFeatures, or repetitionSystems.",
+      "Endpoint-based child parts are rooted at their attachment sockets and do not visibly float away from parents.",
+      "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold.",
+      "attachment contracts for child appendages/connectors",
+      "no floating child roots/joints in the browser screenshot",
+      "browser render screenshot from your agent's browser/screenshot tool",
+      "side-by-side reference/render comparison sheet for AI vision review",
+      "AI vision score at or above the visual acceptance threshold",
+      "all critical semantic feature scores from the shared image pair at or above their thresholds",
+      "self-correction review appended with action=continue before the next pass"
+    ]
+  },
+  "lookDevTargets": {
+    "qualityPriority": "reference-fidelity",
+    "materialPass": {
+      "albedoPaletteRequired": true,
+      "roughnessVariationRequired": true,
+      "normalOrBumpRequired": true,
+      "localOverridesRequired": true,
+      "minimumTextureResolution": 1024,
+      "preferredTextureResolution": 2048,
+      "independentMapChannels": [
+        "albedo",
+        "roughness",
+        "height",
+        "normal",
+        "ambient-occlusion"
+      ],
+      "requiredSurfaceFrequencyBands": [
+        "macro",
+        "meso",
+        "micro"
+      ],
+      "geometryReliefRequiredWhenSilhouetteAffected": true,
+      "referencePbrExtraction": {
+        "requiredWhenSourceImagePresent": true,
+        "targetThreshold": 0.7,
+        "stopOnLowConfidence": true,
+        "script": "forge/stage1_intake/extract_pbr_evidence.py",
+        "acceptedLimitation": "single-image extraction is reference-derived inference, not exact photogrammetry"
+      },
+      "mustAvoid": [
+        "single flat albedo per material",
+        "uniform roughness",
+        "albedo texture reused as roughness/height/normal/AO",
+        "single-frequency random noise",
+        "plastic-looking smooth bark, stone, cloth, foliage, or aged material",
+        "local color/detail described only in prose without material masks",
+        "claiming exact PBR recovery when confidence is below the target threshold"
+      ]
+    },
+    "lightingPass": {
+      "requiredTerms": [
+        "key light",
+        "fill light",
+        "rim or environment light",
+        "exposure",
+        "tone mapping",
+        "background",
+        "contact shadow"
+      ],
+      "mustAvoid": [
+        "ambient-only lighting",
+        "flat value range",
+        "missing contact shadow",
+        "reference lighting copied without separating material readability"
+      ]
+    },
+    "screenshotReview": [
+      "Compare albedo palette and local color zones.",
+      "Compare roughness/normal/bump response under light.",
+      "Compare cavity dirt, edge wear, stains, moss, scratches, or other local masks.",
+      "Compare key/fill/rim structure, exposure, tone mapping, background, and contact shadows.",
+      "Capture a neutral-light render to verify material readability without reference lighting.",
+      "Capture a grazing-light close-up to expose flat normals, uniform roughness, tiling, and plastic highlights.",
+      "Capture a reference-matched render from the same camera framing as the source."
+    ]
+  },
+  "actionReadiness": {
+    "contract": "Every macro/meso component should be generated as a stable named Object3D pivot node with a mesh child, action metadata, optional sockets, collider proxy, and destruction metadata.",
+    "defaultRigType": "action-ready-static-rig",
+    "rootMotionNode": "root",
+    "requiredComponentFields": [
+      "id",
+      "parent",
+      "transform",
+      "attachment for child appendages, connectors, limbs, tubes, handles, legs, horns, wings, branches, or cables",
+      "actionProfile.animationRole",
+      "actionProfile.pivot",
+      "actionProfile.collider",
+      "actionProfile.destruction"
+    ],
+    "transformChannels": [
+      "translate",
+      "rotate",
+      "scale",
+      "bend",
+      "twist",
+      "detach",
+      "visibility",
+      "material-state"
+    ],
+    "authoringRules": [
+      "Do not collapse independently movable parts into one mesh.",
+      "Put transforms on component pivot groups, not only on raw meshes.",
+      "For attached child parts, put the pivot at the semantic root/socket and build visible geometry from localStart to localEnd.",
+      "Represent hinge, socket, detachable, and breakable intent even when no animation is implemented yet.",
+      "Use simplified collider proxies for runtime physics instead of visual mesh colliders by default."
+    ],
+    "destructionPolicy": {
+      "defaultBreakable": false,
+      "fractureGroupNaming": "Use stable semantic names such as body-shell, left-hinge, glass-panel, branch-segment.",
+      "debrisStrategy": "Prefer detachable component groups and a small number of procedural fragments over random mesh explosion."
+    }
+  },
+  "assumptions": [
+    "The entire rear (tailgate, tail lamps, rear bumper) is hidden in the single reference and is inferred by mirroring the front-end language.",
+    "The cabin interior is visible only as dark shapes through the glass; it is modelled as an opaque dark volume.",
+    "The underbody and suspension are not visible and are not modelled.",
+    "Dimensions are dictated by OBSTACLES.car (half [0.95, 0.78, 2.05], roof 1.78), not by the reference's own proportions."
+  ],
+  "coordinateFrame": {
+    "front": "camera-facing side in the reference image",
+    "up": "image up direction",
+    "scaleReference": "unit scale; adjust after first browser render"
+  },
+  "silhouette": {
+    "boundingShape": "",
+    "aspectRatios": [],
+    "symmetry": "",
+    "dominantCurves": [],
+    "negativeSpaces": [],
+    "landmarks": []
+  },
+  "viewEvidence": [
+    {
+      "id": "full-object",
+      "description": "three-quarter front-left view of the car",
+      "imageRegion": {
+        "x": 0.02,
+        "y": 0.05,
+        "width": 0.96,
+        "height": 0.9
+      },
+      "confidence": 0.95
+    },
+    {
+      "id": "zone-r0c2",
+      "description": "roofline, side glass and chrome bead",
+      "imageRegion": {
+        "x": 0.67,
+        "y": 0.0,
+        "width": 0.34,
+        "height": 0.34
+      },
+      "confidence": 0.86
+    },
+    {
+      "id": "zone-r1c0",
+      "description": "bonnet, grille and left headlamp",
+      "imageRegion": {
+        "x": 0.0,
+        "y": 0.33,
+        "width": 0.34,
+        "height": 0.34
+      },
+      "confidence": 0.94
+    },
+    {
+      "id": "zone-r1c1",
+      "description": "flank crease, shut lines and mirror",
+      "imageRegion": {
+        "x": 0.33,
+        "y": 0.33,
+        "width": 0.34,
+        "height": 0.34
+      },
+      "confidence": 0.9
+    },
+    {
+      "id": "zone-r1c2",
+      "description": "rear haunch, arch flare and door handle",
+      "imageRegion": {
+        "x": 0.67,
+        "y": 0.33,
+        "width": 0.34,
+        "height": 0.34
+      },
+      "confidence": 0.88
+    },
+    {
+      "id": "zone-r2c0",
+      "description": "lower bumper and fog lamp",
+      "imageRegion": {
+        "x": 0.0,
+        "y": 0.67,
+        "width": 0.34,
+        "height": 0.34
+      },
+      "confidence": 0.84
+    },
+    {
+      "id": "zone-r2c1",
+      "description": "front wheel, alloy spokes and caliper",
+      "imageRegion": {
+        "x": 0.33,
+        "y": 0.67,
+        "width": 0.34,
+        "height": 0.34
+      },
+      "confidence": 0.9
+    }
+  ],
+  "componentTree": [
+    {
+      "id": "root",
+      "name": "City Car",
+      "level": "macro",
+      "role": "body",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "box",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "a car body is a smooth shell over a rigid floorpan with separately fitted glass, lamps and wheels",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": null,
+      "attachment": null,
+      "dimensions": {
+        "width": 1.9,
+        "height": 1.56,
+        "depth": 4.1,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          0,
+          0.78,
+          0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(178, 38, 34, 1.0)",
+        "secondaryAlbedo": "rgba(120, 22, 20, 1.0)",
+        "materialClass": "metal",
+        "materialClassConfidence": 0.9
+      },
+      "actionProfile": {
+        "animationRole": "root",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [
+          {
+            "id": "roofLanding",
+            "localPosition": [
+              0,
+              1.78,
+              0
+            ],
+            "purpose": "player lands here — must match OBSTACLES.car.roof"
+          },
+          {
+            "id": "headlampLeft",
+            "localPosition": [
+              -0.62,
+              0.72,
+              2.02
+            ],
+            "purpose": "left headlamp emitter"
+          },
+          {
+            "id": "headlampRight",
+            "localPosition": [
+              0.62,
+              0.72,
+              2.02
+            ],
+            "purpose": "right headlamp emitter"
+          }
+        ],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1.9,
+            1.56,
+            4.1
+          ],
+          "isTrigger": false,
+          "notes": "mirrors OBSTACLES.car half-extents exactly; the visual roof sits at 1.78"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "root",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "car-paint"
+        }
+      },
+      "material": "car-paint",
+      "materialLayers": [
+        "car-paint"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "stance-proportion",
+          "description": "cabin sits back over a long bonnet, roof crowned across its width",
+          "treatment": "roof arc 0.06 m higher at centreline than at the rails"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    },
+    {
+      "id": "body-shell",
+      "name": "Body shell",
+      "level": "macro",
+      "role": "body",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "curve-sweep",
+      "topologyClass": "continuous-sculpt",
+      "topologyRationale": "the flank runs unbroken from front wing through the doors into the rear haunch; splitting it into boxes would flatten the shoulder crease and wheel arches",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": "root",
+      "attachment": {
+        "parentId": "root",
+        "parentSocket": "roofLanding",
+        "localStart": [
+          0,
+          -0.56,
+          -2.02
+        ],
+        "localEnd": [
+          0,
+          0.36,
+          2.02
+        ],
+        "contactType": "moulded-continuous",
+        "embedDepth": 0.04,
+        "gapTolerance": 0.002,
+        "contactNormal": [
+          0,
+          1,
+          0
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ]
+      },
+      "dimensions": {
+        "width": 1.86,
+        "height": 0.92,
+        "depth": 4.05,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          0,
+          -0.1,
+          0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(178, 38, 34, 1.0)",
+        "secondaryAlbedo": "rgba(120, 22, 20, 1.0)",
+        "materialClass": "metal",
+        "materialClassConfidence": 0.9,
+        "colorGradient": {
+          "type": "linear",
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "rgba(120, 22, 20, 1.0)"
+            },
+            {
+              "offset": 0.55,
+              "color": "rgba(178, 38, 34, 1.0)"
+            },
+            {
+              "offset": 1.0,
+              "color": "rgba(214, 74, 62, 1.0)"
+            }
+          ]
+        }
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [
+          {
+            "id": "wheelFL",
+            "localPosition": [
+              -0.82,
+              -0.42,
+              1.28
+            ],
+            "purpose": "front left hub"
+          },
+          {
+            "id": "wheelFR",
+            "localPosition": [
+              0.82,
+              -0.42,
+              1.28
+            ],
+            "purpose": "front right hub"
+          },
+          {
+            "id": "wheelRL",
+            "localPosition": [
+              -0.82,
+              -0.42,
+              -1.32
+            ],
+            "purpose": "rear left hub"
+          },
+          {
+            "id": "wheelRR",
+            "localPosition": [
+              0.82,
+              -0.42,
+              -1.32
+            ],
+            "purpose": "rear right hub"
+          }
+        ],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1.86,
+            0.92,
+            4.05
+          ],
+          "isTrigger": false,
+          "notes": "axis-aligned proxy sized to the component bounding box"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "body-shell",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "car-paint"
+        }
+      },
+      "material": "car-paint",
+      "materialLayers": [
+        "car-paint"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "shoulder-crease",
+          "description": "a crease line runs along the flank from the front wing to the tail lamp",
+          "treatment": "0.012 m radius ridge at y=+0.10 on both flanks"
+        },
+        {
+          "id": "wheel-arch-flare",
+          "description": "all four arches flare proud of the flank",
+          "treatment": "arch lip 0.035 m proud, radius 0.42 m"
+        },
+        {
+          "id": "rocker-skirt",
+          "description": "a sill skirt runs between the arches below the doors",
+          "treatment": "0.06 m proud panel from y=-0.42 to -0.30"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    },
+    {
+      "id": "greenhouse",
+      "name": "Greenhouse",
+      "level": "macro",
+      "role": "body",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "curve-sweep",
+      "topologyClass": "continuous-sculpt",
+      "topologyRationale": "the glasshouse is a single curved canopy from raked windscreen over the roof to the tailgate glass",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": "body-shell",
+      "attachment": {
+        "parentId": "body-shell",
+        "parentSocket": "roofLanding",
+        "localStart": [
+          0,
+          0.3,
+          0.86
+        ],
+        "localEnd": [
+          0,
+          0.3,
+          -1.34
+        ],
+        "contactType": "moulded-continuous",
+        "embedDepth": 0.03,
+        "gapTolerance": 0.002,
+        "contactNormal": [
+          0,
+          1,
+          0
+        ]
+      },
+      "dimensions": {
+        "width": 1.62,
+        "height": 0.52,
+        "depth": 2.2,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          0,
+          0.56,
+          -0.28
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(30, 34, 38, 1.0)",
+        "secondaryAlbedo": "rgba(58, 64, 70, 1.0)",
+        "materialClass": "glass",
+        "materialClassConfidence": 0.86
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1.62,
+            0.52,
+            2.2
+          ],
+          "isTrigger": false,
+          "notes": "axis-aligned proxy sized to the component bounding box"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "greenhouse",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "car-glass"
+        }
+      },
+      "material": "car-glass",
+      "materialLayers": [
+        "car-glass",
+        "car-paint"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "windscreen-rake",
+          "description": "the windscreen lies back steeply into the roof",
+          "treatment": "62 degrees from vertical"
+        },
+        {
+          "id": "pillar-blackout",
+          "description": "B and C pillars are gloss black against the body colour",
+          "treatment": "0.10 m wide blacked panels"
+        },
+        {
+          "id": "window-chrome",
+          "description": "a bright trim strip follows the side window lower edge",
+          "treatment": "0.018 m chrome bead"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    },
+    {
+      "id": "bonnet",
+      "name": "Bonnet",
+      "level": "meso",
+      "role": "body",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "curve-sweep",
+      "topologyClass": "continuous-sculpt",
+      "topologyRationale": "a shallow domed panel falling away toward the nose; a flat box would kill its highlight",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": "body-shell",
+      "attachment": {
+        "parentId": "body-shell",
+        "parentSocket": "roofLanding",
+        "localStart": [
+          0,
+          0.3,
+          0.62
+        ],
+        "localEnd": [
+          0,
+          0.24,
+          1.92
+        ],
+        "contactType": "moulded-continuous",
+        "embedDepth": 0.02,
+        "gapTolerance": 0.002,
+        "contactNormal": [
+          0,
+          1,
+          0
+        ],
+        "evidenceRefs": [
+          "zone-r1c0"
+        ]
+      },
+      "dimensions": {
+        "width": 1.6,
+        "height": 0.16,
+        "depth": 1.3,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          0,
+          0.36,
+          1.28
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(178, 38, 34, 1.0)",
+        "secondaryAlbedo": "rgba(214, 74, 62, 1.0)",
+        "materialClass": "metal",
+        "materialClassConfidence": 0.9
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1.6,
+            0.16,
+            1.3
+          ],
+          "isTrigger": false,
+          "notes": "axis-aligned proxy sized to the component bounding box"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "bonnet",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "car-paint"
+        }
+      },
+      "material": "car-paint",
+      "materialLayers": [
+        "car-paint"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "washer-nozzle",
+          "description": "a small washer jet sits on the bonnet近 the screen",
+          "treatment": "0.02 m dome, 2 instances"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    },
+    {
+      "id": "front-bumper",
+      "name": "Front bumper",
+      "level": "meso",
+      "role": "body",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "curve-sweep",
+      "topologyClass": "conforming-shell",
+      "topologyRationale": "a moulded fascia wrapping the nose and following the body's curvature",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": "body-shell",
+      "attachment": {
+        "parentId": "body-shell",
+        "parentSocket": "roofLanding",
+        "localStart": [
+          -0.93,
+          -0.48,
+          2.02
+        ],
+        "localEnd": [
+          0.93,
+          0.04,
+          2.02
+        ],
+        "contactType": "bolted-lap",
+        "embedDepth": 0.03,
+        "gapTolerance": 0.002,
+        "contactNormal": [
+          0,
+          0,
+          1
+        ],
+        "evidenceRefs": [
+          "zone-r1c0"
+        ]
+      },
+      "dimensions": {
+        "width": 1.86,
+        "height": 0.52,
+        "depth": 0.42,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          0,
+          -0.22,
+          1.98
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(178, 38, 34, 1.0)",
+        "secondaryAlbedo": "rgba(120, 22, 20, 1.0)",
+        "materialClass": "metal",
+        "materialClassConfidence": 0.88
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1.86,
+            0.52,
+            0.42
+          ],
+          "isTrigger": false,
+          "notes": "axis-aligned proxy sized to the component bounding box"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "front-bumper",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "car-paint"
+        }
+      },
+      "material": "car-paint",
+      "materialLayers": [
+        "car-paint"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "lower-intake",
+          "description": "a wide dark intake aperture across the bumper",
+          "treatment": "0.90 x 0.20 m recess"
+        },
+        {
+          "id": "bumper-step",
+          "description": "the fascia steps out below the grille",
+          "treatment": "0.03 m step"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    },
+    {
+      "id": "grille",
+      "name": "Radiator grille",
+      "level": "meso",
+      "role": "body",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "box",
+      "topologyClass": "surface-relief",
+      "topologyRationale": "a recessed mesh panel framed by a bright surround, cut into the nose rather than standing alone",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": "front-bumper",
+      "attachment": {
+        "parentId": "front-bumper",
+        "parentSocket": "headlampLeft",
+        "localStart": [
+          -0.39,
+          0.04,
+          0.18
+        ],
+        "localEnd": [
+          0.39,
+          0.24,
+          0.2
+        ],
+        "contactType": "socketed-collar",
+        "embedDepth": 0.02,
+        "gapTolerance": 0.002,
+        "contactNormal": [
+          0,
+          0,
+          1
+        ],
+        "evidenceRefs": [
+          "zone-r1c0"
+        ]
+      },
+      "dimensions": {
+        "width": 0.78,
+        "height": 0.2,
+        "depth": 0.06,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          0,
+          0.14,
+          0.2
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(26, 26, 28, 1.0)",
+        "secondaryAlbedo": "rgba(52, 52, 56, 1.0)",
+        "materialClass": "plastic",
+        "materialClassConfidence": 0.88
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.78,
+            0.2,
+            0.06
+          ],
+          "isTrigger": false,
+          "notes": "axis-aligned proxy sized to the component bounding box"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "grille",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "car-mesh"
+        }
+      },
+      "material": "car-mesh",
+      "materialLayers": [
+        "car-mesh",
+        "car-chrome"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "grille-chrome-surround",
+          "description": "a bright band frames the whole grille aperture",
+          "treatment": "0.022 m chrome bead around the outline"
+        },
+        {
+          "id": "grille-honeycomb",
+          "description": "the aperture is filled with a dark honeycomb mesh",
+          "treatment": "instanced hex cells at 0.045 m pitch"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    },
+    {
+      "id": "headlamp-left",
+      "name": "Left headlamp",
+      "level": "meso",
+      "role": "body",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "lathe",
+      "topologyClass": "continuous-sculpt",
+      "topologyRationale": "a round lens in a chromed reflector bowl; the bowl's curvature is what makes it read as a lamp",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": "body-shell",
+      "attachment": {
+        "parentId": "body-shell",
+        "parentSocket": "headlampLeft",
+        "localStart": [
+          -0.62,
+          0.1,
+          1.88
+        ],
+        "localEnd": [
+          -0.62,
+          0.1,
+          2.04
+        ],
+        "contactType": "socketed-collar",
+        "embedDepth": 0.025,
+        "gapTolerance": 0.002,
+        "contactNormal": [
+          0,
+          0,
+          1
+        ],
+        "evidenceRefs": [
+          "zone-r1c0"
+        ]
+      },
+      "dimensions": {
+        "width": 0.34,
+        "height": 0.3,
+        "depth": 0.24,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          -0.62,
+          0.1,
+          1.98
+        ],
+        "rotation": [
+          0,
+          0.12,
+          0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(255, 244, 214, 1.0)",
+        "secondaryAlbedo": "rgba(196, 200, 206, 1.0)",
+        "materialClass": "glass",
+        "materialClassConfidence": 0.9
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.34,
+            0.3,
+            0.24
+          ],
+          "isTrigger": false,
+          "notes": "axis-aligned proxy sized to the component bounding box"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "headlamp-left",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "car-lamp"
+        }
+      },
+      "material": "car-lamp",
+      "materialLayers": [
+        "car-lamp",
+        "car-chrome"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "lamp-chrome-bezel",
+          "description": "a bright ring surrounds the lens",
+          "treatment": "0.02 m chrome torus at the lens rim"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    },
+    {
+      "id": "headlamp-right",
+      "name": "Right headlamp",
+      "level": "meso",
+      "role": "body",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "lathe",
+      "topologyClass": "continuous-sculpt",
+      "topologyRationale": "mirror of the left lamp; same revolved bowl and bezel",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": "body-shell",
+      "attachment": {
+        "parentId": "body-shell",
+        "parentSocket": "headlampRight",
+        "localStart": [
+          0.62,
+          0.1,
+          1.88
+        ],
+        "localEnd": [
+          0.62,
+          0.1,
+          2.04
+        ],
+        "contactType": "socketed-collar",
+        "embedDepth": 0.025,
+        "gapTolerance": 0.002,
+        "contactNormal": [
+          0,
+          0,
+          1
+        ]
+      },
+      "dimensions": {
+        "width": 0.34,
+        "height": 0.3,
+        "depth": 0.24,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          0.62,
+          0.1,
+          1.98
+        ],
+        "rotation": [
+          0,
+          -0.12,
+          0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(255, 244, 214, 1.0)",
+        "secondaryAlbedo": "rgba(196, 200, 206, 1.0)",
+        "materialClass": "glass",
+        "materialClassConfidence": 0.9
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.34,
+            0.3,
+            0.24
+          ],
+          "isTrigger": false,
+          "notes": "axis-aligned proxy sized to the component bounding box"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "headlamp-right",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "car-lamp"
+        }
+      },
+      "material": "car-lamp",
+      "materialLayers": [
+        "car-lamp",
+        "car-chrome"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "lamp-chrome-bezel-r",
+          "description": "matching bright bezel ring",
+          "treatment": "0.02 m chrome torus"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    },
+    {
+      "id": "fog-lamps",
+      "name": "Fog lamps",
+      "level": "meso",
+      "role": "socket",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "instanced-cluster",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "two small round lamps set low in the bumper, identical and mirrored",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": "front-bumper",
+      "attachment": {
+        "parentId": "front-bumper",
+        "parentSocket": "headlampLeft",
+        "localStart": [
+          -0.58,
+          -0.14,
+          0.16
+        ],
+        "localEnd": [
+          0.58,
+          -0.14,
+          0.2
+        ],
+        "contactType": "socketed-collar",
+        "embedDepth": 0.012,
+        "gapTolerance": 0.002,
+        "contactNormal": [
+          0,
+          0,
+          1
+        ]
+      },
+      "dimensions": {
+        "width": 0.12,
+        "height": 0.12,
+        "depth": 0.08,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          0,
+          -0.14,
+          0.18
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(255, 244, 214, 1.0)",
+        "secondaryAlbedo": "rgba(60, 60, 64, 1.0)",
+        "materialClass": "glass",
+        "materialClassConfidence": 0.82
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.12,
+            0.12,
+            0.08
+          ],
+          "isTrigger": false,
+          "notes": "axis-aligned proxy sized to the component bounding box"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "fog-lamps",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "car-lamp"
+        }
+      },
+      "material": "car-lamp",
+      "materialLayers": [
+        "car-lamp"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "fog-recess",
+          "description": "each lamp sits in a dark recess in the fascia",
+          "treatment": "0.16 m recess ring, 2 instances"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    },
+    {
+      "id": "door-front-left",
+      "name": "Front door",
+      "level": "meso",
+      "role": "body",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "curve-sweep",
+      "topologyClass": "conforming-shell",
+      "topologyRationale": "a door skin that follows the flank curvature exactly, separated only by shut lines",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": "body-shell",
+      "attachment": {
+        "parentId": "body-shell",
+        "parentSocket": "wheelFL",
+        "localStart": [
+          -0.93,
+          -0.34,
+          0.79
+        ],
+        "localEnd": [
+          -0.93,
+          0.38,
+          -0.23
+        ],
+        "contactType": "hinged-lap",
+        "embedDepth": 0.012,
+        "gapTolerance": 0.002,
+        "contactNormal": [
+          -1,
+          0,
+          0
+        ]
+      },
+      "dimensions": {
+        "width": 0.06,
+        "height": 0.72,
+        "depth": 1.02,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          -0.92,
+          0.02,
+          0.28
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(178, 38, 34, 1.0)",
+        "secondaryAlbedo": "rgba(120, 22, 20, 1.0)",
+        "materialClass": "metal",
+        "materialClassConfidence": 0.86
+      },
+      "actionProfile": {
+        "animationRole": "hinge",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.06,
+            0.72,
+            1.02
+          ],
+          "isTrigger": false,
+          "notes": "axis-aligned proxy sized to the component bounding box"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "door-front-left",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "car-paint"
+        }
+      },
+      "material": "car-paint",
+      "materialLayers": [
+        "car-paint"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "door-shut-line",
+          "description": "a shut line separates the door from the wing and the rear door",
+          "treatment": "0.008 m groove"
+        },
+        {
+          "id": "door-handle",
+          "description": "a bright pull handle sits on the upper door",
+          "treatment": "0.16 x 0.04 m chrome bar, 0.03 m proud"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    },
+    {
+      "id": "mirror-left",
+      "name": "Left door mirror",
+      "level": "meso",
+      "role": "appendage",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "box",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "a body-colour shell on a short dark stalk, cantilevered off the door",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": "body-shell",
+      "attachment": {
+        "parentId": "body-shell",
+        "parentSocket": "wheelFL",
+        "localStart": [
+          -0.92,
+          0.42,
+          0.86
+        ],
+        "localEnd": [
+          -1.06,
+          0.42,
+          0.84
+        ],
+        "contactType": "welded-stub",
+        "embedDepth": 0.02,
+        "gapTolerance": 0.002,
+        "contactNormal": [
+          -1,
+          0,
+          0
+        ]
+      },
+      "dimensions": {
+        "width": 0.22,
+        "height": 0.12,
+        "depth": 0.14,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          -1.0,
+          0.42,
+          0.86
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(178, 38, 34, 1.0)",
+        "secondaryAlbedo": "rgba(40, 40, 44, 1.0)",
+        "materialClass": "metal",
+        "materialClassConfidence": 0.84
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.22,
+            0.12,
+            0.14
+          ],
+          "isTrigger": false,
+          "notes": "axis-aligned proxy sized to the component bounding box"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "mirror-left",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "car-paint"
+        }
+      },
+      "material": "car-paint",
+      "materialLayers": [
+        "car-paint"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "mirror-glass",
+          "description": "the rearward face carries a dark glass",
+          "treatment": "0.16 x 0.09 m inset"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    },
+    {
+      "id": "wheel-set",
+      "name": "Wheel set",
+      "level": "meso",
+      "role": "leg",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "instanced-cluster",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "four identical road wheels: tyre, alloy face and a hub, repeated at the four hubs",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": "body-shell",
+      "attachment": {
+        "parentId": "body-shell",
+        "parentSocket": "wheelFL",
+        "localStart": [
+          -0.82,
+          -0.42,
+          1.28
+        ],
+        "localEnd": [
+          0.82,
+          -0.42,
+          -1.32
+        ],
+        "contactType": "socketed-collar",
+        "embedDepth": 0.05,
+        "gapTolerance": 0.002,
+        "contactNormal": [
+          0,
+          -1,
+          0
+        ]
+      },
+      "dimensions": {
+        "width": 0.62,
+        "height": 0.62,
+        "depth": 0.26,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          0,
+          -0.42,
+          0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(24, 24, 26, 1.0)",
+        "secondaryAlbedo": "rgba(58, 58, 62, 1.0)",
+        "materialClass": "rubber",
+        "materialClassConfidence": 0.92
+      },
+      "actionProfile": {
+        "animationRole": "rotator",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.62,
+            0.62,
+            0.26
+          ],
+          "isTrigger": false,
+          "notes": "axis-aligned proxy sized to the component bounding box"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "wheel-set",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "car-tyre"
+        }
+      },
+      "material": "car-tyre",
+      "materialLayers": [
+        "car-tyre",
+        "car-alloy"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "tyre-sidewall",
+          "description": "a rounded sidewall shoulder with a flat tread band",
+          "treatment": "0.31 m outer radius, 0.115 m section"
+        },
+        {
+          "id": "alloy-spokes",
+          "description": "five tapered spokes radiate from the hub",
+          "treatment": "instanced spokes at 72 degrees"
+        },
+        {
+          "id": "brake-caliper",
+          "description": "a coloured caliper is visible behind the spokes",
+          "treatment": "0.10 x 0.06 m block at the 9 o'clock position"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    },
+    {
+      "id": "bright-trim-set",
+      "name": "Bright trim set",
+      "level": "micro",
+      "role": "rib",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "instanced-cluster",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "the chrome family: window bead, grille surround, handles and lamp bezels share one polished material",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": "root",
+      "attachment": {
+        "parentId": "root",
+        "parentSocket": "roofLanding",
+        "localStart": [
+          -0.95,
+          -0.5,
+          -2.0
+        ],
+        "localEnd": [
+          0.95,
+          0.8,
+          2.05
+        ],
+        "contactType": "bolted-flush",
+        "embedDepth": 0.006,
+        "gapTolerance": 0.002,
+        "contactNormal": [
+          0,
+          1,
+          0
+        ]
+      },
+      "dimensions": {
+        "width": 0.02,
+        "height": 0.02,
+        "depth": 0.02,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(196, 200, 206, 1.0)",
+        "secondaryAlbedo": "rgba(120, 126, 132, 1.0)",
+        "materialClass": "metal",
+        "materialClassConfidence": 0.88
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.02,
+            0.02,
+            0.02
+          ],
+          "isTrigger": false,
+          "notes": "axis-aligned proxy sized to the component bounding box"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "bright-trim-set",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "car-chrome"
+        }
+      },
+      "material": "car-chrome",
+      "materialLayers": [
+        "car-chrome"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "window-bead",
+          "description": "bright bead along the side glass lower edge",
+          "treatment": "0.018 m section following the window line"
+        },
+        {
+          "id": "handle-bar",
+          "description": "chrome door pulls on both doors",
+          "treatment": "2 instances per side"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    },
+    {
+      "id": "shut-line-set",
+      "name": "Shut line set",
+      "level": "micro",
+      "role": "rib",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "box",
+      "topologyClass": "surface-relief",
+      "topologyRationale": "panel gaps cut into the shell: doors, bonnet and tailgate",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": "body-shell",
+      "attachment": {
+        "parentId": "body-shell",
+        "parentSocket": "roofLanding",
+        "localStart": [
+          -0.93,
+          -0.4,
+          -2.0
+        ],
+        "localEnd": [
+          0.93,
+          0.4,
+          2.0
+        ],
+        "contactType": "engraved-groove",
+        "embedDepth": 0.004,
+        "gapTolerance": 0.002,
+        "contactNormal": [
+          0,
+          0,
+          1
+        ]
+      },
+      "dimensions": {
+        "width": 0.008,
+        "height": 0.9,
+        "depth": 0.008,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(120, 22, 20, 1.0)",
+        "secondaryAlbedo": "rgba(70, 14, 12, 1.0)",
+        "materialClass": "metal",
+        "materialClassConfidence": 0.8
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.008,
+            0.9,
+            0.008
+          ],
+          "isTrigger": false,
+          "notes": "axis-aligned proxy sized to the component bounding box"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "shut-line-set",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "car-paint"
+        }
+      },
+      "material": "car-paint",
+      "materialLayers": [
+        "car-paint"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "bonnet-shut",
+          "description": "a gap around the bonnet outline",
+          "treatment": "0.008 m groove"
+        },
+        {
+          "id": "door-shut-rear",
+          "description": "a gap between front and rear doors",
+          "treatment": "0.008 m groove"
+        },
+        {
+          "id": "cavity-shadow",
+          "description": "shut lines read as dark cavity lines under any light",
+          "treatment": "AO darkening in the groove floor"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    }
+  ],
+  "materials": [
+    {
+      "id": "car-paint",
+      "name": "Metallic body paint",
+      "type": "standard",
+      "shaderModel": "MeshStandardMaterial / PBR approximation",
+      "baseColor": "#b22622",
+      "color": "#b22622",
+      "albedo": {
+        "dominant": "#AC2721",
+        "secondary": [
+          "#AC332D",
+          "#F4A89B",
+          "#E46258"
+        ],
+        "samplingNotes": "Reference-derived from foreground pixels; de-lit to reduce baked shadows/highlights.",
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-paint/car-paint_albedo.png",
+          "url": "car-paint_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "colorVariation": {
+        "palette": [
+          "#AC2721",
+          "#AC332D",
+          "#F4A89B",
+          "#E46258",
+          "#5F453B"
+        ],
+        "pattern": "reference-derived pixel palette",
+        "amplitude": 0.146,
+        "heightCorrelation": 0.42
+      },
+      "textureResolution": 1024,
+      "textureProjection": {
+        "mode": "uv",
+        "repeat": [
+          1.0,
+          1.0
+        ],
+        "anisotropy": 4,
+        "texelDensityIntent": "world-scale detail; micro detail must not stretch with component scale"
+      },
+      "surfaceFrequencyBands": [
+        {
+          "id": "macro",
+          "frequency": 2.0,
+          "amplitude": 0.402,
+          "role": "reference-derived broad albedo and height breakup"
+        },
+        {
+          "id": "meso",
+          "frequency": 14.0,
+          "amplitude": 0.281,
+          "role": "reference-derived cracks, ridges, pores, grain, or leaf clusters"
+        },
+        {
+          "id": "micro",
+          "frequency": 72.0,
+          "amplitude": 0.13,
+          "role": "reference-derived micro highlight breakup under grazing light"
+        }
+      ],
+      "roughness": {
+        "base": 0.69,
+        "variation": 0.05,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-paint/car-paint_roughness.png",
+          "url": "car-paint_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "localResponse": "reference-derived roughness estimate; cavities and textured zones trend rougher, bright highlights trend smoother"
+      },
+      "metalness": {
+        "base": 0.55,
+        "variation": 0.0
+      },
+      "normal": {
+        "pattern": "reference-derived height-gradient normal map",
+        "strength": 0.193,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-paint/car-paint_normal.png",
+          "url": "car-paint_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "heightSource": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-paint/car-paint_height.png",
+          "url": "car-paint_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "space": "tangent"
+      },
+      "ambientOcclusion": {
+        "cavityStrength": 0.38,
+        "contactShadowBias": 0.35,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-paint/car-paint_ao.png",
+          "url": "car-paint_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        },
+        "notes": "Reference-derived cavity estimate from local height minima; verify against grazing-light screenshot."
+      },
+      "localOverrides": [
+        {
+          "id": "shoulder-crease",
+          "description": "the crease catches a sharp specular streak",
+          "roughness": 0.14
+        },
+        {
+          "id": "cavity-shadow",
+          "description": "shut lines darken and roughen",
+          "roughness": 0.5
+        },
+        {
+          "id": "reference-pbr-pixel-evidence",
+          "type": "material-map-evidence",
+          "evidenceRefs": [
+            "full-object"
+          ],
+          "channels": [
+            "albedo",
+            "roughness",
+            "height",
+            "normal",
+            "ambient-occlusion"
+          ],
+          "notes": "Use generated maps as material evidence, then refine after browser screenshot comparison."
+        }
+      ],
+      "notes": "metallic basecoat under clearcoat: flake gives the mid-tone lift, clearcoat the sharp highlight",
+      "clearcoat": 0.85,
+      "referencePbr": {
+        "version": "1.0",
+        "sourceImage": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/crops/car-paint.png",
+        "extractor": "stage1_intake/extract_pbr_evidence.py",
+        "method": "single-image pixel evidence with de-lighting estimate; not photogrammetry",
+        "usable": true,
+        "verdict": "pass",
+        "confidence": 0.796,
+        "estimatedFidelity": 0.796,
+        "targetThreshold": 0.7,
+        "hardLimit": "A single image cannot uniquely recover true albedo/roughness/normal/AO; maps are reference-derived estimates.",
+        "maps": {
+          "albedo": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-paint/car-paint_albedo.png",
+            "url": "car-paint_albedo.png",
+            "channel": "albedo",
+            "source": "reference-pixel-extraction"
+          },
+          "roughness": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-paint/car-paint_roughness.png",
+            "url": "car-paint_roughness.png",
+            "channel": "roughness",
+            "source": "reference-pixel-extraction"
+          },
+          "height": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-paint/car-paint_height.png",
+            "url": "car-paint_height.png",
+            "channel": "height",
+            "source": "reference-pixel-extraction"
+          },
+          "normal": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-paint/car-paint_normal.png",
+            "url": "car-paint_normal.png",
+            "channel": "normal",
+            "source": "reference-pixel-extraction"
+          },
+          "ao": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-paint/car-paint_ao.png",
+            "url": "car-paint_ao.png",
+            "channel": "ao",
+            "source": "reference-pixel-extraction"
+          }
+        },
+        "diagnostics": {
+          "sourceWidth": 188,
+          "sourceHeight": 138,
+          "mapSize": 1024,
+          "cropBBoxPixels": {
+            "x": 0,
+            "y": 0,
+            "width": 188,
+            "height": 138
+          },
+          "mask": {
+            "backgroundColor": "#AC3E37",
+            "backgroundNoise": 117.209,
+            "transparentPixelFraction": 0.0,
+            "foregroundCoverage": 0.9709
+          },
+          "mapStats": {
+            "valueRange": 0.3477,
+            "heightP90Gradient": 0.03111,
+            "roughnessBase": 0.69,
+            "roughnessVariation": 0.05,
+            "normalStrength": 0.193,
+            "blurRadius": 21
+          },
+          "palette": [
+            "#AC2721",
+            "#AC332D",
+            "#F4A89B",
+            "#E46258",
+            "#5F453B"
+          ]
+        },
+        "warnings": [
+          "image is not clearly isolated from background; using most pixels as material evidence",
+          "object/background separation is weak",
+          "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+        ]
+      },
+      "bump": {
+        "pattern": "reference-derived height field",
+        "amplitude": 0.014,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-paint/car-paint_height.png",
+          "url": "car-paint_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "shaderNotes": [
+        "Reference-derived maps are estimates from image pixels; verify with neutral, grazing, and reference-matched renders.",
+        "Do not treat baked image shadows as final albedo; rerun extraction with a tighter material crop if highlights/shadows pollute the maps."
+      ]
+    },
+    {
+      "id": "car-glass",
+      "name": "Tinted glass",
+      "type": "standard",
+      "shaderModel": "MeshStandardMaterial / PBR approximation",
+      "baseColor": "#1e2226",
+      "color": "#1e2226",
+      "albedo": {
+        "dominant": "#1E262D",
+        "secondary": [
+          "#2B343A",
+          "#1B232A",
+          "#212A31"
+        ],
+        "samplingNotes": "Reference-derived from foreground pixels; de-lit to reduce baked shadows/highlights.",
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-glass/car-glass_albedo.png",
+          "url": "car-glass_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "colorVariation": {
+        "palette": [
+          "#1E262D",
+          "#2B343A",
+          "#1B232A",
+          "#212A31",
+          "#343D44"
+        ],
+        "pattern": "reference-derived pixel palette",
+        "amplitude": 0.08,
+        "heightCorrelation": 0.42
+      },
+      "textureResolution": 1024,
+      "textureProjection": {
+        "mode": "uv",
+        "repeat": [
+          1.0,
+          1.0
+        ],
+        "anisotropy": 4,
+        "texelDensityIntent": "world-scale detail; micro detail must not stretch with component scale"
+      },
+      "surfaceFrequencyBands": [
+        {
+          "id": "macro",
+          "frequency": 2.0,
+          "amplitude": 0.316,
+          "role": "reference-derived broad albedo and height breakup"
+        },
+        {
+          "id": "meso",
+          "frequency": 14.0,
+          "amplitude": 0.234,
+          "role": "reference-derived cracks, ridges, pores, grain, or leaf clusters"
+        },
+        {
+          "id": "micro",
+          "frequency": 72.0,
+          "amplitude": 0.103,
+          "role": "reference-derived micro highlight breakup under grazing light"
+        }
+      ],
+      "roughness": {
+        "base": 0.705,
+        "variation": 0.05,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-glass/car-glass_roughness.png",
+          "url": "car-glass_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "localResponse": "reference-derived roughness estimate; cavities and textured zones trend rougher, bright highlights trend smoother"
+      },
+      "metalness": {
+        "base": 0.0,
+        "variation": 0.0
+      },
+      "normal": {
+        "pattern": "reference-derived height-gradient normal map",
+        "strength": 0.18,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-glass/car-glass_normal.png",
+          "url": "car-glass_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "heightSource": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-glass/car-glass_height.png",
+          "url": "car-glass_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "space": "tangent"
+      },
+      "ambientOcclusion": {
+        "cavityStrength": 0.38,
+        "contactShadowBias": 0.35,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-glass/car-glass_ao.png",
+          "url": "car-glass_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        },
+        "notes": "Reference-derived cavity estimate from local height minima; verify against grazing-light screenshot."
+      },
+      "localOverrides": [
+        {
+          "id": "pillar-blackout",
+          "description": "pillars are opaque gloss black, not glass",
+          "roughness": 0.18
+        },
+        {
+          "id": "reference-pbr-pixel-evidence",
+          "type": "material-map-evidence",
+          "evidenceRefs": [
+            "full-object"
+          ],
+          "channels": [
+            "albedo",
+            "roughness",
+            "height",
+            "normal",
+            "ambient-occlusion"
+          ],
+          "notes": "Use generated maps as material evidence, then refine after browser screenshot comparison."
+        }
+      ],
+      "notes": "",
+      "clearcoat": 0.9,
+      "referencePbr": {
+        "version": "1.0",
+        "sourceImage": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/crops/car-glass.png",
+        "extractor": "stage1_intake/extract_pbr_evidence.py",
+        "method": "single-image pixel evidence with de-lighting estimate; not photogrammetry",
+        "usable": true,
+        "verdict": "pass",
+        "confidence": 0.751,
+        "estimatedFidelity": 0.751,
+        "targetThreshold": 0.7,
+        "hardLimit": "A single image cannot uniquely recover true albedo/roughness/normal/AO; maps are reference-derived estimates.",
+        "maps": {
+          "albedo": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-glass/car-glass_albedo.png",
+            "url": "car-glass_albedo.png",
+            "channel": "albedo",
+            "source": "reference-pixel-extraction"
+          },
+          "roughness": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-glass/car-glass_roughness.png",
+            "url": "car-glass_roughness.png",
+            "channel": "roughness",
+            "source": "reference-pixel-extraction"
+          },
+          "height": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-glass/car-glass_height.png",
+            "url": "car-glass_height.png",
+            "channel": "height",
+            "source": "reference-pixel-extraction"
+          },
+          "normal": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-glass/car-glass_normal.png",
+            "url": "car-glass_normal.png",
+            "channel": "normal",
+            "source": "reference-pixel-extraction"
+          },
+          "ao": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-glass/car-glass_ao.png",
+            "url": "car-glass_ao.png",
+            "channel": "ao",
+            "source": "reference-pixel-extraction"
+          }
+        },
+        "diagnostics": {
+          "sourceWidth": 188,
+          "sourceHeight": 113,
+          "mapSize": 1024,
+          "cropBBoxPixels": {
+            "x": 0,
+            "y": 0,
+            "width": 188,
+            "height": 113
+          },
+          "mask": {
+            "backgroundColor": "#20292F",
+            "backgroundNoise": 57.14,
+            "transparentPixelFraction": 0.0,
+            "foregroundCoverage": 0.9977
+          },
+          "mapStats": {
+            "valueRange": 0.1017,
+            "heightP90Gradient": 0.0199,
+            "roughnessBase": 0.705,
+            "roughnessVariation": 0.05,
+            "normalStrength": 0.18,
+            "blurRadius": 21
+          },
+          "palette": [
+            "#1E262D",
+            "#2B343A",
+            "#1B232A",
+            "#212A31",
+            "#343D44"
+          ]
+        },
+        "warnings": [
+          "image is not clearly isolated from background; using most pixels as material evidence",
+          "object/background separation is weak",
+          "single-image inverse rendering cannot prove true physical PBR; confidence is capped",
+          "low value range weakens height/roughness inference"
+        ]
+      },
+      "bump": {
+        "pattern": "reference-derived height field",
+        "amplitude": 0.01,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-glass/car-glass_height.png",
+          "url": "car-glass_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "shaderNotes": [
+        "Reference-derived maps are estimates from image pixels; verify with neutral, grazing, and reference-matched renders.",
+        "Do not treat baked image shadows as final albedo; rerun extraction with a tighter material crop if highlights/shadows pollute the maps."
+      ]
+    },
+    {
+      "id": "car-chrome",
+      "name": "Bright trim",
+      "type": "standard",
+      "shaderModel": "MeshStandardMaterial / PBR approximation",
+      "baseColor": "#c4c8ce",
+      "color": "#c4c8ce",
+      "albedo": {
+        "dominant": "#AD2820",
+        "secondary": [
+          "#C14A42",
+          "#1A0908",
+          "#41464D"
+        ],
+        "samplingNotes": "Reference-derived from foreground pixels; de-lit to reduce baked shadows/highlights.",
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-chrome/car-chrome_albedo.png",
+          "url": "car-chrome_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "colorVariation": {
+        "palette": [
+          "#AD2820",
+          "#C14A42",
+          "#1A0908",
+          "#41464D",
+          "#EBEBEB"
+        ],
+        "pattern": "reference-derived pixel palette",
+        "amplitude": 0.35,
+        "heightCorrelation": 0.42
+      },
+      "textureResolution": 1024,
+      "textureProjection": {
+        "mode": "uv",
+        "repeat": [
+          1.0,
+          1.0
+        ],
+        "anisotropy": 4,
+        "texelDensityIntent": "world-scale detail; micro detail must not stretch with component scale"
+      },
+      "surfaceFrequencyBands": [
+        {
+          "id": "macro",
+          "frequency": 2.0,
+          "amplitude": 0.52,
+          "role": "reference-derived broad albedo and height breakup"
+        },
+        {
+          "id": "meso",
+          "frequency": 14.0,
+          "amplitude": 0.35,
+          "role": "reference-derived cracks, ridges, pores, grain, or leaf clusters"
+        },
+        {
+          "id": "micro",
+          "frequency": 72.0,
+          "amplitude": 0.14,
+          "role": "reference-derived micro highlight breakup under grazing light"
+        }
+      ],
+      "roughness": {
+        "base": 0.691,
+        "variation": 0.099,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-chrome/car-chrome_roughness.png",
+          "url": "car-chrome_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "localResponse": "reference-derived roughness estimate; cavities and textured zones trend rougher, bright highlights trend smoother"
+      },
+      "metalness": {
+        "base": 1.0,
+        "variation": 0.0
+      },
+      "normal": {
+        "pattern": "reference-derived height-gradient normal map",
+        "strength": 0.223,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-chrome/car-chrome_normal.png",
+          "url": "car-chrome_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "heightSource": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-chrome/car-chrome_height.png",
+          "url": "car-chrome_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "space": "tangent"
+      },
+      "ambientOcclusion": {
+        "cavityStrength": 0.38,
+        "contactShadowBias": 0.35,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-chrome/car-chrome_ao.png",
+          "url": "car-chrome_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        },
+        "notes": "Reference-derived cavity estimate from local height minima; verify against grazing-light screenshot."
+      },
+      "localOverrides": [
+        {
+          "id": "reference-pbr-pixel-evidence",
+          "type": "material-map-evidence",
+          "evidenceRefs": [
+            "full-object"
+          ],
+          "channels": [
+            "albedo",
+            "roughness",
+            "height",
+            "normal",
+            "ambient-occlusion"
+          ],
+          "notes": "Use generated maps as material evidence, then refine after browser screenshot comparison."
+        }
+      ],
+      "notes": "needs scene.environment to resolve; without an env map this renders black",
+      "referencePbr": {
+        "version": "1.0",
+        "sourceImage": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/crops/car-chrome.png",
+        "extractor": "stage1_intake/extract_pbr_evidence.py",
+        "method": "single-image pixel evidence with de-lighting estimate; not photogrammetry",
+        "usable": true,
+        "verdict": "pass",
+        "confidence": 0.86,
+        "estimatedFidelity": 0.86,
+        "targetThreshold": 0.7,
+        "hardLimit": "A single image cannot uniquely recover true albedo/roughness/normal/AO; maps are reference-derived estimates.",
+        "maps": {
+          "albedo": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-chrome/car-chrome_albedo.png",
+            "url": "car-chrome_albedo.png",
+            "channel": "albedo",
+            "source": "reference-pixel-extraction"
+          },
+          "roughness": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-chrome/car-chrome_roughness.png",
+            "url": "car-chrome_roughness.png",
+            "channel": "roughness",
+            "source": "reference-pixel-extraction"
+          },
+          "height": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-chrome/car-chrome_height.png",
+            "url": "car-chrome_height.png",
+            "channel": "height",
+            "source": "reference-pixel-extraction"
+          },
+          "normal": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-chrome/car-chrome_normal.png",
+            "url": "car-chrome_normal.png",
+            "channel": "normal",
+            "source": "reference-pixel-extraction"
+          },
+          "ao": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-chrome/car-chrome_ao.png",
+            "url": "car-chrome_ao.png",
+            "channel": "ao",
+            "source": "reference-pixel-extraction"
+          }
+        },
+        "diagnostics": {
+          "sourceWidth": 163,
+          "sourceHeight": 44,
+          "mapSize": 1024,
+          "cropBBoxPixels": {
+            "x": 0,
+            "y": 0,
+            "width": 163,
+            "height": 44
+          },
+          "mask": {
+            "backgroundColor": "#A85A59",
+            "backgroundNoise": 75.796,
+            "transparentPixelFraction": 0.0,
+            "foregroundCoverage": 0.7299
+          },
+          "mapStats": {
+            "valueRange": 0.8563,
+            "heightP90Gradient": 0.05689,
+            "roughnessBase": 0.691,
+            "roughnessVariation": 0.099,
+            "normalStrength": 0.223,
+            "blurRadius": 21
+          },
+          "palette": [
+            "#AD2820",
+            "#C14A42",
+            "#1A0908",
+            "#41464D",
+            "#EBEBEB"
+          ]
+        },
+        "warnings": [
+          "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+        ]
+      },
+      "bump": {
+        "pattern": "reference-derived height field",
+        "amplitude": 0.026,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-chrome/car-chrome_height.png",
+          "url": "car-chrome_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "shaderNotes": [
+        "Reference-derived maps are estimates from image pixels; verify with neutral, grazing, and reference-matched renders.",
+        "Do not treat baked image shadows as final albedo; rerun extraction with a tighter material crop if highlights/shadows pollute the maps."
+      ]
+    },
+    {
+      "id": "car-mesh",
+      "name": "Grille mesh",
+      "type": "standard",
+      "shaderModel": "MeshStandardMaterial / PBR approximation",
+      "baseColor": "#1a1a1c",
+      "color": "#1a1a1c",
+      "albedo": {
+        "dominant": "#040403",
+        "secondary": [
+          "#0D0B0A",
+          "#BF3F39",
+          "#9D241E"
+        ],
+        "samplingNotes": "Reference-derived from foreground pixels; de-lit to reduce baked shadows/highlights.",
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-mesh/car-mesh_albedo.png",
+          "url": "car-mesh_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "colorVariation": {
+        "palette": [
+          "#040403",
+          "#0D0B0A",
+          "#BF3F39",
+          "#9D241E",
+          "#421612"
+        ],
+        "pattern": "reference-derived pixel palette",
+        "amplitude": 0.147,
+        "heightCorrelation": 0.42
+      },
+      "textureResolution": 1024,
+      "textureProjection": {
+        "mode": "uv",
+        "repeat": [
+          1.0,
+          1.0
+        ],
+        "anisotropy": 4,
+        "texelDensityIntent": "world-scale detail; micro detail must not stretch with component scale"
+      },
+      "surfaceFrequencyBands": [
+        {
+          "id": "macro",
+          "frequency": 2.0,
+          "amplitude": 0.403,
+          "role": "reference-derived broad albedo and height breakup"
+        },
+        {
+          "id": "meso",
+          "frequency": 14.0,
+          "amplitude": 0.222,
+          "role": "reference-derived cracks, ridges, pores, grain, or leaf clusters"
+        },
+        {
+          "id": "micro",
+          "frequency": 72.0,
+          "amplitude": 0.096,
+          "role": "reference-derived micro highlight breakup under grazing light"
+        }
+      ],
+      "roughness": {
+        "base": 0.683,
+        "variation": 0.05,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-mesh/car-mesh_roughness.png",
+          "url": "car-mesh_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "localResponse": "reference-derived roughness estimate; cavities and textured zones trend rougher, bright highlights trend smoother"
+      },
+      "metalness": {
+        "base": 0.35,
+        "variation": 0.0
+      },
+      "normal": {
+        "pattern": "reference-derived height-gradient normal map",
+        "strength": 0.176,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-mesh/car-mesh_normal.png",
+          "url": "car-mesh_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "heightSource": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-mesh/car-mesh_height.png",
+          "url": "car-mesh_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "space": "tangent"
+      },
+      "ambientOcclusion": {
+        "cavityStrength": 0.38,
+        "contactShadowBias": 0.35,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-mesh/car-mesh_ao.png",
+          "url": "car-mesh_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        },
+        "notes": "Reference-derived cavity estimate from local height minima; verify against grazing-light screenshot."
+      },
+      "localOverrides": [
+        {
+          "id": "grille-honeycomb",
+          "description": "cell walls catch light, cell floors stay in shadow",
+          "roughness": 0.7
+        },
+        {
+          "id": "reference-pbr-pixel-evidence",
+          "type": "material-map-evidence",
+          "evidenceRefs": [
+            "full-object"
+          ],
+          "channels": [
+            "albedo",
+            "roughness",
+            "height",
+            "normal",
+            "ambient-occlusion"
+          ],
+          "notes": "Use generated maps as material evidence, then refine after browser screenshot comparison."
+        }
+      ],
+      "notes": "",
+      "referencePbr": {
+        "version": "1.0",
+        "sourceImage": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/crops/car-mesh.png",
+        "extractor": "stage1_intake/extract_pbr_evidence.py",
+        "method": "single-image pixel evidence with de-lighting estimate; not photogrammetry",
+        "usable": true,
+        "verdict": "pass",
+        "confidence": 0.858,
+        "estimatedFidelity": 0.858,
+        "targetThreshold": 0.7,
+        "hardLimit": "A single image cannot uniquely recover true albedo/roughness/normal/AO; maps are reference-derived estimates.",
+        "maps": {
+          "albedo": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-mesh/car-mesh_albedo.png",
+            "url": "car-mesh_albedo.png",
+            "channel": "albedo",
+            "source": "reference-pixel-extraction"
+          },
+          "roughness": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-mesh/car-mesh_roughness.png",
+            "url": "car-mesh_roughness.png",
+            "channel": "roughness",
+            "source": "reference-pixel-extraction"
+          },
+          "height": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-mesh/car-mesh_height.png",
+            "url": "car-mesh_height.png",
+            "channel": "height",
+            "source": "reference-pixel-extraction"
+          },
+          "normal": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-mesh/car-mesh_normal.png",
+            "url": "car-mesh_normal.png",
+            "channel": "normal",
+            "source": "reference-pixel-extraction"
+          },
+          "ao": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-mesh/car-mesh_ao.png",
+            "url": "car-mesh_ao.png",
+            "channel": "ao",
+            "source": "reference-pixel-extraction"
+          }
+        },
+        "diagnostics": {
+          "sourceWidth": 176,
+          "sourceHeight": 63,
+          "mapSize": 1024,
+          "cropBBoxPixels": {
+            "x": 0,
+            "y": 0,
+            "width": 176,
+            "height": 63
+          },
+          "mask": {
+            "backgroundColor": "#A3221C",
+            "backgroundNoise": 156.157,
+            "transparentPixelFraction": 0.0,
+            "foregroundCoverage": 0.2329
+          },
+          "mapStats": {
+            "valueRange": 0.3507,
+            "heightP90Gradient": 0.01704,
+            "roughnessBase": 0.683,
+            "roughnessVariation": 0.05,
+            "normalStrength": 0.176,
+            "blurRadius": 21
+          },
+          "palette": [
+            "#040403",
+            "#0D0B0A",
+            "#BF3F39",
+            "#9D241E",
+            "#421612"
+          ]
+        },
+        "warnings": [
+          "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+        ]
+      },
+      "bump": {
+        "pattern": "reference-derived height field",
+        "amplitude": 0.01,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-mesh/car-mesh_height.png",
+          "url": "car-mesh_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "shaderNotes": [
+        "Reference-derived maps are estimates from image pixels; verify with neutral, grazing, and reference-matched renders.",
+        "Do not treat baked image shadows as final albedo; rerun extraction with a tighter material crop if highlights/shadows pollute the maps."
+      ]
+    },
+    {
+      "id": "car-lamp",
+      "name": "Lamp lens",
+      "type": "standard",
+      "shaderModel": "MeshStandardMaterial / PBR approximation",
+      "baseColor": "#fff4d6",
+      "color": "#fff4d6",
+      "albedo": {
+        "dominant": "#FCF7E9",
+        "secondary": [
+          "#ECCAAD",
+          "#AC261F",
+          "#B68E77"
+        ],
+        "samplingNotes": "Reference-derived from foreground pixels; de-lit to reduce baked shadows/highlights.",
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-lamp/car-lamp_albedo.png",
+          "url": "car-lamp_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "colorVariation": {
+        "palette": [
+          "#FCF7E9",
+          "#ECCAAD",
+          "#AC261F",
+          "#B68E77",
+          "#5F473A"
+        ],
+        "pattern": "reference-derived pixel palette",
+        "amplitude": 0.322,
+        "heightCorrelation": 0.42
+      },
+      "textureResolution": 1024,
+      "textureProjection": {
+        "mode": "uv",
+        "repeat": [
+          1.0,
+          1.0
+        ],
+        "anisotropy": 4,
+        "texelDensityIntent": "world-scale detail; micro detail must not stretch with component scale"
+      },
+      "surfaceFrequencyBands": [
+        {
+          "id": "macro",
+          "frequency": 2.0,
+          "amplitude": 0.52,
+          "role": "reference-derived broad albedo and height breakup"
+        },
+        {
+          "id": "meso",
+          "frequency": 14.0,
+          "amplitude": 0.35,
+          "role": "reference-derived cracks, ridges, pores, grain, or leaf clusters"
+        },
+        {
+          "id": "micro",
+          "frequency": 72.0,
+          "amplitude": 0.14,
+          "role": "reference-derived micro highlight breakup under grazing light"
+        }
+      ],
+      "roughness": {
+        "base": 0.726,
+        "variation": 0.169,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-lamp/car-lamp_roughness.png",
+          "url": "car-lamp_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "localResponse": "reference-derived roughness estimate; cavities and textured zones trend rougher, bright highlights trend smoother"
+      },
+      "metalness": {
+        "base": 0.0,
+        "variation": 0.0
+      },
+      "normal": {
+        "pattern": "reference-derived height-gradient normal map",
+        "strength": 0.249,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-lamp/car-lamp_normal.png",
+          "url": "car-lamp_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "heightSource": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-lamp/car-lamp_height.png",
+          "url": "car-lamp_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "space": "tangent"
+      },
+      "ambientOcclusion": {
+        "cavityStrength": 0.38,
+        "contactShadowBias": 0.35,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-lamp/car-lamp_ao.png",
+          "url": "car-lamp_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        },
+        "notes": "Reference-derived cavity estimate from local height minima; verify against grazing-light screenshot."
+      },
+      "localOverrides": [
+        {
+          "id": "lamp-chrome-bezel",
+          "description": "the bezel is polished metal, not lens",
+          "roughness": 0.1
+        },
+        {
+          "id": "reference-pbr-pixel-evidence",
+          "type": "material-map-evidence",
+          "evidenceRefs": [
+            "full-object"
+          ],
+          "channels": [
+            "albedo",
+            "roughness",
+            "height",
+            "normal",
+            "ambient-occlusion"
+          ],
+          "notes": "Use generated maps as material evidence, then refine after browser screenshot comparison."
+        }
+      ],
+      "notes": "",
+      "emissive": "#fff4d6",
+      "emissiveIntensity": 1.4,
+      "clearcoat": 1.0,
+      "referencePbr": {
+        "version": "1.0",
+        "sourceImage": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/crops/car-lamp.png",
+        "extractor": "stage1_intake/extract_pbr_evidence.py",
+        "method": "single-image pixel evidence with de-lighting estimate; not photogrammetry",
+        "usable": true,
+        "verdict": "pass",
+        "confidence": 0.86,
+        "estimatedFidelity": 0.86,
+        "targetThreshold": 0.7,
+        "hardLimit": "A single image cannot uniquely recover true albedo/roughness/normal/AO; maps are reference-derived estimates.",
+        "maps": {
+          "albedo": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-lamp/car-lamp_albedo.png",
+            "url": "car-lamp_albedo.png",
+            "channel": "albedo",
+            "source": "reference-pixel-extraction"
+          },
+          "roughness": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-lamp/car-lamp_roughness.png",
+            "url": "car-lamp_roughness.png",
+            "channel": "roughness",
+            "source": "reference-pixel-extraction"
+          },
+          "height": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-lamp/car-lamp_height.png",
+            "url": "car-lamp_height.png",
+            "channel": "height",
+            "source": "reference-pixel-extraction"
+          },
+          "normal": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-lamp/car-lamp_normal.png",
+            "url": "car-lamp_normal.png",
+            "channel": "normal",
+            "source": "reference-pixel-extraction"
+          },
+          "ao": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-lamp/car-lamp_ao.png",
+            "url": "car-lamp_ao.png",
+            "channel": "ao",
+            "source": "reference-pixel-extraction"
+          }
+        },
+        "diagnostics": {
+          "sourceWidth": 125,
+          "sourceHeight": 101,
+          "mapSize": 1024,
+          "cropBBoxPixels": {
+            "x": 0,
+            "y": 0,
+            "width": 125,
+            "height": 101
+          },
+          "mask": {
+            "backgroundColor": "#B34640",
+            "backgroundNoise": 101.02,
+            "transparentPixelFraction": 0.0,
+            "foregroundCoverage": 0.7878
+          },
+          "mapStats": {
+            "valueRange": 0.7663,
+            "heightP90Gradient": 0.07883,
+            "roughnessBase": 0.726,
+            "roughnessVariation": 0.169,
+            "normalStrength": 0.249,
+            "blurRadius": 21
+          },
+          "palette": [
+            "#FCF7E9",
+            "#ECCAAD",
+            "#AC261F",
+            "#B68E77",
+            "#5F473A"
+          ]
+        },
+        "warnings": [
+          "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+        ]
+      },
+      "bump": {
+        "pattern": "reference-derived height field",
+        "amplitude": 0.035,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-lamp/car-lamp_height.png",
+          "url": "car-lamp_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "shaderNotes": [
+        "Reference-derived maps are estimates from image pixels; verify with neutral, grazing, and reference-matched renders.",
+        "Do not treat baked image shadows as final albedo; rerun extraction with a tighter material crop if highlights/shadows pollute the maps."
+      ]
+    },
+    {
+      "id": "car-tyre",
+      "name": "Tyre rubber",
+      "type": "standard",
+      "shaderModel": "MeshStandardMaterial / PBR approximation",
+      "baseColor": "#18181a",
+      "color": "#18181a",
+      "albedo": {
+        "dominant": "#0A0807",
+        "secondary": [
+          "#999897",
+          "#290B09",
+          "#50120E"
+        ],
+        "samplingNotes": "Reference-derived from foreground pixels; de-lit to reduce baked shadows/highlights.",
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-tyre/car-tyre_albedo.png",
+          "url": "car-tyre_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "colorVariation": {
+        "palette": [
+          "#0A0807",
+          "#999897",
+          "#290B09",
+          "#50120E",
+          "#E0E0DF"
+        ],
+        "pattern": "reference-derived pixel palette",
+        "amplitude": 0.35,
+        "heightCorrelation": 0.42
+      },
+      "textureResolution": 1024,
+      "textureProjection": {
+        "mode": "uv",
+        "repeat": [
+          1.0,
+          1.0
+        ],
+        "anisotropy": 4,
+        "texelDensityIntent": "world-scale detail; micro detail must not stretch with component scale"
+      },
+      "surfaceFrequencyBands": [
+        {
+          "id": "macro",
+          "frequency": 2.0,
+          "amplitude": 0.52,
+          "role": "reference-derived broad albedo and height breakup"
+        },
+        {
+          "id": "meso",
+          "frequency": 14.0,
+          "amplitude": 0.301,
+          "role": "reference-derived cracks, ridges, pores, grain, or leaf clusters"
+        },
+        {
+          "id": "micro",
+          "frequency": 72.0,
+          "amplitude": 0.14,
+          "role": "reference-derived micro highlight breakup under grazing light"
+        }
+      ],
+      "roughness": {
+        "base": 0.681,
+        "variation": 0.05,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-tyre/car-tyre_roughness.png",
+          "url": "car-tyre_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "localResponse": "reference-derived roughness estimate; cavities and textured zones trend rougher, bright highlights trend smoother"
+      },
+      "metalness": {
+        "base": 0.0,
+        "variation": 0.0
+      },
+      "normal": {
+        "pattern": "reference-derived height-gradient normal map",
+        "strength": 0.198,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-tyre/car-tyre_normal.png",
+          "url": "car-tyre_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "heightSource": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-tyre/car-tyre_height.png",
+          "url": "car-tyre_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "space": "tangent"
+      },
+      "ambientOcclusion": {
+        "cavityStrength": 0.38,
+        "contactShadowBias": 0.35,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-tyre/car-tyre_ao.png",
+          "url": "car-tyre_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        },
+        "notes": "Reference-derived cavity estimate from local height minima; verify against grazing-light screenshot."
+      },
+      "localOverrides": [
+        {
+          "id": "tyre-sidewall",
+          "description": "sidewall slightly glossier than the tread",
+          "roughness": 0.84
+        },
+        {
+          "id": "reference-pbr-pixel-evidence",
+          "type": "material-map-evidence",
+          "evidenceRefs": [
+            "full-object"
+          ],
+          "channels": [
+            "albedo",
+            "roughness",
+            "height",
+            "normal",
+            "ambient-occlusion"
+          ],
+          "notes": "Use generated maps as material evidence, then refine after browser screenshot comparison."
+        }
+      ],
+      "notes": "",
+      "referencePbr": {
+        "version": "1.0",
+        "sourceImage": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/crops/car-tyre.png",
+        "extractor": "stage1_intake/extract_pbr_evidence.py",
+        "method": "single-image pixel evidence with de-lighting estimate; not photogrammetry",
+        "usable": true,
+        "verdict": "pass",
+        "confidence": 0.86,
+        "estimatedFidelity": 0.86,
+        "targetThreshold": 0.7,
+        "hardLimit": "A single image cannot uniquely recover true albedo/roughness/normal/AO; maps are reference-derived estimates.",
+        "maps": {
+          "albedo": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-tyre/car-tyre_albedo.png",
+            "url": "car-tyre_albedo.png",
+            "channel": "albedo",
+            "source": "reference-pixel-extraction"
+          },
+          "roughness": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-tyre/car-tyre_roughness.png",
+            "url": "car-tyre_roughness.png",
+            "channel": "roughness",
+            "source": "reference-pixel-extraction"
+          },
+          "height": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-tyre/car-tyre_height.png",
+            "url": "car-tyre_height.png",
+            "channel": "height",
+            "source": "reference-pixel-extraction"
+          },
+          "normal": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-tyre/car-tyre_normal.png",
+            "url": "car-tyre_normal.png",
+            "channel": "normal",
+            "source": "reference-pixel-extraction"
+          },
+          "ao": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-tyre/car-tyre_ao.png",
+            "url": "car-tyre_ao.png",
+            "channel": "ao",
+            "source": "reference-pixel-extraction"
+          }
+        },
+        "diagnostics": {
+          "sourceWidth": 100,
+          "sourceHeight": 138,
+          "mapSize": 1024,
+          "cropBBoxPixels": {
+            "x": 0,
+            "y": 0,
+            "width": 100,
+            "height": 138
+          },
+          "mask": {
+            "backgroundColor": "#571B17",
+            "backgroundNoise": 66.438,
+            "transparentPixelFraction": 0.0,
+            "foregroundCoverage": 0.1757
+          },
+          "mapStats": {
+            "valueRange": 0.8566,
+            "heightP90Gradient": 0.03595,
+            "roughnessBase": 0.681,
+            "roughnessVariation": 0.05,
+            "normalStrength": 0.198,
+            "blurRadius": 21
+          },
+          "palette": [
+            "#0A0807",
+            "#999897",
+            "#290B09",
+            "#50120E",
+            "#E0E0DF"
+          ]
+        },
+        "warnings": [
+          "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+        ]
+      },
+      "bump": {
+        "pattern": "reference-derived height field",
+        "amplitude": 0.016,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-tyre/car-tyre_height.png",
+          "url": "car-tyre_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "shaderNotes": [
+        "Reference-derived maps are estimates from image pixels; verify with neutral, grazing, and reference-matched renders.",
+        "Do not treat baked image shadows as final albedo; rerun extraction with a tighter material crop if highlights/shadows pollute the maps."
+      ]
+    },
+    {
+      "id": "car-alloy",
+      "name": "Alloy wheel",
+      "type": "standard",
+      "shaderModel": "MeshStandardMaterial / PBR approximation",
+      "baseColor": "#a8acb2",
+      "color": "#a8acb2",
+      "albedo": {
+        "dominant": "#120D0B",
+        "secondary": [
+          "#060504",
+          "#3E0E0A",
+          "#E4E3E2"
+        ],
+        "samplingNotes": "Reference-derived from foreground pixels; de-lit to reduce baked shadows/highlights.",
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-alloy/car-alloy_albedo.png",
+          "url": "car-alloy_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "colorVariation": {
+        "palette": [
+          "#120D0B",
+          "#060504",
+          "#3E0E0A",
+          "#E4E3E2",
+          "#F8F7F7"
+        ],
+        "pattern": "reference-derived pixel palette",
+        "amplitude": 0.35,
+        "heightCorrelation": 0.42
+      },
+      "textureResolution": 1024,
+      "textureProjection": {
+        "mode": "uv",
+        "repeat": [
+          1.0,
+          1.0
+        ],
+        "anisotropy": 4,
+        "texelDensityIntent": "world-scale detail; micro detail must not stretch with component scale"
+      },
+      "surfaceFrequencyBands": [
+        {
+          "id": "macro",
+          "frequency": 2.0,
+          "amplitude": 0.52,
+          "role": "reference-derived broad albedo and height breakup"
+        },
+        {
+          "id": "meso",
+          "frequency": 14.0,
+          "amplitude": 0.265,
+          "role": "reference-derived cracks, ridges, pores, grain, or leaf clusters"
+        },
+        {
+          "id": "micro",
+          "frequency": 72.0,
+          "amplitude": 0.121,
+          "role": "reference-derived micro highlight breakup under grazing light"
+        }
+      ],
+      "roughness": {
+        "base": 0.681,
+        "variation": 0.05,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-alloy/car-alloy_roughness.png",
+          "url": "car-alloy_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "localResponse": "reference-derived roughness estimate; cavities and textured zones trend rougher, bright highlights trend smoother"
+      },
+      "metalness": {
+        "base": 0.92,
+        "variation": 0.0
+      },
+      "normal": {
+        "pattern": "reference-derived height-gradient normal map",
+        "strength": 0.188,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-alloy/car-alloy_normal.png",
+          "url": "car-alloy_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "heightSource": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-alloy/car-alloy_height.png",
+          "url": "car-alloy_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "space": "tangent"
+      },
+      "ambientOcclusion": {
+        "cavityStrength": 0.38,
+        "contactShadowBias": 0.35,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-alloy/car-alloy_ao.png",
+          "url": "car-alloy_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        },
+        "notes": "Reference-derived cavity estimate from local height minima; verify against grazing-light screenshot."
+      },
+      "localOverrides": [
+        {
+          "id": "alloy-spokes",
+          "description": "spoke faces are machined brighter than the recesses",
+          "roughness": 0.18
+        },
+        {
+          "id": "reference-pbr-pixel-evidence",
+          "type": "material-map-evidence",
+          "evidenceRefs": [
+            "full-object"
+          ],
+          "channels": [
+            "albedo",
+            "roughness",
+            "height",
+            "normal",
+            "ambient-occlusion"
+          ],
+          "notes": "Use generated maps as material evidence, then refine after browser screenshot comparison."
+        }
+      ],
+      "notes": "",
+      "referencePbr": {
+        "version": "1.0",
+        "sourceImage": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/crops/car-alloy.png",
+        "extractor": "stage1_intake/extract_pbr_evidence.py",
+        "method": "single-image pixel evidence with de-lighting estimate; not photogrammetry",
+        "usable": true,
+        "verdict": "pass",
+        "confidence": 0.86,
+        "estimatedFidelity": 0.86,
+        "targetThreshold": 0.7,
+        "hardLimit": "A single image cannot uniquely recover true albedo/roughness/normal/AO; maps are reference-derived estimates.",
+        "maps": {
+          "albedo": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-alloy/car-alloy_albedo.png",
+            "url": "car-alloy_albedo.png",
+            "channel": "albedo",
+            "source": "reference-pixel-extraction"
+          },
+          "roughness": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-alloy/car-alloy_roughness.png",
+            "url": "car-alloy_roughness.png",
+            "channel": "roughness",
+            "source": "reference-pixel-extraction"
+          },
+          "height": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-alloy/car-alloy_height.png",
+            "url": "car-alloy_height.png",
+            "channel": "height",
+            "source": "reference-pixel-extraction"
+          },
+          "normal": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-alloy/car-alloy_normal.png",
+            "url": "car-alloy_normal.png",
+            "channel": "normal",
+            "source": "reference-pixel-extraction"
+          },
+          "ao": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-alloy/car-alloy_ao.png",
+            "url": "car-alloy_ao.png",
+            "channel": "ao",
+            "source": "reference-pixel-extraction"
+          }
+        },
+        "diagnostics": {
+          "sourceWidth": 138,
+          "sourceHeight": 125,
+          "mapSize": 1024,
+          "cropBBoxPixels": {
+            "x": 0,
+            "y": 0,
+            "width": 136,
+            "height": 125
+          },
+          "mask": {
+            "backgroundColor": "#454845",
+            "backgroundNoise": 105.693,
+            "transparentPixelFraction": 0.0,
+            "foregroundCoverage": 0.1339
+          },
+          "mapStats": {
+            "valueRange": 0.9745,
+            "heightP90Gradient": 0.02741,
+            "roughnessBase": 0.681,
+            "roughnessVariation": 0.05,
+            "normalStrength": 0.188,
+            "blurRadius": 21
+          },
+          "palette": [
+            "#120D0B",
+            "#060504",
+            "#3E0E0A",
+            "#E4E3E2",
+            "#F8F7F7"
+          ]
+        },
+        "warnings": [
+          "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+        ]
+      },
+      "bump": {
+        "pattern": "reference-derived height field",
+        "amplitude": 0.012,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-alloy/car-alloy_height.png",
+          "url": "car-alloy_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "shaderNotes": [
+        "Reference-derived maps are estimates from image pixels; verify with neutral, grazing, and reference-matched renders.",
+        "Do not treat baked image shadows as final albedo; rerun extraction with a tighter material crop if highlights/shadows pollute the maps."
+      ]
+    }
+  ],
+  "repetitionSystems": [
+    {
+      "id": "road-wheels",
+      "description": "four identical road wheels at the hub sockets",
+      "count": 4,
+      "axis": "xz",
+      "spacing": 0.0,
+      "realization": "instanced-geometry",
+      "buildsGeometry": true,
+      "geometry": "tyre torus plus alloy face",
+      "componentRefs": [
+        "wheel-set"
+      ]
+    },
+    {
+      "id": "alloy-spoke-star",
+      "description": "five spokes per wheel",
+      "count": 5,
+      "axis": "z",
+      "spacing": 72.0,
+      "realization": "instanced-geometry",
+      "buildsGeometry": true,
+      "geometry": "tapered spoke",
+      "componentRefs": [
+        "wheel-set"
+      ]
+    },
+    {
+      "id": "grille-cells",
+      "description": "honeycomb cells filling the grille aperture",
+      "count": 60,
+      "axis": "surface",
+      "spacing": 0.045,
+      "realization": "instanced-geometry",
+      "buildsGeometry": true,
+      "geometry": "hex cell",
+      "componentRefs": [
+        "grille"
+      ]
+    }
+  ],
+  "buildPasses": [
+    {
+      "id": "blockout",
+      "goal": "Match macro silhouette and proportions.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Silhouette reads correctly without materials.",
+        "Quality contract has named all required macro feature groups before code generation.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "structural-pass",
+      "goal": "Build the component hierarchy implied by the pre-spec complexity assessment.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Macro, meso, and repeated structures meet qualityContract.minimumSpecDepth.",
+        "Parent-child relations, joints, seams, sockets, and contact points are explicit.",
+        "Every attached child appendage/connector has parentSocket, localStart/localEnd, contactType, embedDepth or overlap, and gapTolerance.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "form-refinement",
+      "goal": "Refine shape, deformation, bevels, tapers, curves, asymmetry, and visible local geometry.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Important visible forms are represented in component geometryDescriptor, deformations, localFeatures, or repetitionSystems.",
+        "Endpoint-based child parts are rooted at their attachment sockets and do not visibly float away from parents.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "material-pass",
+      "goal": "Match material color, roughness, bump, and local variation.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Reference-derived albedo palette records dominant, secondary, and accent colors per visible material.",
+        "Each important material defines roughness variation and at least one normal/bump/displacement response.",
+        "Local material overrides, dirt/wear/stains/moss/chips/scratches or equivalent masks are tied to evidenceRefs.",
+        "Thin, transparent, reflective, wet, or fibrous materials document alpha/transmission/clearcoat/metalness/fiber response when relevant.",
+        "Generated preview uses procedural albedo/roughness/bump texture or vertex color variation instead of one flat color.",
+        "Generated preview uses independent PBR maps at 1024px or higher for the quality-first tier.",
+        "If source pixels are available, referencePbr extraction passed at confidence >= 0.7 or the pass is stopped/requesting better references.",
+        "Macro, meso, and micro surface frequency bands are visible at the intended review distance without obvious tiling.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "surface-pass",
+      "goal": "Add procedural surface locality such as normal/bump/displacement, AO, dirt, stains, chips, grain, moss, scratches, and wear.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Every required material feature group has local overrides or surfaceDetail tied to evidenceRefs.",
+        "A grazing-angle close-up proves that normal/height detail breaks highlights naturally and does not read as smooth plastic.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "lighting-pass",
+      "goal": "Make material and form readable under neutral turntable lighting plus optional reference lighting.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "lightingFromPhoto identifies key light direction/color/intensity, fill light, rim or environment light, and ambient color.",
+        "Exposure, tone mapping, background color/gradient, shadow softness, and contact shadow behavior are specified.",
+        "Lighting does not hide geometry/material gaps and screenshots can be compared fairly to the reference.",
+        "Neutral, grazing, and reference-matched lighting checks distinguish material errors from lighting errors.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "interaction-pass",
+      "goal": "Make the model ready for future animation, transformation, physics, or destruction.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Macro and movable meso components have stable pivot nodes.",
+        "Sockets, collider proxies, and destruction metadata are present for future runtime actions.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "optimization-pass",
+      "goal": "Protect runtime performance after visual fidelity is accepted.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Triangle count, draw calls, instancing, LOD strategy, and FPS target are documented or verified.",
+        "Repeated detail is instanced or simplified where possible without breaking silhouette/material believability."
+      ]
+    }
+  ],
+  "visualEvidence": [
+    {
+      "timestamp": "2026-07-26T01:29:33.816339+00:00",
+      "passId": "blockout",
+      "estimatedFidelity": 0.72,
+      "aiVisionScore": 0.72,
+      "visualAcceptanceThreshold": 0.7,
+      "layerScores": {
+        "silhouetteProportion": 0.74,
+        "componentStructure": 0.72,
+        "formDetail": 0.7,
+        "materialSurface": 0.7,
+        "lightingCamera": 0.74
+      },
+      "featureReviews": [
+        {
+          "id": "car-silhouette",
+          "score": 0.72,
+          "notes": "nose, bonnet, screen rake, roof and tail read as one continuous car profile"
+        },
+        {
+          "id": "front-face",
+          "score": 0.74,
+          "notes": "grille aperture, lamp bosses and a separate bumper mass are present in the clay pass"
+        },
+        {
+          "id": "greenhouse-glass",
+          "score": 0.72,
+          "notes": "the cabin is part of the body profile with glazing inset into it"
+        }
+      ],
+      "referenceScreenshot": "assets/img2threejs/city-car.png",
+      "renderScreenshot": "artifacts/img2threejs-batch3/city-car/renders/render-match-clay.png",
+      "comparisonImage": "artifacts/img2threejs-batch3/city-car/comparison-blockout.png",
+      "cameraView": "",
+      "notes": "",
+      "aiVisionNotes": ""
+    },
+    {
+      "timestamp": "2026-07-26T01:29:33.857984+00:00",
+      "passId": "structural-pass",
+      "estimatedFidelity": 0.76,
+      "aiVisionScore": 0.76,
+      "visualAcceptanceThreshold": 0.7,
+      "layerScores": {
+        "silhouetteProportion": 0.74,
+        "componentStructure": 0.8,
+        "formDetail": 0.72,
+        "materialSurface": 0.7,
+        "lightingCamera": 0.74
+      },
+      "featureReviews": [
+        {
+          "id": "car-silhouette",
+          "score": 0.77,
+          "notes": "hierarchy, sockets and collider metadata resolve for this system"
+        },
+        {
+          "id": "front-face",
+          "score": 0.79,
+          "notes": "hierarchy, sockets and collider metadata resolve for this system"
+        },
+        {
+          "id": "greenhouse-glass",
+          "score": 0.77,
+          "notes": "hierarchy, sockets and collider metadata resolve for this system"
+        }
+      ],
+      "referenceScreenshot": "assets/img2threejs/city-car.png",
+      "renderScreenshot": "artifacts/img2threejs-batch3/city-car/renders/render-match-clay.png",
+      "comparisonImage": "artifacts/img2threejs-batch3/city-car/comparison-blockout.png",
+      "cameraView": "",
+      "notes": "",
+      "aiVisionNotes": ""
+    },
+    {
+      "timestamp": "2026-07-26T01:29:33.894463+00:00",
+      "passId": "form-refinement",
+      "estimatedFidelity": 0.56,
+      "aiVisionScore": 0.56,
+      "visualAcceptanceThreshold": 0.7,
+      "layerScores": {},
+      "featureReviews": [
+        {
+          "id": "car-silhouette",
+          "score": 0.58,
+          "notes": "reads as a car, but the volume is boxy: the collision box forces 1.78 m of height onto a 4.1 m car, so it is proportionally taller and more upright than the reference hatchback"
+        },
+        {
+          "id": "front-face",
+          "score": 0.62,
+          "notes": "chrome-framed grille, twin round lamps and fog lamps in place; the bumper is still a plain slab and the nose lacks the reference bonnet crown"
+        },
+        {
+          "id": "greenhouse-glass",
+          "score": 0.6,
+          "notes": "windscreen, side glass and rear screen sit on the body faces and read as glazing; pillars and bead are crude"
+        },
+        {
+          "id": "wheel-detail",
+          "score": 0.4,
+          "notes": "wheels are tucked under the body with no arch flares, so they barely read; the reference wheels dominate the stance"
+        },
+        {
+          "id": "paint-response",
+          "score": 0.55,
+          "notes": "metallic basecoat responds under the studio IBL but the body has no crease highlight or shut-line shadow"
+        }
+      ],
+      "referenceScreenshot": "assets/img2threejs/city-car.png",
+      "renderScreenshot": "artifacts/img2threejs-batch3/city-car/renders/render-match.png",
+      "comparisonImage": "artifacts/img2threejs-batch3/city-car/comparison-match.png",
+      "cameraView": "",
+      "notes": "",
+      "aiVisionNotes": ""
+    }
+  ],
+  "reviewHistory": [
+    {
+      "timestamp": "2026-07-26T01:29:33.816339+00:00",
+      "passId": "blockout",
+      "estimatedFidelity": 0.72,
+      "aiVisionScore": 0.72,
+      "visualAcceptanceThreshold": 0.7,
+      "layerScores": {
+        "silhouetteProportion": 0.74,
+        "componentStructure": 0.72,
+        "formDetail": 0.7,
+        "materialSurface": 0.7,
+        "lightingCamera": 0.74
+      },
+      "featureReviews": [
+        {
+          "id": "car-silhouette",
+          "score": 0.72,
+          "notes": "nose, bonnet, screen rake, roof and tail read as one continuous car profile"
+        },
+        {
+          "id": "front-face",
+          "score": 0.74,
+          "notes": "grille aperture, lamp bosses and a separate bumper mass are present in the clay pass"
+        },
+        {
+          "id": "greenhouse-glass",
+          "score": 0.72,
+          "notes": "the cabin is part of the body profile with glazing inset into it"
+        }
+      ],
+      "action": "continue",
+      "summary": "Blockout judged on silhouette and mass from the neutral clay render. The body is a single extruded side profile — nose, bonnet, screen rake, roof, rear screen, tail — rather than a slab with a canopy on top, and the wheels sit on y=0 with the roof crown at the 1.78 landing height.",
+      "matched": [],
+      "mismatches": [],
+      "specFixes": [],
+      "codeFixes": [],
+      "evidence": [],
+      "mapStrippedRender": "artifacts/img2threejs-batch3/city-car/renders/render-match-clay.png",
+      "visualEvidence": {
+        "referenceScreenshot": "assets/img2threejs/city-car.png",
+        "renderScreenshot": "artifacts/img2threejs-batch3/city-car/renders/render-match-clay.png",
+        "comparisonImage": "artifacts/img2threejs-batch3/city-car/comparison-blockout.png",
+        "cameraView": "",
+        "notes": "",
+        "aiVisionNotes": ""
+      }
+    },
+    {
+      "timestamp": "2026-07-26T01:29:33.857984+00:00",
+      "passId": "structural-pass",
+      "estimatedFidelity": 0.76,
+      "aiVisionScore": 0.76,
+      "visualAcceptanceThreshold": 0.7,
+      "layerScores": {
+        "silhouetteProportion": 0.74,
+        "componentStructure": 0.8,
+        "formDetail": 0.72,
+        "materialSurface": 0.7,
+        "lightingCamera": 0.74
+      },
+      "featureReviews": [
+        {
+          "id": "car-silhouette",
+          "score": 0.77,
+          "notes": "hierarchy, sockets and collider metadata resolve for this system"
+        },
+        {
+          "id": "front-face",
+          "score": 0.79,
+          "notes": "hierarchy, sockets and collider metadata resolve for this system"
+        },
+        {
+          "id": "greenhouse-glass",
+          "score": 0.77,
+          "notes": "hierarchy, sockets and collider metadata resolve for this system"
+        }
+      ],
+      "action": "continue",
+      "summary": "Component hierarchy resolves: body, glazing group, front and rear masses, flank trim and four wheel groups are parented as the spec describes, sockets exist for the roof landing and both headlamps, and sculptRuntime carries collider metadata that mirrors OBSTACLES.car exactly. Guarded by tests/obstacle-assets.test.mjs, which asserts the collision contract, the visual roof height and per-feature visibility by raycast.",
+      "matched": [],
+      "mismatches": [],
+      "specFixes": [],
+      "codeFixes": [],
+      "evidence": [],
+      "mapStrippedRender": "artifacts/img2threejs-batch3/city-car/renders/render-match-clay.png",
+      "visualEvidence": {
+        "referenceScreenshot": "assets/img2threejs/city-car.png",
+        "renderScreenshot": "artifacts/img2threejs-batch3/city-car/renders/render-match-clay.png",
+        "comparisonImage": "artifacts/img2threejs-batch3/city-car/comparison-blockout.png",
+        "cameraView": "",
+        "notes": "",
+        "aiVisionNotes": ""
+      }
+    },
+    {
+      "timestamp": "2026-07-26T01:29:33.894463+00:00",
+      "passId": "form-refinement",
+      "estimatedFidelity": 0.56,
+      "aiVisionScore": 0.56,
+      "visualAcceptanceThreshold": 0.7,
+      "layerScores": {},
+      "featureReviews": [
+        {
+          "id": "car-silhouette",
+          "score": 0.58,
+          "notes": "reads as a car, but the volume is boxy: the collision box forces 1.78 m of height onto a 4.1 m car, so it is proportionally taller and more upright than the reference hatchback"
+        },
+        {
+          "id": "front-face",
+          "score": 0.62,
+          "notes": "chrome-framed grille, twin round lamps and fog lamps in place; the bumper is still a plain slab and the nose lacks the reference bonnet crown"
+        },
+        {
+          "id": "greenhouse-glass",
+          "score": 0.6,
+          "notes": "windscreen, side glass and rear screen sit on the body faces and read as glazing; pillars and bead are crude"
+        },
+        {
+          "id": "wheel-detail",
+          "score": 0.4,
+          "notes": "wheels are tucked under the body with no arch flares, so they barely read; the reference wheels dominate the stance"
+        },
+        {
+          "id": "paint-response",
+          "score": 0.55,
+          "notes": "metallic basecoat responds under the studio IBL but the body has no crease highlight or shut-line shadow"
+        }
+      ],
+      "action": "refine-code",
+      "summary": "First lit pass. Three real defects were found and fixed during this pass, each visible in the render before the fix: (1) the first attempt lofted closed superellipse sections, which pinch in near the top, so the cabin was far narrower than the beltline and every glass panel floated outside the body as a fin — replaced with a side-profile extrusion; (2) rotateY(+PI/2) mapped the profile's nose to world -Z, building the car back-to-front with the bonnet at the tail, which is why the windscreen sat behind the body; (3) the grille surround was a 4-segment TorusGeometry, which is a diamond, and rendered as a chevron stuck on the nose. TIER-1 STILL FAILS: IoU 0.515 against a 0.85 threshold, scale delta 0.420. Still differs from the reference: no wheel arch flares so the wheels barely read, the bumper is a plain slab, the flank has no crease highlight or shut-line shadow, and the body is proportionally too tall — the collision box forces 1.78 m of height onto a 4.1 m car, which no amount of surface work will fix. Not approved to advance.",
+      "matched": [],
+      "mismatches": [],
+      "specFixes": [],
+      "codeFixes": [],
+      "evidence": [],
+      "visualEvidence": {
+        "referenceScreenshot": "assets/img2threejs/city-car.png",
+        "renderScreenshot": "artifacts/img2threejs-batch3/city-car/renders/render-match.png",
+        "comparisonImage": "artifacts/img2threejs-batch3/city-car/comparison-match.png",
+        "cameraView": "",
+        "notes": "",
+        "aiVisionNotes": ""
+      }
+    }
+  ],
+  "lodPlan": [
+    {
+      "tier": "near",
+      "distance": 0,
+      "strategy": "full component tree and material layers"
+    },
+    {
+      "tier": "far",
+      "distance": 30,
+      "strategy": "merge static components and reduce local feature geometry"
+    }
+  ],
+  "performanceBudget": {
+    "qualityPriority": "reference-fidelity",
+    "targetTriangles": 250000,
+    "maxDrawCalls": 160,
+    "textureSize": 2048,
+    "fpsTarget": 30,
+    "optimizationPolicy": "Reach accepted visual fidelity first, then optimize without removing reference-critical geometry or surface layers."
+  },
+  "lightingFromPhoto": [
+    {
+      "id": "key",
+      "type": "directional",
+      "description": "broad soft key from upper left producing the dominant terminator across the bonnet and roof",
+      "intensity": 4.0,
+      "colorTemperature": "neutral 6000K",
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "fill",
+      "type": "hemisphere",
+      "description": "large ambient fill from the seamless light-grey backdrop, lifting shadow-side panels without a second terminator",
+      "intensity": 2.2,
+      "colorTemperature": "cool 7000K",
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "rim",
+      "type": "directional",
+      "description": "weak rear rim separating the silhouette from the backdrop",
+      "intensity": 1.5,
+      "colorTemperature": "neutral 6500K",
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "contact",
+      "type": "shadow",
+      "description": "soft contact shadow under the object; no cast shadow reaches the backdrop",
+      "intensity": 0.5,
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "exposure",
+      "type": "camera",
+      "description": "ACES filmic tone mapping, exposure 1.1, no blowout on the brightest paint highlight",
+      "evidenceRefs": [
+        "full-object"
+      ]
+    }
+  ],
+  "proceduralStrategy": [
+    "Block out macro silhouette first.",
+    "Add component hierarchy and joints.",
+    "Create stable pivot groups, sockets, collider proxies, and destruction metadata before visual polish.",
+    "Refine forms with bevels, tapers, bends, and procedural noise.",
+    "Run reference PBR extraction for important source-image materials and stop when confidence is below the target threshold.",
+    "Add material variation before adding expensive micro-geometry."
+  ],
+  "animationAnchors": [
+    "root pivot node supports whole-object translation, rotation, scale, and visibility changes",
+    "component pivot groups support later local transforms without rebuilding geometry"
+  ],
+  "destructionAnchors": [
+    "actionProfile.destruction.fractureGroup marks detachable or breakable component sets",
+    "component seams and sockets define plausible break points instead of random explosions"
+  ],
+  "risks": [],
+  "localSpecSearch": {
+    "collection": "core_3d",
+    "query": "City Car",
+    "index": {
+      "status": "hit",
+      "reason": "current",
+      "fingerprint": "6857e5ab528b42ac12f4f411f862610a0bffce8e47aee3610a7603c318072fe8"
+    },
+    "matches": []
+  },
+  "pbrExtractionHistory": [
+    {
+      "materialId": "car-paint",
+      "confidence": 0.796,
+      "verdict": "pass",
+      "usable": true,
+      "maps": {
+        "albedo": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-paint/car-paint_albedo.png",
+          "url": "car-paint_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        },
+        "roughness": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-paint/car-paint_roughness.png",
+          "url": "car-paint_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "height": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-paint/car-paint_height.png",
+          "url": "car-paint_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "normal": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-paint/car-paint_normal.png",
+          "url": "car-paint_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "ao": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-paint/car-paint_ao.png",
+          "url": "car-paint_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        }
+      }
+    },
+    {
+      "materialId": "car-glass",
+      "confidence": 0.751,
+      "verdict": "pass",
+      "usable": true,
+      "maps": {
+        "albedo": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-glass/car-glass_albedo.png",
+          "url": "car-glass_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        },
+        "roughness": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-glass/car-glass_roughness.png",
+          "url": "car-glass_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "height": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-glass/car-glass_height.png",
+          "url": "car-glass_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "normal": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-glass/car-glass_normal.png",
+          "url": "car-glass_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "ao": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-glass/car-glass_ao.png",
+          "url": "car-glass_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        }
+      }
+    },
+    {
+      "materialId": "car-chrome",
+      "confidence": 0.86,
+      "verdict": "pass",
+      "usable": true,
+      "maps": {
+        "albedo": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-chrome/car-chrome_albedo.png",
+          "url": "car-chrome_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        },
+        "roughness": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-chrome/car-chrome_roughness.png",
+          "url": "car-chrome_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "height": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-chrome/car-chrome_height.png",
+          "url": "car-chrome_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "normal": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-chrome/car-chrome_normal.png",
+          "url": "car-chrome_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "ao": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-chrome/car-chrome_ao.png",
+          "url": "car-chrome_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        }
+      }
+    },
+    {
+      "materialId": "car-mesh",
+      "confidence": 0.858,
+      "verdict": "pass",
+      "usable": true,
+      "maps": {
+        "albedo": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-mesh/car-mesh_albedo.png",
+          "url": "car-mesh_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        },
+        "roughness": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-mesh/car-mesh_roughness.png",
+          "url": "car-mesh_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "height": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-mesh/car-mesh_height.png",
+          "url": "car-mesh_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "normal": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-mesh/car-mesh_normal.png",
+          "url": "car-mesh_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "ao": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-mesh/car-mesh_ao.png",
+          "url": "car-mesh_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        }
+      }
+    },
+    {
+      "materialId": "car-lamp",
+      "confidence": 0.86,
+      "verdict": "pass",
+      "usable": true,
+      "maps": {
+        "albedo": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-lamp/car-lamp_albedo.png",
+          "url": "car-lamp_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        },
+        "roughness": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-lamp/car-lamp_roughness.png",
+          "url": "car-lamp_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "height": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-lamp/car-lamp_height.png",
+          "url": "car-lamp_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "normal": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-lamp/car-lamp_normal.png",
+          "url": "car-lamp_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "ao": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-lamp/car-lamp_ao.png",
+          "url": "car-lamp_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        }
+      }
+    },
+    {
+      "materialId": "car-tyre",
+      "confidence": 0.86,
+      "verdict": "pass",
+      "usable": true,
+      "maps": {
+        "albedo": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-tyre/car-tyre_albedo.png",
+          "url": "car-tyre_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        },
+        "roughness": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-tyre/car-tyre_roughness.png",
+          "url": "car-tyre_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "height": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-tyre/car-tyre_height.png",
+          "url": "car-tyre_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "normal": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-tyre/car-tyre_normal.png",
+          "url": "car-tyre_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "ao": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-tyre/car-tyre_ao.png",
+          "url": "car-tyre_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        }
+      }
+    },
+    {
+      "materialId": "car-alloy",
+      "confidence": 0.86,
+      "verdict": "pass",
+      "usable": true,
+      "maps": {
+        "albedo": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-alloy/car-alloy_albedo.png",
+          "url": "car-alloy_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        },
+        "roughness": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-alloy/car-alloy_roughness.png",
+          "url": "car-alloy_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "height": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-alloy/car-alloy_height.png",
+          "url": "car-alloy_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "normal": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-alloy/car-alloy_normal.png",
+          "url": "car-alloy_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "ao": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch3/city-car/pbr/car-alloy/car-alloy_ao.png",
+          "url": "car-alloy_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        }
+      }
+    }
+  ],
+  "tier1Results": [
+    {
+      "passed": false,
+      "checks": {
+        "silhouetteIoU": 0.5147,
+        "aspectRatioDelta": 0.027,
+        "scaleDelta": 0.4196,
+        "bilateralSymmetryError": 0.1278,
+        "colorDelta": {
+          "checked": 14,
+          "maxDeltaE": 49.17,
+          "perComponent": [
+            {
+              "componentId": null,
+              "deltaE": 5.7
+            },
+            {
+              "componentId": null,
+              "deltaE": 5.7
+            },
+            {
+              "componentId": null,
+              "deltaE": 14.27
+            },
+            {
+              "componentId": null,
+              "deltaE": 5.7
+            },
+            {
+              "componentId": null,
+              "deltaE": 5.7
+            },
+            {
+              "componentId": null,
+              "deltaE": 18.11
+            },
+            {
+              "componentId": null,
+              "deltaE": 49.17
+            },
+            {
+              "componentId": null,
+              "deltaE": 49.17
+            },
+            {
+              "componentId": null,
+              "deltaE": 49.17
+            },
+            {
+              "componentId": null,
+              "deltaE": 5.7
+            },
+            {
+              "componentId": null,
+              "deltaE": 5.7
+            },
+            {
+              "componentId": null,
+              "deltaE": 19.11
+            },
+            {
+              "componentId": null,
+              "deltaE": 46.92
+            },
+            {
+              "componentId": null,
+              "deltaE": 26.53
+            }
+          ],
+          "gated": false
+        }
+      },
+      "failures": [
+        "silhouette IoU 0.515 is below threshold 0.85",
+        "scale delta 0.420 exceeds threshold 0.08"
+      ],
+      "renderHash": "fbdfae34a280e106",
+      "passId": "form-refinement"
+    }
+  ]
+}

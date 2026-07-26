@@ -1,0 +1,17 @@
+[
+  {
+    "id": "car-silhouette",
+    "score": 0.72,
+    "notes": "nose, bonnet, screen rake, roof and tail read as one continuous car profile"
+  },
+  {
+    "id": "front-face",
+    "score": 0.74,
+    "notes": "grille aperture, lamp bosses and a separate bumper mass are present in the clay pass"
+  },
+  {
+    "id": "greenhouse-glass",
+    "score": 0.72,
+    "notes": "the cabin is part of the body profile with glazing inset into it"
+  }
+]

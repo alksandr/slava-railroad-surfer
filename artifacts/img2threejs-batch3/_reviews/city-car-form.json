@@ -1,0 +1,27 @@
+[
+  {
+    "id": "car-silhouette",
+    "score": 0.58,
+    "notes": "reads as a car, but the volume is boxy: the collision box forces 1.78 m of height onto a 4.1 m car, so it is proportionally taller and more upright than the reference hatchback"
+  },
+  {
+    "id": "front-face",
+    "score": 0.62,
+    "notes": "chrome-framed grille, twin round lamps and fog lamps in place; the bumper is still a plain slab and the nose lacks the reference bonnet crown"
+  },
+  {
+    "id": "greenhouse-glass",
+    "score": 0.6,
+    "notes": "windscreen, side glass and rear screen sit on the body faces and read as glazing; pillars and bead are crude"
+  },
+  {
+    "id": "wheel-detail",
+    "score": 0.4,
+    "notes": "wheels are tucked under the body with no arch flares, so they barely read; the reference wheels dominate the stance"
+  },
+  {
+    "id": "paint-response",
+    "score": 0.55,
+    "notes": "metallic basecoat responds under the studio IBL but the body has no crease highlight or shut-line shadow"
+  }
+]

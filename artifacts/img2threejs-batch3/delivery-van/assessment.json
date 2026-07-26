@@ -1,0 +1,554 @@
+{
+  "targetName": "Delivery Van",
+  "sourceImage": "assets/img2threejs/delivery-van.png",
+  "preSpecAssessment": {
+    "objectClass": {
+      "primaryType": "high-roof panel van",
+      "primaryDomain": "object",
+      "formLanguage": [
+        "tall ribbed cargo box",
+        "short raked cab nose",
+        "unpainted lower cladding",
+        "cantilevered mirror arms"
+      ],
+      "structureKind": [
+        "box-on-cab commercial body",
+        "bilateral symmetry about the centreline"
+      ],
+      "motionPotential": [
+        "wheel rotation",
+        "sliding side door",
+        "cab door hinge"
+      ],
+      "materialFamilies": [
+        "solid white clearcoat paint",
+        "matte black plastic cladding",
+        "tinted glass",
+        "lamp lens",
+        "tyre rubber",
+        "pressed steel wheel"
+      ],
+      "notes": "White high-roof panel van, three-quarter front-left. Dark grey bumper and rubbing strip, slatted grille between swept lamps, bonnet louvres, twin-glass mirrors on arms, ribbed flanks with a sliding door, plain steel wheels."
+    },
+    "complexity": {
+      "tier": "complex",
+      "scores": {
+        "silhouetteComplexity": 2,
+        "componentCount": 2,
+        "hierarchyDepth": 2,
+        "repetitionDensity": 2,
+        "materialLayerCount": 2,
+        "localDetailDensity": 2,
+        "occlusionRisk": 2,
+        "actionReadinessNeed": 2
+      },
+      "estimatedCounts": {
+        "macroComponents": 3,
+        "mesoComponents": 9,
+        "microFeatureGroups": 2,
+        "materialLayers": 6,
+        "repetitionSystems": 4
+      },
+      "reasoning": [
+        "Simple massing but the identity is carried by cladding, ribs and applied hardware.",
+        "Four repetition systems: wheels, ribs, grille slats, wheel nuts.",
+        "Gameplay obstacle: the collision contract fixes the overall box."
+      ]
+    },
+    "specDepthDecision": {
+      "requiredDepth": "complex",
+      "minimumComponentLevels": [
+        "macro",
+        "meso",
+        "micro"
+      ],
+      "needsRepetitionSystems": true,
+      "needsMaterialLocalOverrides": true,
+      "needsMultipleReviewViews": true,
+      "needsActionReadyHierarchy": true,
+      "rationale": "Choose simple/moderate/complex/ultra-complex from observed structure, not from a hardcoded domain."
+    },
+    "unknownsToResolveBeforeImplementation": [],
+    "detailInventory": {
+      "scanMethod": "grid-3x3 zone scan plus full-frame inspection",
+      "targetMinDetails": 10,
+      "note": "Enumerate every identity-defining small detail before authoring the spec. Each detail must map to a component.localFeatures entry or material.localOverrides entry, never prose only. Use forge/stage1_intake/build_detail_inventory.py to scan zones.",
+      "details": [
+        {
+          "id": "d-proportion",
+          "kind": "contour",
+          "description": "tall cargo box stepping up behind a low raked cab",
+          "region": {
+            "x": 0.05,
+            "y": 0.1,
+            "width": 0.9,
+            "height": 0.8,
+            "units": "normalized"
+          },
+          "scale": "macro",
+          "affects": "the van's whole read at distance",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "cab-to-box-step"
+          },
+          "evidenceRef": "zones/zone-r0c1.png",
+          "confidence": 0.95
+        },
+        {
+          "id": "d-cladding",
+          "kind": "decal",
+          "description": "dark unpainted bumper and rubbing strip against the white body",
+          "region": {
+            "x": 0.05,
+            "y": 0.55,
+            "width": 0.9,
+            "height": 0.3,
+            "units": "normalized"
+          },
+          "scale": "macro",
+          "affects": "two-tone identity",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "cladding-scuff"
+          },
+          "evidenceRef": "zones/zone-r2c0.png",
+          "confidence": 0.93
+        },
+        {
+          "id": "d-mirror",
+          "kind": "contour",
+          "description": "large twin-glass mirror on a black arm standing clear of the cab",
+          "region": {
+            "x": 0.42,
+            "y": 0.36,
+            "width": 0.18,
+            "height": 0.18,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "distinctive commercial-vehicle silhouette break",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "mirror-twin-glass"
+          },
+          "evidenceRef": "zones/zone-r1c1.png",
+          "confidence": 0.92
+        },
+        {
+          "id": "d-louvres",
+          "kind": "groove",
+          "description": "two louvred vent panels pressed into the short bonnet",
+          "region": {
+            "x": 0.12,
+            "y": 0.42,
+            "width": 0.34,
+            "height": 0.1,
+            "units": "normalized"
+          },
+          "scale": "micro",
+          "affects": "confirms the stubby bonnet",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "bonnet-louvres"
+          },
+          "evidenceRef": "zones/zone-r1c0.png",
+          "confidence": 0.9
+        },
+        {
+          "id": "d-grille-slats",
+          "kind": "linework",
+          "description": "horizontal slatted grille between the headlamps",
+          "region": {
+            "x": 0.06,
+            "y": 0.55,
+            "width": 0.34,
+            "height": 0.12,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "front-end identity",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "grille-slats"
+          },
+          "evidenceRef": "zones/zone-r1c0.png",
+          "confidence": 0.9
+        },
+        {
+          "id": "d-headlamp",
+          "kind": "gloss",
+          "description": "swept headlamp wrapping from nose into wing",
+          "region": {
+            "x": 0.04,
+            "y": 0.5,
+            "width": 0.3,
+            "height": 0.1,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "shape reads as modern commercial",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "lamp-swept-tail"
+          },
+          "evidenceRef": "zones/zone-r1c0.png",
+          "confidence": 0.88
+        },
+        {
+          "id": "d-ribs",
+          "kind": "ridge",
+          "description": "long horizontal ribs pressed into the cargo flanks",
+          "region": {
+            "x": 0.5,
+            "y": 0.25,
+            "width": 0.45,
+            "height": 0.35,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "stops the big flank reading as a blank slab",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "body-rib"
+          },
+          "evidenceRef": "zones/zone-r1c2.png",
+          "confidence": 0.87
+        },
+        {
+          "id": "d-slidingdoor",
+          "kind": "linework",
+          "description": "sliding door shut line with its track running back along the flank",
+          "region": {
+            "x": 0.5,
+            "y": 0.2,
+            "width": 0.4,
+            "height": 0.4,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "identifies it as a panel van",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "door-track"
+          },
+          "evidenceRef": "zones/zone-r1c2.png",
+          "confidence": 0.86
+        },
+        {
+          "id": "d-steelwheels",
+          "kind": "contour",
+          "description": "plain black steel wheels, not alloys",
+          "region": {
+            "x": 0.35,
+            "y": 0.62,
+            "width": 0.5,
+            "height": 0.28,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "commercial rather than passenger",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "steel-dish"
+          },
+          "evidenceRef": "zones/zone-r2c1.png",
+          "confidence": 0.9
+        },
+        {
+          "id": "d-wipers",
+          "kind": "linework",
+          "description": "two long wipers parked across the screen base",
+          "region": {
+            "x": 0.15,
+            "y": 0.35,
+            "width": 0.4,
+            "height": 0.1,
+            "units": "normalized"
+          },
+          "scale": "micro",
+          "affects": "scale cue on a large screen",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "wiper-pair"
+          },
+          "evidenceRef": "zones/zone-r1c0.png",
+          "confidence": 0.82
+        },
+        {
+          "id": "d-taillamp",
+          "kind": "emissive",
+          "description": "tall red lamp cluster at the rear corner",
+          "region": {
+            "x": 0.86,
+            "y": 0.38,
+            "width": 0.12,
+            "height": 0.16,
+            "units": "normalized"
+          },
+          "scale": "micro",
+          "affects": "the only saturated colour on the body",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "tail-lamp"
+          },
+          "evidenceRef": "zones/zone-r1c2.png",
+          "confidence": 0.8
+        },
+        {
+          "id": "d-seams",
+          "kind": "groove",
+          "description": "shut lines around the cab doors and rear doors",
+          "region": {
+            "x": 0.3,
+            "y": 0.2,
+            "width": 0.6,
+            "height": 0.5,
+            "units": "normalized"
+          },
+          "scale": "micro",
+          "affects": "panel separation on a large white body",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "cab-door-shut"
+          },
+          "evidenceRef": "zones/zone-r1c1.png",
+          "confidence": 0.84
+        }
+      ]
+    },
+    "anatomy": {
+      "applies": false,
+      "styleHeads": 0.0,
+      "proportions": {
+        "headUnit": 0.0,
+        "torso": 0.0,
+        "legs": 0.0,
+        "shoulderWidth": 0.0,
+        "hipWidth": 0.0
+      },
+      "pose": {
+        "type": "unassessed",
+        "jointAngles": {}
+      },
+      "faceLandmarks": {
+        "eyeLine": 0.0,
+        "eyeSpacing": 0.0,
+        "noseBase": 0.0,
+        "mouthLine": 0.0,
+        "hairline": 0.0
+      },
+      "features": [],
+      "confidence": 0.0,
+      "note": "Only meaningful when objectClass.primaryDomain is character or hybrid. Set applies=true and fill from forge/stage1_intake/extract_landmarks.py. See grimoire/character/reconstruction.md and grimoire/character/likeness_maximization.md."
+    },
+    "sourceImage": "assets/img2threejs/delivery-van.png",
+    "approximations": [
+      "The rear doors and rear lamps are hidden; they are inferred from the visible rear corner and the body's panel language.",
+      "The far (right) flank is hidden and is mirrored from the near side, including the sliding door.",
+      "The cab interior is modelled as an opaque dark volume behind the glass.",
+      "Dimensions are dictated by OBSTACLES.van (half [1.0, 1.2, 2.35], roof 2.46), not by the reference's own proportions."
+    ]
+  },
+  "qualityContract": {
+    "qualityBar": "complex",
+    "definitionOfDone": [
+      "The rendered model matches the reference silhouette, primary proportions, visible component hierarchy, material response, and most recognizable local features for the selected fidelity tier."
+    ],
+    "minimumSpecDepth": {
+      "macroComponents": 3,
+      "mesoComponents": 8,
+      "microFeatureGroups": 5,
+      "materialLayers": 3,
+      "repetitionSystems": 1,
+      "reviewViewpoints": 4
+    },
+    "featureGroups": [
+      {
+        "id": "overall-silhouette",
+        "name": "Overall silhouette and proportions",
+        "required": true,
+        "qualityCriteria": [
+          "Bounding shape, dominant curves, negative spaces, and scale relationships are explicitly described."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "model reads as a generic placeholder instead of the reference object",
+          "major proportions are guessed without evidence"
+        ]
+      },
+      {
+        "id": "primary-structure",
+        "name": "Primary structure and hierarchy",
+        "required": true,
+        "qualityCriteria": [
+          "Major parts, joints, seams, contact points, and parent-child relationships are named before code generation."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "large visible parts are merged into one mesh",
+          "component hierarchy is too shallow for the observed complexity"
+        ]
+      },
+      {
+        "id": "attachment-joint-correctness",
+        "name": "Attachment and joint correctness",
+        "required": true,
+        "qualityCriteria": [
+          "Every visible child appendage, branch, limb, handle, connector, tube, cable, horn, wing, leg, or hinged part has an attachment contract with parent socket, localStart/localEnd, contact type, embed/overlap, and gap tolerance."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "child part root floats away from the parent",
+          "branch/limb/tube is centered in space instead of pivoting from its root",
+          "parent-child transform mixes world and local coordinates"
+        ]
+      },
+      {
+        "id": "surface-material-response",
+        "name": "Surface material response",
+        "required": true,
+        "qualityCriteria": [
+          "Albedo zones, roughness, normal/bump/displacement intent, cavity dirt, edge wear, and local overrides are specified where visible.",
+          "Important materials define independent albedo, roughness, height/normal, and AO responses instead of reusing one texture for unrelated PBR channels.",
+          "Surface response is decomposed into macro, meso, and micro frequency bands with scale and amplitude tied to object scale."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "surface looks like flat plastic",
+          "local material variation is missing or not tied to image evidence"
+        ]
+      },
+      {
+        "id": "reference-lookdev",
+        "name": "Reference color, material, and lighting response",
+        "required": true,
+        "qualityCriteria": [
+          "Material-pass names the reference-derived albedo palette, roughness variation, tactile normal/bump/displacement response, and local masks.",
+          "When a source image is available, run reference PBR extraction and require confidence >= 0.7 before treating maps as implementation-ready.",
+          "Lighting-pass names key/fill/rim or environment light, exposure, tone mapping, background, and contact shadow behavior.",
+          "Neutral, grazing-angle, and reference-matched renders prove that surface relief survives relighting and is not painted into albedo."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "model has acceptable shape but reads as flat shaded or plastic",
+          "colors are a generic average instead of reference-observed local color zones",
+          "lighting is evenly ambient and cannot reproduce the source value range"
+        ]
+      }
+    ],
+    "visualDeltaChecks": [
+      "silhouette and negative-space delta",
+      "component hierarchy depth delta",
+      "repetition density and distribution delta",
+      "material albedo/roughness/normal response delta",
+      "local feature placement and scale delta"
+    ],
+    "antiShallowSpecRules": [
+      "Do not proceed to code if qualityContract.qualityBar is unassessed.",
+      "Do not proceed to code if the spec only contains a root component for a moderate or complex object.",
+      "Do not proceed to code if required featureGroups are not represented by componentTree, materials, or repetitionSystems.",
+      "Do not proceed to code if visible local features are described only in prose and not attached to components/materials/evidenceRefs.",
+      "Do not proceed past structural-pass if attached child parts lack attachment.parentSocket, localStart, localEnd, embedDepth/overlap, and gapTolerance.",
+      "Do not pass material look-dev when albedo is reused as roughness, height, normal, or AO.",
+      "Do not pass material look-dev without macro, meso, and micro surface frequency bands for close-up materials.",
+      "Do not pass reference-fidelity material look-dev from a source image without usable referencePbr maps or an explicit documented limitation.",
+      "Do not patch a spec with extracted PBR maps when extraction confidence is below the target threshold unless the user explicitly accepts lower fidelity.",
+      "Do not place adjacent separate-geometry parts below 0.02 world-unit seam overlap (source: grimoire/build/geometry_patterns.md).",
+      "Do not satisfy raised or recessed relief, fasteners, or grip structure with a map alone when the feature affects form; use geometry or displacement (source: grimoire/build/geometry_patterns.md)."
+    ]
+  },
+  "authoringInstruction": "Fill observed object class, complexity reasoning, featureGroups, visualDeltaChecks, and unknowns before generating or implementing ObjectSculptSpec.",
+  "localSpecSearch": {
+    "collection": "core_3d",
+    "query": "Delivery Van",
+    "index": {
+      "status": "hit",
+      "reason": "current",
+      "fingerprint": "6857e5ab528b42ac12f4f411f862610a0bffce8e47aee3610a7603c318072fe8"
+    },
+    "matches": [
+      {
+        "record_id": "core.pbr-anisotropy",
+        "file_path": "docs/raw/img2threejs-skill-dataset.json",
+        "heading": null,
+        "key_path": "categories.material_pbr[6]",
+        "score": 2.219601441929,
+        "snippets": [
+          "... ph\u1ea3n x\u1ea1 specular k\u00e9o d\u00e0i theo m\u1ed9t h\u01b0\u1edbng, th\u1ea5y tr\u00ean kim lo\u1ea1i \u0111\u01b0\u1ee3c ch\u1ea3i x\u01b0\u1edbc ho\u1eb7c c\u00f3 r\u00e3nh, ph\u1ea3n x\u1ea1 k\u00e9o d\u00e0i theo h\u01b0\u1edbng v\u00e2n. Recognition cues: Elongated, streaky highlights (not round) that stay aligned with visible brush/groove marks as ..."
+        ],
+        "source_refs": [
+          {
+            "path": "docs/raw/img2threejs-skill-dataset.json",
+            "heading": null,
+            "key_path": "categories.material_pbr[6]"
+          }
+        ],
+        "evidence_refs": [
+          {
+            "kind": "source",
+            "ref": "docs/raw/img2threejs-skill-dataset.json",
+            "note": "img2threejs NotebookLM research distillation"
+          }
+        ]
+      },
+      {
+        "record_id": "core.description-cdwa-semantic-field-mapping",
+        "file_path": "docs/raw/img2threejs-skill-dataset.json",
+        "heading": null,
+        "key_path": "categories.description_conventions[0]",
+        "score": 2.197821154425,
+        "snippets": [
+          "... D\u1ea5u hi\u1ec7u nh\u1eadn di\u1ec7n: D\u00f9ng l\u00e0m c\u00e1c kh\u00f3a schema c\u1ea5p cao nh\u1ea5t b\u1ea5t c\u1ee9 khi n\u00e0o agent ph\u1ea3i t\u1ea1o m\u00f4 t\u1ea3 c\u00f3 c\u1ea5u tr\u00fac (kh\u00f4ng ph\u1ea3i v\u0103n xu\u00f4i) cho \u1ea3nh tham chi\u1ebfu Three.js target: Top-level JSON keys: objectType, classification, measurements, materials, ..."
+        ],
+        "source_refs": [
+          {
+            "path": "docs/raw/img2threejs-skill-dataset.json",
+            "heading": null,
+            "key_path": "categories.description_conventions[0]"
+          }
+        ],
+        "evidence_refs": [
+          {
+            "kind": "source",
+            "ref": "docs/raw/img2threejs-skill-dataset.json",
+            "note": "img2threejs NotebookLM research distillation"
+          }
+        ]
+      },
+      {
+        "record_id": "core.description-scene-graph-relational-triplets",
+        "file_path": "docs/raw/img2threejs-skill-dataset.json",
+        "heading": null,
+        "key_path": "categories.description_conventions[2]",
+        "score": 2.171189608663,
+        "snippets": [
+          "... parts relate spatially D\u1ea5u hi\u1ec7u nh\u1eadn di\u1ec7n: D\u00f9ng khi pipeline c\u1ea7n m\u1ed9t b\u1ea3n thi\u1ebft k\u1ebf l\u1eafp r\u00e1p m\u00e1y \u0111\u1ecdc \u0111\u01b0\u1ee3c thay v\u00ec m\u00f4 t\u1ea3 v\u0103n b\u1ea3n t\u1ef1 do v\u1ec1 c\u00e1ch c\u00e1c b\u1ed9 ph\u1eadn li\u00ean h\u1ec7 kh\u00f4ng gian Three.js target: Array of {subject, predicate, object} triplets ..."
+        ],
+        "source_refs": [
+          {
+            "path": "docs/raw/img2threejs-skill-dataset.json",
+            "heading": null,
+            "key_path": "categories.description_conventions[2]"
+          }
+        ],
+        "evidence_refs": [
+          {
+            "kind": "source",
+            "ref": "docs/raw/img2threejs-skill-dataset.json",
+            "note": "img2threejs NotebookLM research distillation"
+          }
+        ]
+      }
+    ]
+  }
+}

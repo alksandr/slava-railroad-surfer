@@ -95,6 +95,10 @@ export class Stage {
       antialias: quality === 'low',
       powerPreference: 'high-performance',
       stencil: false,
+      // Opt-in only: keeping the drawing buffer lets the asset pipeline read a frame back
+      // with canvas.toDataURL(), which otherwise returns black. It costs memory bandwidth
+      // every frame, so a normal run never pays for it.
+      preserveDrawingBuffer: new URLSearchParams(location.search).has('capture'),
     });
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.32;
@@ -147,6 +151,34 @@ export class Stage {
     this.sky = new THREE.Mesh(geometry, material);
     this.sky.renderOrder = -1000;
     this.scene.add(this.sky);
+    this.buildEnvironment(material);
+  }
+
+  /**
+   * Image-based lighting derived from the sky itself.
+   *
+   * A `MeshStandardMaterial` at high metalness reflects the environment and little else, so
+   * with no `scene.environment` every metal in the scene resolves to near-black no matter
+   * how many direct lights are added — bare rails, chrome, gold and any reference-matched
+   * metal prop all read as dark grey. Convolving the existing sky gradient keeps the IBL in
+   * the same palette the fog and sun already use, rather than importing a studio interior.
+   *
+   * Built once from a throwaway scene holding only the sky shell; the PMREM generator is
+   * disposed immediately and the resulting cube map is the only thing retained.
+   */
+  private buildEnvironment(skyMaterial: THREE.Material) {
+    const pmrem = new THREE.PMREMGenerator(this.renderer);
+    const source = new THREE.Scene();
+    source.add(new THREE.Mesh(new THREE.SphereGeometry(600, 24, 16), skyMaterial));
+    const target = pmrem.fromScene(source);
+    this.scene.environment = target.texture;
+    // Deliberately below 1: the direct sun and hemisphere already carry the key lighting,
+    // and a full-strength IBL flattens the stylised contrast the game is graded for.
+    this.scene.environmentIntensity = 0.45;
+    pmrem.dispose();
+    source.traverse((node) => {
+      if (node instanceof THREE.Mesh) node.geometry.dispose();
+    });
   }
 
   setQuality(level: QualityLevel) {

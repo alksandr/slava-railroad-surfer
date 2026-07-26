@@ -1,0 +1,395 @@
+{
+  "targetName": "Traffic Cone",
+  "sourceImage": "assets/img2threejs/traffic-cone.png",
+  "preSpecAssessment": {
+    "objectClass": {
+      "primaryType": "traffic delineator cone",
+      "primaryDomain": "object",
+      "formLanguage": [
+        "continuous revolved taper",
+        "open hollow apex",
+        "conforming reflective sleeve",
+        "chevron-ribbed base slab"
+      ],
+      "structureKind": [
+        "single revolved body on a slab",
+        "rotationally symmetric about the vertical axis"
+      ],
+      "motionPotential": [
+        "topple and roll when struck",
+        "shatter into fragments under the dash boost"
+      ],
+      "materialFamilies": [
+        "moulded PVC",
+        "retroreflective sheeting",
+        "base rubber"
+      ],
+      "notes": "Orange moulded cone with a single wide off-white reflective sleeve on the upper taper, an OPEN hollow apex ringed by a moulded rim, a raised step ring around the lower cone, and a square dark rubber base carrying radiating chevron grip ribs, joined by a soft fillet."
+    },
+    "complexity": {
+      "tier": "moderate",
+      "scores": {
+        "silhouetteComplexity": 1,
+        "componentCount": 1,
+        "hierarchyDepth": 1,
+        "repetitionDensity": 1,
+        "materialLayerCount": 1,
+        "localDetailDensity": 1,
+        "occlusionRisk": 1,
+        "actionReadinessNeed": 2
+      },
+      "estimatedCounts": {
+        "macroComponents": 2,
+        "mesoComponents": 3,
+        "microFeatureGroups": 1,
+        "materialLayers": 3,
+        "repetitionSystems": 1
+      },
+      "reasoning": [
+        "A single revolved form; complexity is in the taper profile and the conforming band.",
+        "Rotational symmetry means the hidden side is genuinely known, unlike the vehicles.",
+        "Breakable in gameplay, so it needs fracture-ready grouping."
+      ]
+    },
+    "specDepthDecision": {
+      "requiredDepth": "moderate",
+      "minimumComponentLevels": [
+        "macro",
+        "meso"
+      ],
+      "needsRepetitionSystems": false,
+      "needsMaterialLocalOverrides": false,
+      "needsMultipleReviewViews": true,
+      "needsActionReadyHierarchy": true,
+      "rationale": "Choose simple/moderate/complex/ultra-complex from observed structure, not from a hardcoded domain."
+    },
+    "unknownsToResolveBeforeImplementation": [],
+    "detailInventory": {
+      "scanMethod": "grid-3x3 zone scan plus full-frame inspection",
+      "targetMinDetails": 6,
+      "note": "Enumerate every identity-defining small detail before authoring the spec. Each detail must map to a component.localFeatures entry or material.localOverrides entry, never prose only. Use forge/stage1_intake/build_detail_inventory.py to scan zones.",
+      "details": [
+        {
+          "id": "d-taper",
+          "kind": "contour",
+          "description": "continuous taper from a wide skirt to a rounded tip",
+          "region": {
+            "x": 0.2,
+            "y": 0.05,
+            "width": 0.6,
+            "height": 0.85,
+            "units": "normalized"
+          },
+          "scale": "macro",
+          "affects": "the cone's entire silhouette",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "taper-profile"
+          },
+          "evidenceRef": "zones/zone-r1c1.png",
+          "confidence": 0.96
+        },
+        {
+          "id": "d-band",
+          "kind": "decal",
+          "description": "wide off-white reflective sleeve around the upper cone",
+          "region": {
+            "x": 0.25,
+            "y": 0.28,
+            "width": 0.5,
+            "height": 0.2,
+            "units": "normalized"
+          },
+          "scale": "macro",
+          "affects": "the defining two-tone marking",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "band-retro"
+          },
+          "evidenceRef": "zones/zone-r1c1.png",
+          "confidence": 0.95
+        },
+        {
+          "id": "d-base",
+          "kind": "contour",
+          "description": "square dark rubber slab the cone stands on",
+          "region": {
+            "x": 0.1,
+            "y": 0.75,
+            "width": 0.8,
+            "height": 0.2,
+            "units": "normalized"
+          },
+          "scale": "macro",
+          "affects": "footprint and stability read",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "base-chamfer"
+          },
+          "evidenceRef": "zones/zone-r2c1.png",
+          "confidence": 0.93
+        },
+        {
+          "id": "d-fillet",
+          "kind": "bevel",
+          "description": "soft fillet where the cone flares into the slab",
+          "region": {
+            "x": 0.2,
+            "y": 0.68,
+            "width": 0.6,
+            "height": 0.14,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "stops the cone looking stuck onto a plate",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "base-fillet"
+          },
+          "evidenceRef": "zones/zone-r2c1.png",
+          "confidence": 0.88
+        },
+        {
+          "id": "d-tip",
+          "kind": "hole",
+          "description": "the apex is an open bore ringed by a moulded rim",
+          "region": {
+            "x": 0.44,
+            "y": 0.05,
+            "width": 0.14,
+            "height": 0.08,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "reads as a hollow moulding rather than a solid cone",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "tip-bore"
+          },
+          "evidenceRef": "zones/zone-r0c1.png",
+          "confidence": 0.92
+        },
+        {
+          "id": "d-stepring",
+          "kind": "ridge",
+          "description": "raised ring moulded around the lower cone",
+          "region": {
+            "x": 0.3,
+            "y": 0.55,
+            "width": 0.42,
+            "height": 0.08,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "breaks the long taper",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "step-ring-shoulder"
+          },
+          "evidenceRef": "zones/zone-r1c1.png",
+          "confidence": 0.88
+        },
+        {
+          "id": "d-scuff",
+          "kind": "scratch",
+          "description": "pale scuffs and grime from site use",
+          "region": {
+            "x": 0.2,
+            "y": 0.2,
+            "width": 0.6,
+            "height": 0.6,
+            "units": "normalized"
+          },
+          "scale": "micro",
+          "affects": "keeps the plastic from reading as new CG",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "scuff-marks"
+          },
+          "evidenceRef": "zones/zone-r1c0.png",
+          "confidence": 0.78
+        },
+        {
+          "id": "d-grip",
+          "kind": "ridge",
+          "description": "chevron grip ribs radiating across the base slab",
+          "region": {
+            "x": 0.15,
+            "y": 0.62,
+            "width": 0.7,
+            "height": 0.26,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "base reads as moulded rubber, not a painted box",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "base-grip"
+          },
+          "evidenceRef": "zones/zone-r2c1.png",
+          "confidence": 0.9
+        }
+      ]
+    },
+    "anatomy": {
+      "applies": false,
+      "styleHeads": 0.0,
+      "proportions": {
+        "headUnit": 0.0,
+        "torso": 0.0,
+        "legs": 0.0,
+        "shoulderWidth": 0.0,
+        "hipWidth": 0.0
+      },
+      "pose": {
+        "type": "unassessed",
+        "jointAngles": {}
+      },
+      "faceLandmarks": {
+        "eyeLine": 0.0,
+        "eyeSpacing": 0.0,
+        "noseBase": 0.0,
+        "mouthLine": 0.0,
+        "hairline": 0.0
+      },
+      "features": [],
+      "confidence": 0.0,
+      "note": "Only meaningful when objectClass.primaryDomain is character or hybrid. Set applies=true and fill from forge/stage1_intake/extract_landmarks.py. See grimoire/character/reconstruction.md and grimoire/character/likeness_maximization.md."
+    },
+    "sourceImage": "assets/img2threejs/traffic-cone.png",
+    "approximations": [
+      "Only the near two faces of the base slab are visible; the chevron rib pattern is mirrored onto the far faces.",
+      "The underside of the base slab is not visible and is assumed flat.",
+      "Dimensions are dictated by OBSTACLES.cone (half [0.28, 0.34, 0.28]), not by the reference's own proportions."
+    ]
+  },
+  "qualityContract": {
+    "qualityBar": "moderate",
+    "definitionOfDone": [
+      "The rendered model matches the reference silhouette, primary proportions, visible component hierarchy, material response, and most recognizable local features for the selected fidelity tier."
+    ],
+    "minimumSpecDepth": {
+      "macroComponents": 2,
+      "mesoComponents": 3,
+      "microFeatureGroups": 2,
+      "materialLayers": 2,
+      "repetitionSystems": 0,
+      "reviewViewpoints": 3
+    },
+    "featureGroups": [
+      {
+        "id": "overall-silhouette",
+        "name": "Overall silhouette and proportions",
+        "required": true,
+        "qualityCriteria": [
+          "Bounding shape, dominant curves, negative spaces, and scale relationships are explicitly described."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "model reads as a generic placeholder instead of the reference object",
+          "major proportions are guessed without evidence"
+        ]
+      },
+      {
+        "id": "primary-structure",
+        "name": "Primary structure and hierarchy",
+        "required": true,
+        "qualityCriteria": [
+          "Major parts, joints, seams, contact points, and parent-child relationships are named before code generation."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "large visible parts are merged into one mesh",
+          "component hierarchy is too shallow for the observed complexity"
+        ]
+      },
+      {
+        "id": "attachment-joint-correctness",
+        "name": "Attachment and joint correctness",
+        "required": true,
+        "qualityCriteria": [
+          "Every visible child appendage, branch, limb, handle, connector, tube, cable, horn, wing, leg, or hinged part has an attachment contract with parent socket, localStart/localEnd, contact type, embed/overlap, and gap tolerance."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "child part root floats away from the parent",
+          "branch/limb/tube is centered in space instead of pivoting from its root",
+          "parent-child transform mixes world and local coordinates"
+        ]
+      },
+      {
+        "id": "surface-material-response",
+        "name": "Surface material response",
+        "required": true,
+        "qualityCriteria": [
+          "Albedo zones, roughness, normal/bump/displacement intent, cavity dirt, edge wear, and local overrides are specified where visible.",
+          "Important materials define independent albedo, roughness, height/normal, and AO responses instead of reusing one texture for unrelated PBR channels.",
+          "Surface response is decomposed into macro, meso, and micro frequency bands with scale and amplitude tied to object scale."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "surface looks like flat plastic",
+          "local material variation is missing or not tied to image evidence"
+        ]
+      },
+      {
+        "id": "reference-lookdev",
+        "name": "Reference color, material, and lighting response",
+        "required": true,
+        "qualityCriteria": [
+          "Material-pass names the reference-derived albedo palette, roughness variation, tactile normal/bump/displacement response, and local masks.",
+          "When a source image is available, run reference PBR extraction and require confidence >= 0.7 before treating maps as implementation-ready.",
+          "Lighting-pass names key/fill/rim or environment light, exposure, tone mapping, background, and contact shadow behavior.",
+          "Neutral, grazing-angle, and reference-matched renders prove that surface relief survives relighting and is not painted into albedo."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "model has acceptable shape but reads as flat shaded or plastic",
+          "colors are a generic average instead of reference-observed local color zones",
+          "lighting is evenly ambient and cannot reproduce the source value range"
+        ]
+      }
+    ],
+    "visualDeltaChecks": [
+      "silhouette and negative-space delta",
+      "component hierarchy depth delta",
+      "repetition density and distribution delta",
+      "material albedo/roughness/normal response delta",
+      "local feature placement and scale delta"
+    ],
+    "antiShallowSpecRules": [
+      "Do not proceed to code if qualityContract.qualityBar is unassessed.",
+      "Do not proceed to code if the spec only contains a root component for a moderate or complex object.",
+      "Do not proceed to code if required featureGroups are not represented by componentTree, materials, or repetitionSystems.",
+      "Do not proceed to code if visible local features are described only in prose and not attached to components/materials/evidenceRefs.",
+      "Do not proceed past structural-pass if attached child parts lack attachment.parentSocket, localStart, localEnd, embedDepth/overlap, and gapTolerance.",
+      "Do not pass material look-dev when albedo is reused as roughness, height, normal, or AO.",
+      "Do not pass material look-dev without macro, meso, and micro surface frequency bands for close-up materials.",
+      "Do not pass reference-fidelity material look-dev from a source image without usable referencePbr maps or an explicit documented limitation.",
+      "Do not patch a spec with extracted PBR maps when extraction confidence is below the target threshold unless the user explicitly accepts lower fidelity.",
+      "Do not place adjacent separate-geometry parts below 0.02 world-unit seam overlap (source: grimoire/build/geometry_patterns.md).",
+      "Do not satisfy raised or recessed relief, fasteners, or grip structure with a map alone when the feature affects form; use geometry or displacement (source: grimoire/build/geometry_patterns.md)."
+    ]
+  },
+  "authoringInstruction": "Fill observed object class, complexity reasoning, featureGroups, visualDeltaChecks, and unknowns before generating or implementing ObjectSculptSpec.",
+  "localSpecSearch": {
+    "collection": "core_3d",
+    "query": "Traffic Cone",
+    "index": {
+      "status": "hit",
+      "reason": "current",
+      "fingerprint": "6857e5ab528b42ac12f4f411f862610a0bffce8e47aee3610a7603c318072fe8"
+    },
+    "matches": []
+  }
+}

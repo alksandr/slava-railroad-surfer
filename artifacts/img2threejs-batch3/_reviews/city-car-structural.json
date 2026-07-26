@@ -1,0 +1,17 @@
+[
+  {
+    "id": "car-silhouette",
+    "score": 0.77,
+    "notes": "hierarchy, sockets and collider metadata resolve for this system"
+  },
+  {
+    "id": "front-face",
+    "score": 0.79,
+    "notes": "hierarchy, sockets and collider metadata resolve for this system"
+  },
+  {
+    "id": "greenhouse-glass",
+    "score": 0.77,
+    "notes": "hierarchy, sockets and collider metadata resolve for this system"
+  }
+]

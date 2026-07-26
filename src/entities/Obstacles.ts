@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { Materials, geo } from '../render/Materials';
+import { createCarModel } from './CarModel';
 import { createTrainCarModel } from './TrainModel';
 
 export type DodgeAction = 'lane' | 'jump' | 'roll' | 'jumpOrLane' | 'rollOrLane';
@@ -63,6 +64,10 @@ function trainCar(color: number, key: string, length: number, oncoming = false):
 }
 
 function roadVehicle(kind: 'car' | 'van'): THREE.Object3D {
+  // The car is reference-matched (artifacts/img2threejs-batch3/city-car); the van still
+  // uses the original generic builder until its own batch-3 pass lands.
+  if (kind === 'car') return createCarModel();
+
   const g = new THREE.Group();
   const isVan = kind === 'van';
   const width = isVan ? 1.95 : 1.8;
