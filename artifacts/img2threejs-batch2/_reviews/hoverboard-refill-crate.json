@@ -1,0 +1,27 @@
+[
+  {
+    "id": "case-lid-split",
+    "score": 0.74,
+    "notes": "lid seam with a stepped lip and eight wrapping corner caps"
+  },
+  {
+    "id": "recess-panel-relief",
+    "score": 0.6,
+    "notes": "octagonal recesses are moulded relief but shallower and softer than the reference"
+  },
+  {
+    "id": "toggle-latches",
+    "score": 0.55,
+    "notes": "two latch bodies with hasp loops, but they are undersized and the hasps read as thin arcs"
+  },
+  {
+    "id": "lid-emblem",
+    "score": 0.45,
+    "notes": "board outline is modelled but too low-relief to read at the reference angle"
+  },
+  {
+    "id": "plastic-response",
+    "score": 0.62,
+    "notes": "zero metalness matte plastic; albedo still lighter and more cyan than the reference teal"
+  }
+]

@@ -1,0 +1,499 @@
+{
+  "targetName": "Boost Dash Canister",
+  "sourceImage": "assets/img2threejs/boost-dash-canister.png",
+  "preSpecAssessment": {
+    "objectClass": {
+      "primaryType": "pressurised energy canister",
+      "primaryDomain": "object",
+      "formLanguage": [
+        "revolved steel flask",
+        "stepped collars with lug rings",
+        "framed viewing window",
+        "splayed tripod feet"
+      ],
+      "structureKind": [
+        "axially symmetric stacked assembly",
+        "six-fold lug symmetry, three-fold foot symmetry"
+      ],
+      "motionPotential": [
+        "handwheel rotation",
+        "plasma filament animation",
+        "pickup float and spin"
+      ],
+      "materialFamilies": [
+        "polished steel",
+        "painted hazard stripes",
+        "brass fitting",
+        "dark gunmetal",
+        "emissive plasma behind glass"
+      ],
+      "notes": "A standing steel flask: lugged cap collar with a brass nut, ribbed stem and knurled handwheel; a barrel carrying a diagonal hazard band and a tall octagonal bezel window over a cyan plasma core; a lugged base skirt on three splayed feet."
+    },
+    "complexity": {
+      "tier": "complex",
+      "scores": {
+        "silhouetteComplexity": 2,
+        "componentCount": 2,
+        "hierarchyDepth": 2,
+        "repetitionDensity": 2,
+        "materialLayerCount": 2,
+        "localDetailDensity": 2,
+        "occlusionRisk": 2,
+        "actionReadinessNeed": 2
+      },
+      "estimatedCounts": {
+        "macroComponents": 3,
+        "mesoComponents": 10,
+        "microFeatureGroups": 2,
+        "materialLayers": 5,
+        "repetitionSystems": 4
+      },
+      "reasoning": [
+        "The valve stack alone is four distinguishable machined parts.",
+        "Four repetition systems: cap lugs, base lugs, feet, stem ribs.",
+        "The plasma core must be volumetric, not a card, to survive orbit review."
+      ]
+    },
+    "specDepthDecision": {
+      "requiredDepth": "complex",
+      "minimumComponentLevels": [
+        "macro",
+        "meso",
+        "micro"
+      ],
+      "needsRepetitionSystems": true,
+      "needsMaterialLocalOverrides": true,
+      "needsMultipleReviewViews": true,
+      "needsActionReadyHierarchy": true,
+      "rationale": "Choose simple/moderate/complex/ultra-complex from observed structure, not from a hardcoded domain."
+    },
+    "unknownsToResolveBeforeImplementation": [],
+    "detailInventory": {
+      "scanMethod": "grid-3x3 zone scan plus full-frame inspection",
+      "targetMinDetails": 10,
+      "note": "Enumerate every identity-defining small detail before authoring the spec. Each detail must map to a component.localFeatures entry or material.localOverrides entry, never prose only. Use forge/stage1_intake/build_detail_inventory.py to scan zones.",
+      "details": [
+        {
+          "id": "d-plasma",
+          "kind": "emissive",
+          "description": "cyan branching plasma filament writhing behind the barrel window",
+          "region": {
+            "x": 0.4,
+            "y": 0.34,
+            "width": 0.22,
+            "height": 0.4,
+            "units": "normalized"
+          },
+          "scale": "macro",
+          "affects": "the defining feature of the canister",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "plasma-filament"
+          },
+          "evidenceRef": "zones/zone-r1c1.png",
+          "confidence": 0.95
+        },
+        {
+          "id": "d-bezel",
+          "kind": "bevel",
+          "description": "elongated octagon window bezel stepping down twice to the glass",
+          "region": {
+            "x": 0.36,
+            "y": 0.3,
+            "width": 0.3,
+            "height": 0.46,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "frames the plasma and reads at silhouette scale",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "bezel-octagon-outline"
+          },
+          "evidenceRef": "zones/zone-r1c1.png",
+          "confidence": 0.92
+        },
+        {
+          "id": "d-hazard",
+          "kind": "decal",
+          "description": "black band with yellow diagonal stripes wrapping the lower barrel",
+          "region": {
+            "x": 0.26,
+            "y": 0.38,
+            "width": 0.5,
+            "height": 0.28,
+            "units": "normalized"
+          },
+          "scale": "macro",
+          "affects": "second strongest colour identity after the plasma",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "hazard-band-wrap"
+          },
+          "evidenceRef": "zones/zone-r1c0.png",
+          "confidence": 0.94
+        },
+        {
+          "id": "d-handwheel",
+          "kind": "contour",
+          "description": "knurled handwheel with a domed centre boss on top of the valve stack",
+          "region": {
+            "x": 0.4,
+            "y": 0.04,
+            "width": 0.2,
+            "height": 0.12,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "top-of-silhouette landmark",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "wheel-knurl-rim"
+          },
+          "evidenceRef": "zones/zone-r0c1.png",
+          "confidence": 0.9
+        },
+        {
+          "id": "d-brass",
+          "kind": "gloss",
+          "description": "knurled brass ring nut set in the cap well",
+          "region": {
+            "x": 0.4,
+            "y": 0.13,
+            "width": 0.2,
+            "height": 0.08,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "the only warm alloy on an otherwise cool prop",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "brass-knurl-teeth"
+          },
+          "evidenceRef": "zones/zone-r0c1.png",
+          "confidence": 0.91
+        },
+        {
+          "id": "d-cap-lugs",
+          "kind": "bevel",
+          "description": "six chamfered lugs stepping out around the cap collar",
+          "region": {
+            "x": 0.28,
+            "y": 0.16,
+            "width": 0.44,
+            "height": 0.14,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "breaks the cap silhouette into a toothed ring",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "lug-face-chamfer"
+          },
+          "evidenceRef": "zones/zone-r0c1.png",
+          "confidence": 0.9
+        },
+        {
+          "id": "d-feet",
+          "kind": "contour",
+          "description": "three splayed chamfered feet under the base skirt",
+          "region": {
+            "x": 0.26,
+            "y": 0.8,
+            "width": 0.5,
+            "height": 0.16,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "lifts the flask off the ground plane",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "foot-splay-angle"
+          },
+          "evidenceRef": "zones/zone-r2c1.png",
+          "confidence": 0.9
+        },
+        {
+          "id": "d-base-lugs",
+          "kind": "bevel",
+          "description": "six lugs mirroring the cap ring around the base skirt",
+          "region": {
+            "x": 0.26,
+            "y": 0.72,
+            "width": 0.5,
+            "height": 0.12,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "top/bottom symmetry of the flask",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "base-lug-chamfer"
+          },
+          "evidenceRef": "zones/zone-r2c1.png",
+          "confidence": 0.86
+        },
+        {
+          "id": "d-stem-ribs",
+          "kind": "ridge",
+          "description": "stacked bellows rib rings on the valve stem",
+          "region": {
+            "x": 0.44,
+            "y": 0.09,
+            "width": 0.12,
+            "height": 0.06,
+            "units": "normalized"
+          },
+          "scale": "micro",
+          "affects": "mechanical read between nut and wheel",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "stem-bellows-ribs"
+          },
+          "evidenceRef": "zones/zone-r0c1.png",
+          "confidence": 0.82
+        },
+        {
+          "id": "d-seams",
+          "kind": "linework",
+          "description": "crisp seam lines where the collars meet the barrel",
+          "region": {
+            "x": 0.24,
+            "y": 0.2,
+            "width": 0.52,
+            "height": 0.6,
+            "units": "normalized"
+          },
+          "scale": "micro",
+          "affects": "separates the stacked parts",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "collar-seam-line"
+          },
+          "evidenceRef": "zones/zone-r1c0.png",
+          "confidence": 0.84
+        },
+        {
+          "id": "d-rim-spill",
+          "kind": "emissive",
+          "description": "cyan light spilling from the window onto the bezel and base collar",
+          "region": {
+            "x": 0.3,
+            "y": 0.6,
+            "width": 0.42,
+            "height": 0.2,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "proves the plasma is a light source, not a sticker",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "plasma-rim-spill"
+          },
+          "evidenceRef": "zones/zone-r2c1.png",
+          "confidence": 0.85
+        },
+        {
+          "id": "d-edge-polish",
+          "kind": "gloss",
+          "description": "chamfer crowns polished brighter than the surrounding flats",
+          "region": {
+            "x": 0.24,
+            "y": 0.1,
+            "width": 0.52,
+            "height": 0.8,
+            "units": "normalized"
+          },
+          "scale": "micro",
+          "affects": "sells machined steel rather than grey plastic",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "edge-polish-wear"
+          },
+          "evidenceRef": "zones/zone-r1c0.png",
+          "confidence": 0.8
+        },
+        {
+          "id": "d-grime",
+          "kind": "stain",
+          "description": "dark grime pooling in lug roots and recessed seams",
+          "region": {
+            "x": 0.24,
+            "y": 0.1,
+            "width": 0.52,
+            "height": 0.8,
+            "units": "normalized"
+          },
+          "scale": "micro",
+          "affects": "keeps the steel from reading clean-CG",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "cavity-grime"
+          },
+          "evidenceRef": "zones/zone-r2c0.png",
+          "confidence": 0.74
+        }
+      ]
+    },
+    "anatomy": {
+      "applies": false,
+      "styleHeads": 0.0,
+      "proportions": {
+        "headUnit": 0.0,
+        "torso": 0.0,
+        "legs": 0.0,
+        "shoulderWidth": 0.0,
+        "hipWidth": 0.0
+      },
+      "pose": {
+        "type": "unassessed",
+        "jointAngles": {}
+      },
+      "faceLandmarks": {
+        "eyeLine": 0.0,
+        "eyeSpacing": 0.0,
+        "noseBase": 0.0,
+        "mouthLine": 0.0,
+        "hairline": 0.0
+      },
+      "features": [],
+      "confidence": 0.0,
+      "note": "Only meaningful when objectClass.primaryDomain is character or hybrid. Set applies=true and fill from forge/stage1_intake/extract_landmarks.py. See grimoire/character/reconstruction.md and grimoire/character/likeness_maximization.md."
+    },
+    "sourceImage": "assets/img2threejs/boost-dash-canister.png",
+    "approximations": [
+      "The rear half of the barrel is hidden; the hazard band is assumed to wrap continuously and no rear window is modelled.",
+      "Only three feet are visible from the reference angle; a fourth foot behind is possible (three assumed).",
+      "Internal plasma geometry is invented \u2014 the reference shows only the front face of the volume."
+    ]
+  },
+  "qualityContract": {
+    "qualityBar": "complex",
+    "definitionOfDone": [
+      "The rendered model matches the reference silhouette, primary proportions, visible component hierarchy, material response, and most recognizable local features for the selected fidelity tier."
+    ],
+    "minimumSpecDepth": {
+      "macroComponents": 3,
+      "mesoComponents": 8,
+      "microFeatureGroups": 5,
+      "materialLayers": 3,
+      "repetitionSystems": 1,
+      "reviewViewpoints": 4
+    },
+    "featureGroups": [
+      {
+        "id": "overall-silhouette",
+        "name": "Overall silhouette and proportions",
+        "required": true,
+        "qualityCriteria": [
+          "Bounding shape, dominant curves, negative spaces, and scale relationships are explicitly described."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "model reads as a generic placeholder instead of the reference object",
+          "major proportions are guessed without evidence"
+        ]
+      },
+      {
+        "id": "primary-structure",
+        "name": "Primary structure and hierarchy",
+        "required": true,
+        "qualityCriteria": [
+          "Major parts, joints, seams, contact points, and parent-child relationships are named before code generation."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "large visible parts are merged into one mesh",
+          "component hierarchy is too shallow for the observed complexity"
+        ]
+      },
+      {
+        "id": "attachment-joint-correctness",
+        "name": "Attachment and joint correctness",
+        "required": true,
+        "qualityCriteria": [
+          "Every visible child appendage, branch, limb, handle, connector, tube, cable, horn, wing, leg, or hinged part has an attachment contract with parent socket, localStart/localEnd, contact type, embed/overlap, and gap tolerance."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "child part root floats away from the parent",
+          "branch/limb/tube is centered in space instead of pivoting from its root",
+          "parent-child transform mixes world and local coordinates"
+        ]
+      },
+      {
+        "id": "surface-material-response",
+        "name": "Surface material response",
+        "required": true,
+        "qualityCriteria": [
+          "Albedo zones, roughness, normal/bump/displacement intent, cavity dirt, edge wear, and local overrides are specified where visible.",
+          "Important materials define independent albedo, roughness, height/normal, and AO responses instead of reusing one texture for unrelated PBR channels.",
+          "Surface response is decomposed into macro, meso, and micro frequency bands with scale and amplitude tied to object scale."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "surface looks like flat plastic",
+          "local material variation is missing or not tied to image evidence"
+        ]
+      },
+      {
+        "id": "reference-lookdev",
+        "name": "Reference color, material, and lighting response",
+        "required": true,
+        "qualityCriteria": [
+          "Material-pass names the reference-derived albedo palette, roughness variation, tactile normal/bump/displacement response, and local masks.",
+          "When a source image is available, run reference PBR extraction and require confidence >= 0.7 before treating maps as implementation-ready.",
+          "Lighting-pass names key/fill/rim or environment light, exposure, tone mapping, background, and contact shadow behavior.",
+          "Neutral, grazing-angle, and reference-matched renders prove that surface relief survives relighting and is not painted into albedo."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "model has acceptable shape but reads as flat shaded or plastic",
+          "colors are a generic average instead of reference-observed local color zones",
+          "lighting is evenly ambient and cannot reproduce the source value range"
+        ]
+      }
+    ],
+    "visualDeltaChecks": [
+      "silhouette and negative-space delta",
+      "component hierarchy depth delta",
+      "repetition density and distribution delta",
+      "material albedo/roughness/normal response delta",
+      "local feature placement and scale delta"
+    ],
+    "antiShallowSpecRules": [
+      "Do not proceed to code if qualityContract.qualityBar is unassessed.",
+      "Do not proceed to code if the spec only contains a root component for a moderate or complex object.",
+      "Do not proceed to code if required featureGroups are not represented by componentTree, materials, or repetitionSystems.",
+      "Do not proceed to code if visible local features are described only in prose and not attached to components/materials/evidenceRefs.",
+      "Do not proceed past structural-pass if attached child parts lack attachment.parentSocket, localStart, localEnd, embedDepth/overlap, and gapTolerance.",
+      "Do not pass material look-dev when albedo is reused as roughness, height, normal, or AO.",
+      "Do not pass material look-dev without macro, meso, and micro surface frequency bands for close-up materials.",
+      "Do not pass reference-fidelity material look-dev from a source image without usable referencePbr maps or an explicit documented limitation.",
+      "Do not patch a spec with extracted PBR maps when extraction confidence is below the target threshold unless the user explicitly accepts lower fidelity.",
+      "Do not place adjacent separate-geometry parts below 0.02 world-unit seam overlap (source: grimoire/build/geometry_patterns.md).",
+      "Do not satisfy raised or recessed relief, fasteners, or grip structure with a map alone when the feature affects form; use geometry or displacement (source: grimoire/build/geometry_patterns.md)."
+    ]
+  },
+  "authoringInstruction": "Fill observed object class, complexity reasoning, featureGroups, visualDeltaChecks, and unknowns before generating or implementing ObjectSculptSpec.",
+  "localSpecSearch": {
+    "collection": "core_3d",
+    "query": "Boost Dash Canister",
+    "index": {
+      "status": "hit",
+      "reason": "current",
+      "fingerprint": "6857e5ab528b42ac12f4f411f862610a0bffce8e47aee3610a7603c318072fe8"
+    },
+    "matches": []
+  }
+}

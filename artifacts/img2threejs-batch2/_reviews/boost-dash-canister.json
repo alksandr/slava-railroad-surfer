@@ -1,0 +1,27 @@
+[
+  {
+    "id": "plasma-window",
+    "score": 0.52,
+    "notes": "bezel and volumetric core are in place but the emissive still reads as a pale panel, not a cyan filament"
+  },
+  {
+    "id": "stacked-flask-profile",
+    "score": 0.7,
+    "notes": "cap and base collars step out past the barrel; overall stack reads"
+  },
+  {
+    "id": "valve-stack",
+    "score": 0.64,
+    "notes": "handwheel, ribbed stem and brass nut are separable but the brass barely reads as a warmer alloy"
+  },
+  {
+    "id": "hazard-band",
+    "score": 0.66,
+    "notes": "diagonal band wraps the lower barrel at roughly the right pitch; stripe edges are too clean"
+  },
+  {
+    "id": "lug-and-foot-rings",
+    "score": 0.6,
+    "notes": "six lugs on both collars and three feet present, but lugs read as small tabs"
+  }
+]

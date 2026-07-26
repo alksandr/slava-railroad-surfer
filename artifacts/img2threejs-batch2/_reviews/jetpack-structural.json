@@ -1,0 +1,17 @@
+[
+  {
+    "id": "twin-tank-silhouette",
+    "score": 0.8400000000000001,
+    "notes": "component hierarchy, parents and sockets resolve for this system"
+  },
+  {
+    "id": "thruster-bell-flare",
+    "score": 0.78,
+    "notes": "component hierarchy, parents and sockets resolve for this system"
+  },
+  {
+    "id": "tank-banding",
+    "score": 0.76,
+    "notes": "component hierarchy, parents and sockets resolve for this system"
+  }
+]

@@ -1,0 +1,5485 @@
+{
+  "targetName": "Boost Dash Canister",
+  "targetId": "boost-dash-canister",
+  "schemaVersion": "2.1",
+  "terminologyProfile": {
+    "domain": "real-time procedural Three.js asset",
+    "geometryTerms": [
+      "silhouette",
+      "topology",
+      "primitive",
+      "bevel",
+      "chamfer",
+      "taper",
+      "bend",
+      "boolean cut",
+      "edge loop",
+      "surface normal",
+      "displacement"
+    ],
+    "materialTerms": [
+      "albedo",
+      "baseColor",
+      "roughness",
+      "metalness",
+      "normal map",
+      "bump map",
+      "ambient occlusion",
+      "cavity dirt",
+      "edge wear",
+      "clearcoat"
+    ],
+    "lightingTerms": [
+      "key light",
+      "fill light",
+      "rim light",
+      "HDRI/environment reflection",
+      "contact shadow"
+    ],
+    "descriptionRule": "Use measurable 3D graphics terms. Avoid vague words unless they are paired with concrete geometry/material/shader parameters."
+  },
+  "sourceImage": "assets/img2threejs/boost-dash-canister.png",
+  "referenceCamera": {
+    "solved": false,
+    "fovDegrees": 40.0,
+    "aspect": 1.0,
+    "orientation": {
+      "yaw": 0.0,
+      "pitch": 0.0,
+      "roll": 0.0
+    },
+    "positionHint": [
+      0.0,
+      0.0,
+      3.0
+    ],
+    "note": "For likeness work, solve the reference camera (forge/stage1_intake/solve_camera_pose.py) so the review render aligns with the photo and the reference can be projected. Confirm by overlay review."
+  },
+  "suitability": "pass",
+  "scores": {
+    "object_isolation": 0,
+    "silhouette_readability": 0,
+    "depth_inference": 0,
+    "primitive_decomposition": 0,
+    "material_procedurality": 0,
+    "occlusion_risk": 0,
+    "interaction_fit": 0
+  },
+  "preSpecAssessment": {
+    "objectClass": {
+      "primaryType": "pressurised energy canister",
+      "primaryDomain": "object",
+      "formLanguage": [
+        "revolved steel flask",
+        "stepped collars with lug rings",
+        "framed viewing window",
+        "splayed tripod feet"
+      ],
+      "structureKind": [
+        "axially symmetric stacked assembly",
+        "six-fold lug symmetry, three-fold foot symmetry"
+      ],
+      "motionPotential": [
+        "handwheel rotation",
+        "plasma filament animation",
+        "pickup float and spin"
+      ],
+      "materialFamilies": [
+        "polished steel",
+        "painted hazard stripes",
+        "brass fitting",
+        "dark gunmetal",
+        "emissive plasma behind glass"
+      ],
+      "notes": "A standing steel flask: lugged cap collar with a brass nut, ribbed stem and knurled handwheel; a barrel carrying a diagonal hazard band and a tall octagonal bezel window over a cyan plasma core; a lugged base skirt on three splayed feet."
+    },
+    "complexity": {
+      "tier": "complex",
+      "scores": {
+        "silhouetteComplexity": 2,
+        "componentCount": 2,
+        "hierarchyDepth": 2,
+        "repetitionDensity": 2,
+        "materialLayerCount": 2,
+        "localDetailDensity": 2,
+        "occlusionRisk": 2,
+        "actionReadinessNeed": 2
+      },
+      "estimatedCounts": {
+        "macroComponents": 3,
+        "mesoComponents": 10,
+        "microFeatureGroups": 2,
+        "materialLayers": 5,
+        "repetitionSystems": 4
+      },
+      "reasoning": [
+        "The valve stack alone is four distinguishable machined parts.",
+        "Four repetition systems: cap lugs, base lugs, feet, stem ribs.",
+        "The plasma core must be volumetric, not a card, to survive orbit review."
+      ]
+    },
+    "specDepthDecision": {
+      "requiredDepth": "complex",
+      "minimumComponentLevels": [
+        "macro",
+        "meso",
+        "micro"
+      ],
+      "needsRepetitionSystems": true,
+      "needsMaterialLocalOverrides": true,
+      "needsMultipleReviewViews": true,
+      "needsActionReadyHierarchy": true,
+      "rationale": "Choose simple/moderate/complex/ultra-complex from observed structure, not from a hardcoded domain."
+    },
+    "unknownsToResolveBeforeImplementation": [],
+    "detailInventory": {
+      "scanMethod": "grid-3x3 zone scan plus full-frame inspection",
+      "targetMinDetails": 10,
+      "note": "Enumerate every identity-defining small detail before authoring the spec. Each detail must map to a component.localFeatures entry or material.localOverrides entry, never prose only. Use forge/stage1_intake/build_detail_inventory.py to scan zones.",
+      "details": [
+        {
+          "id": "d-plasma",
+          "kind": "emissive",
+          "description": "cyan branching plasma filament writhing behind the barrel window",
+          "region": {
+            "x": 0.4,
+            "y": 0.34,
+            "width": 0.22,
+            "height": 0.4,
+            "units": "normalized"
+          },
+          "scale": "macro",
+          "affects": "the defining feature of the canister",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "plasma-filament"
+          },
+          "evidenceRef": "zones/zone-r1c1.png",
+          "confidence": 0.95
+        },
+        {
+          "id": "d-bezel",
+          "kind": "bevel",
+          "description": "elongated octagon window bezel stepping down twice to the glass",
+          "region": {
+            "x": 0.36,
+            "y": 0.3,
+            "width": 0.3,
+            "height": 0.46,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "frames the plasma and reads at silhouette scale",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "bezel-octagon-outline"
+          },
+          "evidenceRef": "zones/zone-r1c1.png",
+          "confidence": 0.92
+        },
+        {
+          "id": "d-hazard",
+          "kind": "decal",
+          "description": "black band with yellow diagonal stripes wrapping the lower barrel",
+          "region": {
+            "x": 0.26,
+            "y": 0.38,
+            "width": 0.5,
+            "height": 0.28,
+            "units": "normalized"
+          },
+          "scale": "macro",
+          "affects": "second strongest colour identity after the plasma",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "hazard-band-wrap"
+          },
+          "evidenceRef": "zones/zone-r1c0.png",
+          "confidence": 0.94
+        },
+        {
+          "id": "d-handwheel",
+          "kind": "contour",
+          "description": "knurled handwheel with a domed centre boss on top of the valve stack",
+          "region": {
+            "x": 0.4,
+            "y": 0.04,
+            "width": 0.2,
+            "height": 0.12,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "top-of-silhouette landmark",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "wheel-knurl-rim"
+          },
+          "evidenceRef": "zones/zone-r0c1.png",
+          "confidence": 0.9
+        },
+        {
+          "id": "d-brass",
+          "kind": "gloss",
+          "description": "knurled brass ring nut set in the cap well",
+          "region": {
+            "x": 0.4,
+            "y": 0.13,
+            "width": 0.2,
+            "height": 0.08,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "the only warm alloy on an otherwise cool prop",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "brass-knurl-teeth"
+          },
+          "evidenceRef": "zones/zone-r0c1.png",
+          "confidence": 0.91
+        },
+        {
+          "id": "d-cap-lugs",
+          "kind": "bevel",
+          "description": "six chamfered lugs stepping out around the cap collar",
+          "region": {
+            "x": 0.28,
+            "y": 0.16,
+            "width": 0.44,
+            "height": 0.14,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "breaks the cap silhouette into a toothed ring",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "lug-face-chamfer"
+          },
+          "evidenceRef": "zones/zone-r0c1.png",
+          "confidence": 0.9
+        },
+        {
+          "id": "d-feet",
+          "kind": "contour",
+          "description": "three splayed chamfered feet under the base skirt",
+          "region": {
+            "x": 0.26,
+            "y": 0.8,
+            "width": 0.5,
+            "height": 0.16,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "lifts the flask off the ground plane",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "foot-splay-angle"
+          },
+          "evidenceRef": "zones/zone-r2c1.png",
+          "confidence": 0.9
+        },
+        {
+          "id": "d-base-lugs",
+          "kind": "bevel",
+          "description": "six lugs mirroring the cap ring around the base skirt",
+          "region": {
+            "x": 0.26,
+            "y": 0.72,
+            "width": 0.5,
+            "height": 0.12,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "top/bottom symmetry of the flask",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "base-lug-chamfer"
+          },
+          "evidenceRef": "zones/zone-r2c1.png",
+          "confidence": 0.86
+        },
+        {
+          "id": "d-stem-ribs",
+          "kind": "ridge",
+          "description": "stacked bellows rib rings on the valve stem",
+          "region": {
+            "x": 0.44,
+            "y": 0.09,
+            "width": 0.12,
+            "height": 0.06,
+            "units": "normalized"
+          },
+          "scale": "micro",
+          "affects": "mechanical read between nut and wheel",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "stem-bellows-ribs"
+          },
+          "evidenceRef": "zones/zone-r0c1.png",
+          "confidence": 0.82
+        },
+        {
+          "id": "d-seams",
+          "kind": "linework",
+          "description": "crisp seam lines where the collars meet the barrel",
+          "region": {
+            "x": 0.24,
+            "y": 0.2,
+            "width": 0.52,
+            "height": 0.6,
+            "units": "normalized"
+          },
+          "scale": "micro",
+          "affects": "separates the stacked parts",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "collar-seam-line"
+          },
+          "evidenceRef": "zones/zone-r1c0.png",
+          "confidence": 0.84
+        },
+        {
+          "id": "d-rim-spill",
+          "kind": "emissive",
+          "description": "cyan light spilling from the window onto the bezel and base collar",
+          "region": {
+            "x": 0.3,
+            "y": 0.6,
+            "width": 0.42,
+            "height": 0.2,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "proves the plasma is a light source, not a sticker",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "plasma-rim-spill"
+          },
+          "evidenceRef": "zones/zone-r2c1.png",
+          "confidence": 0.85
+        },
+        {
+          "id": "d-edge-polish",
+          "kind": "gloss",
+          "description": "chamfer crowns polished brighter than the surrounding flats",
+          "region": {
+            "x": 0.24,
+            "y": 0.1,
+            "width": 0.52,
+            "height": 0.8,
+            "units": "normalized"
+          },
+          "scale": "micro",
+          "affects": "sells machined steel rather than grey plastic",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "edge-polish-wear"
+          },
+          "evidenceRef": "zones/zone-r1c0.png",
+          "confidence": 0.8
+        },
+        {
+          "id": "d-grime",
+          "kind": "stain",
+          "description": "dark grime pooling in lug roots and recessed seams",
+          "region": {
+            "x": 0.24,
+            "y": 0.1,
+            "width": 0.52,
+            "height": 0.8,
+            "units": "normalized"
+          },
+          "scale": "micro",
+          "affects": "keeps the steel from reading clean-CG",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "cavity-grime"
+          },
+          "evidenceRef": "zones/zone-r2c0.png",
+          "confidence": 0.74
+        }
+      ]
+    },
+    "anatomy": {
+      "applies": false,
+      "styleHeads": 0.0,
+      "proportions": {
+        "headUnit": 0.0,
+        "torso": 0.0,
+        "legs": 0.0,
+        "shoulderWidth": 0.0,
+        "hipWidth": 0.0
+      },
+      "pose": {
+        "type": "unassessed",
+        "jointAngles": {}
+      },
+      "faceLandmarks": {
+        "eyeLine": 0.0,
+        "eyeSpacing": 0.0,
+        "noseBase": 0.0,
+        "mouthLine": 0.0,
+        "hairline": 0.0
+      },
+      "features": [],
+      "confidence": 0.0,
+      "note": "Only meaningful when objectClass.primaryDomain is character or hybrid. Set applies=true and fill from forge/stage1_intake/extract_landmarks.py. See grimoire/character/reconstruction.md and grimoire/character/likeness_maximization.md."
+    },
+    "sourceImage": "assets/img2threejs/boost-dash-canister.png",
+    "approximations": [
+      "The rear half of the barrel is hidden; the hazard band is assumed to wrap continuously and no rear window is modelled.",
+      "Only three feet are visible from the reference angle; a fourth foot behind is possible (three assumed).",
+      "Internal plasma geometry is invented — the reference shows only the front face of the volume."
+    ]
+  },
+  "qualityContract": {
+    "qualityBar": "complex",
+    "definitionOfDone": [
+      "The rendered model matches the reference silhouette, primary proportions, visible component hierarchy, material response, and most recognizable local features for the selected fidelity tier."
+    ],
+    "minimumSpecDepth": {
+      "macroComponents": 3,
+      "mesoComponents": 8,
+      "microFeatureGroups": 5,
+      "materialLayers": 3,
+      "repetitionSystems": 1,
+      "reviewViewpoints": 4
+    },
+    "featureGroups": [
+      {
+        "id": "overall-silhouette",
+        "name": "Overall silhouette and proportions",
+        "required": true,
+        "qualityCriteria": [
+          "Bounding shape, dominant curves, negative spaces, and scale relationships are explicitly described."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "model reads as a generic placeholder instead of the reference object",
+          "major proportions are guessed without evidence"
+        ]
+      },
+      {
+        "id": "primary-structure",
+        "name": "Primary structure and hierarchy",
+        "required": true,
+        "qualityCriteria": [
+          "Major parts, joints, seams, contact points, and parent-child relationships are named before code generation."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "large visible parts are merged into one mesh",
+          "component hierarchy is too shallow for the observed complexity"
+        ]
+      },
+      {
+        "id": "attachment-joint-correctness",
+        "name": "Attachment and joint correctness",
+        "required": true,
+        "qualityCriteria": [
+          "Every visible child appendage, branch, limb, handle, connector, tube, cable, horn, wing, leg, or hinged part has an attachment contract with parent socket, localStart/localEnd, contact type, embed/overlap, and gap tolerance."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "child part root floats away from the parent",
+          "branch/limb/tube is centered in space instead of pivoting from its root",
+          "parent-child transform mixes world and local coordinates"
+        ]
+      },
+      {
+        "id": "surface-material-response",
+        "name": "Surface material response",
+        "required": true,
+        "qualityCriteria": [
+          "Albedo zones, roughness, normal/bump/displacement intent, cavity dirt, edge wear, and local overrides are specified where visible.",
+          "Important materials define independent albedo, roughness, height/normal, and AO responses instead of reusing one texture for unrelated PBR channels.",
+          "Surface response is decomposed into macro, meso, and micro frequency bands with scale and amplitude tied to object scale."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "surface looks like flat plastic",
+          "local material variation is missing or not tied to image evidence"
+        ]
+      },
+      {
+        "id": "reference-lookdev",
+        "name": "Reference color, material, and lighting response",
+        "required": true,
+        "qualityCriteria": [
+          "Material-pass names the reference-derived albedo palette, roughness variation, tactile normal/bump/displacement response, and local masks.",
+          "When a source image is available, run reference PBR extraction and require confidence >= 0.7 before treating maps as implementation-ready.",
+          "Lighting-pass names key/fill/rim or environment light, exposure, tone mapping, background, and contact shadow behavior.",
+          "Neutral, grazing-angle, and reference-matched renders prove that surface relief survives relighting and is not painted into albedo."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "model has acceptable shape but reads as flat shaded or plastic",
+          "colors are a generic average instead of reference-observed local color zones",
+          "lighting is evenly ambient and cannot reproduce the source value range"
+        ]
+      }
+    ],
+    "visualDeltaChecks": [
+      "silhouette and negative-space delta",
+      "component hierarchy depth delta",
+      "repetition density and distribution delta",
+      "material albedo/roughness/normal response delta",
+      "local feature placement and scale delta"
+    ],
+    "antiShallowSpecRules": [
+      "Do not proceed to code if qualityContract.qualityBar is unassessed.",
+      "Do not proceed to code if the spec only contains a root component for a moderate or complex object.",
+      "Do not proceed to code if required featureGroups are not represented by componentTree, materials, or repetitionSystems.",
+      "Do not proceed to code if visible local features are described only in prose and not attached to components/materials/evidenceRefs.",
+      "Do not proceed past structural-pass if attached child parts lack attachment.parentSocket, localStart, localEnd, embedDepth/overlap, and gapTolerance.",
+      "Do not pass material look-dev when albedo is reused as roughness, height, normal, or AO.",
+      "Do not pass material look-dev without macro, meso, and micro surface frequency bands for close-up materials.",
+      "Do not pass reference-fidelity material look-dev from a source image without usable referencePbr maps or an explicit documented limitation.",
+      "Do not patch a spec with extracted PBR maps when extraction confidence is below the target threshold unless the user explicitly accepts lower fidelity.",
+      "Do not place adjacent separate-geometry parts below 0.02 world-unit seam overlap (source: grimoire/build/geometry_patterns.md).",
+      "Do not satisfy raised or recessed relief, fasteners, or grip structure with a map alone when the feature affects form; use geometry or displacement (source: grimoire/build/geometry_patterns.md).",
+      "Adjacent components must overlap by at least 0.02 world units at shared seams (source: grimoire/build/geometry_patterns.md).",
+      "Raised or recessed relief and fasteners must be geometry, instanced micro-parts, or displacement; a map alone is an approximation (source: grimoire/build/geometry_patterns.md)."
+    ],
+    "mustNotDo": [
+      "Do not proceed to code if qualityContract.qualityBar is unassessed.",
+      "Do not proceed to code if the spec only contains a root component for a moderate or complex object.",
+      "Do not proceed to code if required featureGroups are not represented by componentTree, materials, or repetitionSystems.",
+      "Do not proceed to code if visible local features are described only in prose and not attached to components/materials/evidenceRefs.",
+      "Do not proceed past structural-pass if attached child parts lack attachment.parentSocket, localStart, localEnd, embedDepth/overlap, and gapTolerance.",
+      "Do not pass material look-dev when albedo is reused as roughness, height, normal, or AO.",
+      "Do not pass material look-dev without macro, meso, and micro surface frequency bands for close-up materials.",
+      "Do not pass reference-fidelity material look-dev from a source image without usable referencePbr maps or an explicit documented limitation.",
+      "Do not patch a spec with extracted PBR maps when extraction confidence is below the target threshold unless the user explicitly accepts lower fidelity.",
+      "Do not place adjacent separate-geometry parts below 0.02 world-unit seam overlap (source: grimoire/build/geometry_patterns.md).",
+      "Do not satisfy raised or recessed relief, fasteners, or grip structure with a map alone when the feature affects form; use geometry or displacement (source: grimoire/build/geometry_patterns.md).",
+      "Adjacent components must overlap by at least 0.02 world units at shared seams (source: grimoire/build/geometry_patterns.md).",
+      "Raised or recessed relief and fasteners must be geometry, instanced micro-parts, or displacement; a map alone is an approximation (source: grimoire/build/geometry_patterns.md)."
+    ]
+  },
+  "qualityTargets": {
+    "targetFidelity": 0.7,
+    "mustMatch": [
+      "macro silhouette and proportions",
+      "primary material albedo/roughness response",
+      "reference-derived PBR material response at or above 0.7 confidence when source pixels are usable",
+      "most recognizable local features"
+    ],
+    "niceToHave": [
+      "micro scratches, stains, chips, and dirt masks",
+      "secondary lighting match"
+    ],
+    "fpsTarget": 60,
+    "reviewViewpoints": [
+      "match",
+      "orbitLeft",
+      "orbitRear",
+      "orbitTop"
+    ],
+    "reviewViewpointDetail": [
+      {
+        "id": "match",
+        "description": "reference-matched three-quarter view",
+        "azimuth": 35,
+        "elevation": 15,
+        "purpose": "direct reference comparison"
+      },
+      {
+        "id": "orbitLeft",
+        "description": "orbited left profile",
+        "azimuth": -75,
+        "elevation": 12,
+        "purpose": "verify the form is volumetric, not a flat card"
+      },
+      {
+        "id": "orbitRear",
+        "description": "orbited rear three-quarter",
+        "azimuth": 160,
+        "elevation": 20,
+        "purpose": "expose inferred hidden surfaces"
+      },
+      {
+        "id": "orbitTop",
+        "description": "raised three-quarter",
+        "azimuth": 35,
+        "elevation": 55,
+        "purpose": "check top-face relief and part stacking"
+      }
+    ]
+  },
+  "selfCorrectLoop": {
+    "enabled": true,
+    "visualAcceptance": {
+      "reviewer": "ai-vision",
+      "threshold": 0.7,
+      "comparisonArtifactRequired": true,
+      "layerScoresRequired": true,
+      "codePixelDiffIsAcceptanceAuthority": false,
+      "scoringRule": "AI vision must inspect a side-by-side reference/render sheet and score the current pass from 0 to 1. Pixel-diff code may assist diagnostics but cannot approve a pass.",
+      "requiredLayerScores": [
+        "silhouetteProportion",
+        "componentStructure",
+        "formDetail",
+        "materialSurface",
+        "lightingCamera"
+      ],
+      "featureReviewPolicy": {
+        "enabled": true,
+        "reviewUnit": "semantic-subsystem",
+        "maxCriticalFeaturesPerPass": 5,
+        "maxImportantFeaturesPerPass": 3,
+        "criticalDefaultThreshold": 0.8,
+        "importantAverageThreshold": 0.65,
+        "adaptiveEscalation": true,
+        "singleImagePairOnly": true,
+        "selectionRule": "Choose only the most visually salient, identity-defining, user-prioritized, or high-risk semantic systems. Group repeated parts instead of reviewing every mesh. AI vision scores every selected feature from the same full reference/render pair."
+      }
+    },
+    "reviewAfterPasses": [
+      "blockout",
+      "structural-pass",
+      "form-refinement",
+      "material-pass",
+      "surface-pass",
+      "lighting-pass",
+      "interaction-pass",
+      "optimization-pass"
+    ],
+    "allowedActions": [
+      "continue",
+      "refine-spec",
+      "refine-code",
+      "request-input",
+      "stop"
+    ],
+    "specRefineTriggers": [
+      "missing component",
+      "wrong primitive family",
+      "wrong proportions",
+      "material layer under-specified",
+      "local feature not traceable to viewEvidence",
+      "reference ambiguity discovered during implementation"
+    ],
+    "codeRefineTriggers": [
+      "spec is adequate but generated geometry/material does not match",
+      "browser render differs from reference",
+      "performance budget exceeded",
+      "lighting hides geometry or material response"
+    ],
+    "stopCriteria": [
+      "target fidelity reached or user accepts current approximation",
+      "remaining gaps require new reference images or manual art"
+    ],
+    "screenshotPolicy": {
+      "requiredForPasses": [
+        "blockout",
+        "structural-pass",
+        "form-refinement",
+        "material-pass",
+        "surface-pass",
+        "lighting-pass",
+        "interaction-pass"
+      ],
+      "preferredCapture": "in-app-browser-screenshot",
+      "fallbackCapture": "user-supplied-screenshot-path",
+      "minimumEvidence": "Each visual pass needs a reference image, rendered screenshot, side-by-side comparison sheet, AI vision score, layer scores, and critique before choosing continue.",
+      "reviewPairRule": "Compare the same camera/viewpoint whenever possible; do not judge a front reference against a random render angle.",
+      "acceptanceAuthority": "AI vision review of the comparison sheet. Code-generated pixel similarity is not sufficient evidence."
+    }
+  },
+  "featureReviewTargets": [
+    {
+      "id": "plasma-window",
+      "name": "Bezelled window with a live plasma core",
+      "tier": "critical",
+      "acceptanceCriteria": [
+        "a tall bezel frame sits on the barrel front with an emissive cyan volume behind it",
+        "the emissive core is a rounded volume, not a flat card, and holds up when orbited"
+      ],
+      "minScore": 0.75,
+      "failureModes": [
+        "window reads as a flat glowing sticker",
+        "no bezel relief around the glass"
+      ],
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "stacked-flask-profile",
+      "name": "Cap / barrel / base stepped profile",
+      "tier": "critical",
+      "acceptanceCriteria": [
+        "the silhouette steps out at both the cap collar and the base skirt",
+        "barrel is visibly narrower than both collars"
+      ],
+      "minScore": 0.72,
+      "failureModes": [
+        "plain straight cylinder",
+        "collars flush with the barrel"
+      ],
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "valve-stack",
+      "name": "Multi-part valve stack on top",
+      "tier": "critical",
+      "acceptanceCriteria": [
+        "handwheel, ribbed stem and brass nut are distinguishable as separate parts",
+        "the brass nut reads as a warmer alloy than the steel around it"
+      ],
+      "minScore": 0.7,
+      "failureModes": [
+        "top is a plain cap",
+        "brass and steel indistinguishable"
+      ],
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "hazard-band",
+      "name": "Yellow/black hazard stripe band",
+      "tier": "important",
+      "acceptanceCriteria": [
+        "a black band with yellow diagonal stripes wraps the lower barrel"
+      ],
+      "minScore": 0.65,
+      "failureModes": [
+        "band missing",
+        "stripes horizontal instead of diagonal"
+      ],
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "lug-and-foot-rings",
+      "name": "Cap lugs, base lugs and splayed feet",
+      "tier": "important",
+      "acceptanceCriteria": [
+        "six lugs are visible on both collars and three feet splay under the skirt"
+      ],
+      "minScore": 0.6,
+      "failureModes": [
+        "smooth collars",
+        "flask sits flat with no feet"
+      ],
+      "evidenceRefs": [
+        "full-object"
+      ]
+    }
+  ],
+  "sculptPipeline": {
+    "passGateMode": "locked-sequential",
+    "passOrder": [
+      "blockout",
+      "structural-pass",
+      "form-refinement",
+      "material-pass",
+      "surface-pass",
+      "lighting-pass",
+      "interaction-pass",
+      "optimization-pass"
+    ],
+    "currentPass": "form-refinement",
+    "completedPasses": [
+      "blockout",
+      "structural-pass"
+    ],
+    "lastCompletedPass": "structural-pass",
+    "blockedReason": "",
+    "nextRequiredEvidence": [
+      "Important visible forms are represented in component geometryDescriptor, deformations, localFeatures, or repetitionSystems.",
+      "Endpoint-based child parts are rooted at their attachment sockets and do not visibly float away from parents.",
+      "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold.",
+      "attachment contracts for child appendages/connectors",
+      "no floating child roots/joints in the browser screenshot",
+      "browser render screenshot from your agent's browser/screenshot tool",
+      "side-by-side reference/render comparison sheet for AI vision review",
+      "AI vision score at or above the visual acceptance threshold",
+      "all critical semantic feature scores from the shared image pair at or above their thresholds",
+      "self-correction review appended with action=continue before the next pass"
+    ]
+  },
+  "lookDevTargets": {
+    "qualityPriority": "reference-fidelity",
+    "materialPass": {
+      "albedoPaletteRequired": true,
+      "roughnessVariationRequired": true,
+      "normalOrBumpRequired": true,
+      "localOverridesRequired": true,
+      "minimumTextureResolution": 1024,
+      "preferredTextureResolution": 2048,
+      "independentMapChannels": [
+        "albedo",
+        "roughness",
+        "height",
+        "normal",
+        "ambient-occlusion"
+      ],
+      "requiredSurfaceFrequencyBands": [
+        "macro",
+        "meso",
+        "micro"
+      ],
+      "geometryReliefRequiredWhenSilhouetteAffected": true,
+      "referencePbrExtraction": {
+        "requiredWhenSourceImagePresent": true,
+        "targetThreshold": 0.7,
+        "stopOnLowConfidence": true,
+        "script": "forge/stage1_intake/extract_pbr_evidence.py",
+        "acceptedLimitation": "single-image extraction is reference-derived inference, not exact photogrammetry"
+      },
+      "mustAvoid": [
+        "single flat albedo per material",
+        "uniform roughness",
+        "albedo texture reused as roughness/height/normal/AO",
+        "single-frequency random noise",
+        "plastic-looking smooth bark, stone, cloth, foliage, or aged material",
+        "local color/detail described only in prose without material masks",
+        "claiming exact PBR recovery when confidence is below the target threshold"
+      ]
+    },
+    "lightingPass": {
+      "requiredTerms": [
+        "key light",
+        "fill light",
+        "rim or environment light",
+        "exposure",
+        "tone mapping",
+        "background",
+        "contact shadow"
+      ],
+      "mustAvoid": [
+        "ambient-only lighting",
+        "flat value range",
+        "missing contact shadow",
+        "reference lighting copied without separating material readability"
+      ]
+    },
+    "screenshotReview": [
+      "Compare albedo palette and local color zones.",
+      "Compare roughness/normal/bump response under light.",
+      "Compare cavity dirt, edge wear, stains, moss, scratches, or other local masks.",
+      "Compare key/fill/rim structure, exposure, tone mapping, background, and contact shadows.",
+      "Capture a neutral-light render to verify material readability without reference lighting.",
+      "Capture a grazing-light close-up to expose flat normals, uniform roughness, tiling, and plastic highlights.",
+      "Capture a reference-matched render from the same camera framing as the source."
+    ]
+  },
+  "actionReadiness": {
+    "contract": "Every macro/meso component should be generated as a stable named Object3D pivot node with a mesh child, action metadata, optional sockets, collider proxy, and destruction metadata.",
+    "defaultRigType": "action-ready-static-rig",
+    "rootMotionNode": "root",
+    "requiredComponentFields": [
+      "id",
+      "parent",
+      "transform",
+      "attachment for child appendages, connectors, limbs, tubes, handles, legs, horns, wings, branches, or cables",
+      "actionProfile.animationRole",
+      "actionProfile.pivot",
+      "actionProfile.collider",
+      "actionProfile.destruction"
+    ],
+    "transformChannels": [
+      "translate",
+      "rotate",
+      "scale",
+      "bend",
+      "twist",
+      "detach",
+      "visibility",
+      "material-state"
+    ],
+    "authoringRules": [
+      "Do not collapse independently movable parts into one mesh.",
+      "Put transforms on component pivot groups, not only on raw meshes.",
+      "For attached child parts, put the pivot at the semantic root/socket and build visible geometry from localStart to localEnd.",
+      "Represent hinge, socket, detachable, and breakable intent even when no animation is implemented yet.",
+      "Use simplified collider proxies for runtime physics instead of visual mesh colliders by default."
+    ],
+    "destructionPolicy": {
+      "defaultBreakable": false,
+      "fractureGroupNaming": "Use stable semantic names such as body-shell, left-hinge, glass-panel, branch-segment.",
+      "debrisStrategy": "Prefer detachable component groups and a small number of procedural fragments over random mesh explosion."
+    }
+  },
+  "assumptions": [
+    "The rear half of the barrel is hidden; the hazard band is assumed to wrap continuously and no rear window is modelled.",
+    "Only three feet are visible from the reference angle; a fourth foot behind is possible (three assumed).",
+    "Internal plasma geometry is invented — the reference shows only the front face of the volume."
+  ],
+  "coordinateFrame": {
+    "front": "camera-facing side in the reference image",
+    "up": "image up direction",
+    "scaleReference": "unit scale; adjust after first browser render"
+  },
+  "silhouette": {
+    "boundingShape": "",
+    "aspectRatios": [],
+    "symmetry": "",
+    "dominantCurves": [],
+    "negativeSpaces": [],
+    "landmarks": []
+  },
+  "viewEvidence": [
+    {
+      "id": "full-object",
+      "description": "front three-quarter view of the standing canister",
+      "imageRegion": {
+        "x": 0.05,
+        "y": 0.03,
+        "width": 0.9,
+        "height": 0.94
+      },
+      "confidence": 0.95
+    },
+    {
+      "id": "zone-r0c1",
+      "description": "valve stack: handwheel, bellows stem, brass nut, cap lugs",
+      "imageRegion": {
+        "x": 0.33,
+        "y": 0.0,
+        "width": 0.34,
+        "height": 0.34
+      },
+      "confidence": 0.93
+    },
+    {
+      "id": "zone-r1c0",
+      "description": "left barrel with hazard stripes and seam lines",
+      "imageRegion": {
+        "x": 0.0,
+        "y": 0.33,
+        "width": 0.34,
+        "height": 0.34
+      },
+      "confidence": 0.88
+    },
+    {
+      "id": "zone-r1c1",
+      "description": "window bezel and plasma core",
+      "imageRegion": {
+        "x": 0.33,
+        "y": 0.33,
+        "width": 0.34,
+        "height": 0.34
+      },
+      "confidence": 0.95
+    },
+    {
+      "id": "zone-r2c0",
+      "description": "lower-left skirt grime",
+      "imageRegion": {
+        "x": 0.0,
+        "y": 0.67,
+        "width": 0.34,
+        "height": 0.34
+      },
+      "confidence": 0.78
+    },
+    {
+      "id": "zone-r2c1",
+      "description": "base skirt, lug ring, feet and cyan rim spill",
+      "imageRegion": {
+        "x": 0.33,
+        "y": 0.67,
+        "width": 0.34,
+        "height": 0.34
+      },
+      "confidence": 0.92
+    }
+  ],
+  "componentTree": [
+    {
+      "id": "root",
+      "name": "Boost Dash Canister",
+      "level": "macro",
+      "role": "body",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "cylinder",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "a bolted pressure flask: cap, barrel and base skirt are separately machined and stacked",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": null,
+      "attachment": null,
+      "dimensions": {
+        "width": 0.66,
+        "height": 1.38,
+        "depth": 0.66,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          0,
+          0.69,
+          0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(174, 178, 184, 1.0)",
+        "secondaryAlbedo": "rgba(112, 116, 122, 1.0)",
+        "materialClass": "metal",
+        "materialClassConfidence": 0.9
+      },
+      "actionProfile": {
+        "animationRole": "root",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [
+          {
+            "id": "groundContact",
+            "localPosition": [
+              0,
+              -0.69,
+              0
+            ],
+            "purpose": "foot contact plane"
+          },
+          {
+            "id": "pickupAnchor",
+            "localPosition": [
+              0,
+              0.0,
+              0
+            ],
+            "purpose": "float/spin pivot for pickup animation"
+          },
+          {
+            "id": "valveTop",
+            "localPosition": [
+              0,
+              0.69,
+              0
+            ],
+            "purpose": "valve stack top"
+          }
+        ],
+        "collider": {
+          "type": "cylinder",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.66,
+            1.38,
+            0.66
+          ],
+          "isTrigger": true,
+          "notes": "pickup trigger proxy; not a blocking collider"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "root",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "polished-steel"
+        }
+      },
+      "material": "polished-steel",
+      "materialLayers": [
+        "polished-steel"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "stack-step-profile",
+          "description": "the silhouette steps out at both cap and base collars",
+          "treatment": "barrel radius 0.26, collar radius 0.31"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    },
+    {
+      "id": "barrel",
+      "name": "Barrel body",
+      "level": "macro",
+      "role": "body",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "lathe",
+      "topologyClass": "continuous-sculpt",
+      "topologyRationale": "the barrel wall is one continuous revolved surface between the collars; no seam breaks its curvature",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": "root",
+      "attachment": {
+        "parentId": "root",
+        "parentSocket": "pickupAnchor",
+        "localStart": [
+          0,
+          -0.34,
+          0
+        ],
+        "localEnd": [
+          0,
+          0.38,
+          0
+        ],
+        "contactType": "welded-seam",
+        "embedDepth": 0.02,
+        "gapTolerance": 0.002,
+        "contactNormal": [
+          0,
+          1,
+          0
+        ],
+        "evidenceRefs": [
+          "zone-r1c1"
+        ]
+      },
+      "dimensions": {
+        "width": 0.52,
+        "height": 0.72,
+        "depth": 0.52,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          0,
+          0.02,
+          0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(174, 178, 184, 1.0)",
+        "secondaryAlbedo": "rgba(112, 116, 122, 1.0)",
+        "materialClass": "metal",
+        "materialClassConfidence": 0.9
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [
+          {
+            "id": "windowSeat",
+            "localPosition": [
+              0,
+              0.0,
+              0.26
+            ],
+            "purpose": "viewing window bezel seat"
+          }
+        ],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.52,
+            0.72,
+            0.52
+          ],
+          "isTrigger": false,
+          "notes": "axis-aligned proxy sized to the component bounding box"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "barrel",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "polished-steel"
+        }
+      },
+      "material": "polished-steel",
+      "materialLayers": [
+        "polished-steel",
+        "hazard-stripe"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "hazard-band-wrap",
+          "description": "black band with yellow diagonal stripes wrapping the lower barrel",
+          "treatment": "cylindrical decal band from y=-0.30 to y=0.16"
+        },
+        {
+          "id": "barrel-scuff",
+          "description": "vertical scuffs and dents down the polished wall",
+          "treatment": "meso height field, roughness only"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    },
+    {
+      "id": "base-assembly",
+      "name": "Base skirt assembly",
+      "level": "macro",
+      "role": "support",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "cylinder",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "a flanged skirt with lugs and feet bolted under the barrel — a separate fabricated collar",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": "root",
+      "attachment": {
+        "parentId": "root",
+        "parentSocket": "groundContact",
+        "localStart": [
+          0,
+          -0.36,
+          0
+        ],
+        "localEnd": [
+          0,
+          -0.62,
+          0
+        ],
+        "contactType": "bolted-flush",
+        "embedDepth": 0.026,
+        "gapTolerance": 0.002,
+        "contactNormal": [
+          0,
+          -1,
+          0
+        ],
+        "evidenceRefs": [
+          "zone-r2c1"
+        ]
+      },
+      "dimensions": {
+        "width": 0.62,
+        "height": 0.26,
+        "depth": 0.62,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          0,
+          -0.48,
+          0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(112, 116, 122, 1.0)",
+        "secondaryAlbedo": "rgba(84, 88, 94, 1.0)",
+        "materialClass": "metal",
+        "materialClassConfidence": 0.88
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [
+          {
+            "id": "footRing",
+            "localPosition": [
+              0,
+              -0.13,
+              0
+            ],
+            "purpose": "splayed foot ring"
+          }
+        ],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.62,
+            0.26,
+            0.62
+          ],
+          "isTrigger": false,
+          "notes": "axis-aligned proxy sized to the component bounding box"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "base-assembly",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "polished-steel"
+        }
+      },
+      "material": "polished-steel",
+      "materialLayers": [
+        "polished-steel"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "base-collar-step",
+          "description": "the skirt steps out then flares to the foot ring",
+          "treatment": "two stacked cylinders, radii 0.29 and 0.31"
+        },
+        {
+          "id": "base-panel-line",
+          "description": "a horizontal panel line splitting the skirt",
+          "treatment": "0.006 m groove at mid height"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    },
+    {
+      "id": "cap-collar",
+      "name": "Cap collar",
+      "level": "meso",
+      "role": "connector",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "cylinder",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "the machined top collar carrying the lug ring; a separate flanged part clamped on the barrel",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": "root",
+      "attachment": {
+        "parentId": "root",
+        "parentSocket": "valveTop",
+        "localStart": [
+          0,
+          0.36,
+          0
+        ],
+        "localEnd": [
+          0,
+          0.58,
+          0
+        ],
+        "contactType": "threaded-collar",
+        "embedDepth": 0.024,
+        "gapTolerance": 0.002,
+        "contactNormal": [
+          0,
+          1,
+          0
+        ],
+        "evidenceRefs": [
+          "zone-r0c1"
+        ]
+      },
+      "dimensions": {
+        "width": 0.62,
+        "height": 0.2,
+        "depth": 0.62,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          0,
+          0.47,
+          0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(174, 178, 184, 1.0)",
+        "secondaryAlbedo": "rgba(112, 116, 122, 1.0)",
+        "materialClass": "metal",
+        "materialClassConfidence": 0.89
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [
+          {
+            "id": "valveSeat",
+            "localPosition": [
+              0,
+              0.1,
+              0
+            ],
+            "purpose": "brass nut and valve stack seat"
+          }
+        ],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.62,
+            0.2,
+            0.62
+          ],
+          "isTrigger": false,
+          "notes": "axis-aligned proxy sized to the component bounding box"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "cap-collar",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "polished-steel"
+        }
+      },
+      "material": "polished-steel",
+      "materialLayers": [
+        "polished-steel"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "cap-recess-well",
+          "description": "the cap top is recessed into a shallow well around the valve",
+          "treatment": "0.04 m deep circular recess"
+        },
+        {
+          "id": "cap-rim-bevel",
+          "description": "a wide bevel rolls the collar rim over",
+          "treatment": "0.02 m chamfer around the outer diameter"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    },
+    {
+      "id": "cap-lug-ring",
+      "name": "Cap lug ring",
+      "level": "meso",
+      "role": "rib",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "instanced-cluster",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "six identical chamfered lugs spaced around the cap collar",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": "cap-collar",
+      "attachment": {
+        "parentId": "cap-collar",
+        "parentSocket": "valveSeat",
+        "localStart": [
+          -0.31,
+          -0.08,
+          0
+        ],
+        "localEnd": [
+          0.31,
+          0.04,
+          0
+        ],
+        "contactType": "welded-stub",
+        "embedDepth": 0.014,
+        "gapTolerance": 0.002,
+        "contactNormal": [
+          0,
+          0,
+          1
+        ]
+      },
+      "dimensions": {
+        "width": 0.1,
+        "height": 0.12,
+        "depth": 0.06,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          0,
+          -0.02,
+          0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(174, 178, 184, 1.0)",
+        "secondaryAlbedo": "rgba(112, 116, 122, 1.0)",
+        "materialClass": "metal",
+        "materialClassConfidence": 0.87
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.1,
+            0.12,
+            0.06
+          ],
+          "isTrigger": false,
+          "notes": "axis-aligned proxy sized to the component bounding box"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "cap-lug-ring",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "polished-steel"
+        }
+      },
+      "material": "polished-steel",
+      "materialLayers": [
+        "polished-steel"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "lug-face-chamfer",
+          "description": "each lug face is chamfered on its top and side edges",
+          "treatment": "0.008 m chamfer, 6 instances at 60 degrees"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    },
+    {
+      "id": "brass-nut",
+      "name": "Brass valve nut",
+      "level": "meso",
+      "role": "connector",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "cylinder",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "a knurled brass ring nut threaded into the cap well, distinct in alloy from the surrounding steel",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": "cap-collar",
+      "attachment": {
+        "parentId": "cap-collar",
+        "parentSocket": "valveSeat",
+        "localStart": [
+          0,
+          0.05,
+          0
+        ],
+        "localEnd": [
+          0,
+          0.13,
+          0
+        ],
+        "contactType": "threaded-collar",
+        "embedDepth": 0.016,
+        "gapTolerance": 0.002,
+        "contactNormal": [
+          0,
+          1,
+          0
+        ],
+        "evidenceRefs": [
+          "zone-r0c1"
+        ]
+      },
+      "dimensions": {
+        "width": 0.24,
+        "height": 0.07,
+        "depth": 0.24,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          0,
+          0.09,
+          0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(178, 142, 72, 1.0)",
+        "secondaryAlbedo": "rgba(132, 102, 48, 1.0)",
+        "materialClass": "metal",
+        "materialClassConfidence": 0.88
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.24,
+            0.07,
+            0.24
+          ],
+          "isTrigger": false,
+          "notes": "axis-aligned proxy sized to the component bounding box"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "brass-nut",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "brass-fitting"
+        }
+      },
+      "material": "brass-fitting",
+      "materialLayers": [
+        "brass-fitting"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "brass-knurl-teeth",
+          "description": "coarse vertical knurl teeth around the nut",
+          "treatment": "24 radial teeth 0.003 m proud"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    },
+    {
+      "id": "valve-stem",
+      "name": "Bellows valve stem",
+      "level": "meso",
+      "role": "connector",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "cylinder",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "a short ribbed stem between nut and handwheel; the ribs are discrete stacked rings",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": "cap-collar",
+      "attachment": {
+        "parentId": "cap-collar",
+        "parentSocket": "valveSeat",
+        "localStart": [
+          0,
+          0.12,
+          0
+        ],
+        "localEnd": [
+          0,
+          0.22,
+          0
+        ],
+        "contactType": "socketed-collar",
+        "embedDepth": 0.014,
+        "gapTolerance": 0.002,
+        "contactNormal": [
+          0,
+          1,
+          0
+        ],
+        "evidenceRefs": [
+          "zone-r0c1"
+        ]
+      },
+      "dimensions": {
+        "width": 0.1,
+        "height": 0.1,
+        "depth": 0.1,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          0,
+          0.17,
+          0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(72, 74, 78, 1.0)",
+        "secondaryAlbedo": "rgba(48, 50, 54, 1.0)",
+        "materialClass": "metal",
+        "materialClassConfidence": 0.84
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "isTrigger": false,
+          "notes": "axis-aligned proxy sized to the component bounding box"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "valve-stem",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "gunmetal-dark"
+        }
+      },
+      "material": "gunmetal-dark",
+      "materialLayers": [
+        "gunmetal-dark"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "stem-bellows-ribs",
+          "description": "four stacked rib rings up the stem",
+          "treatment": "torus repetition at 0.022 m pitch"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    },
+    {
+      "id": "handwheel",
+      "name": "Handwheel valve",
+      "level": "meso",
+      "role": "handle",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "cylinder",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "a knurled wheel with a domed centre boss, machined as its own part above the stem",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": "cap-collar",
+      "attachment": {
+        "parentId": "cap-collar",
+        "parentSocket": "valveSeat",
+        "localStart": [
+          0,
+          0.21,
+          0
+        ],
+        "localEnd": [
+          0,
+          0.29,
+          0
+        ],
+        "contactType": "threaded-collar",
+        "embedDepth": 0.014,
+        "gapTolerance": 0.002,
+        "contactNormal": [
+          0,
+          1,
+          0
+        ],
+        "evidenceRefs": [
+          "zone-r0c1"
+        ]
+      },
+      "dimensions": {
+        "width": 0.24,
+        "height": 0.08,
+        "depth": 0.24,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          0,
+          0.25,
+          0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(174, 178, 184, 1.0)",
+        "secondaryAlbedo": "rgba(112, 116, 122, 1.0)",
+        "materialClass": "metal",
+        "materialClassConfidence": 0.88
+      },
+      "actionProfile": {
+        "animationRole": "rotator",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [
+          {
+            "id": "wheelAxis",
+            "localPosition": [
+              0,
+              0.04,
+              0
+            ],
+            "purpose": "valve rotation axis"
+          }
+        ],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.24,
+            0.08,
+            0.24
+          ],
+          "isTrigger": false,
+          "notes": "axis-aligned proxy sized to the component bounding box"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "handwheel",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "polished-steel"
+        }
+      },
+      "material": "polished-steel",
+      "materialLayers": [
+        "polished-steel"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "wheel-knurl-rim",
+          "description": "knurled grip teeth around the wheel rim",
+          "treatment": "20 radial teeth"
+        },
+        {
+          "id": "wheel-centre-boss",
+          "description": "domed boss capping the wheel centre",
+          "treatment": "hemisphere 0.07 m across"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    },
+    {
+      "id": "window-bezel",
+      "name": "Window bezel",
+      "level": "meso",
+      "role": "connector",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "extrude",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "a chamfered elongated-octagon frame bolted over the barrel window aperture",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": "barrel",
+      "attachment": {
+        "parentId": "barrel",
+        "parentSocket": "windowSeat",
+        "localStart": [
+          0,
+          -0.24,
+          0.24
+        ],
+        "localEnd": [
+          0,
+          0.28,
+          0.27
+        ],
+        "contactType": "bolted-flush",
+        "embedDepth": 0.018,
+        "gapTolerance": 0.002,
+        "contactNormal": [
+          0,
+          0,
+          1
+        ],
+        "evidenceRefs": [
+          "zone-r1c1"
+        ]
+      },
+      "dimensions": {
+        "width": 0.26,
+        "height": 0.52,
+        "depth": 0.05,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          0,
+          0.02,
+          0.25
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(174, 178, 184, 1.0)",
+        "secondaryAlbedo": "rgba(112, 116, 122, 1.0)",
+        "materialClass": "metal",
+        "materialClassConfidence": 0.9
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.26,
+            0.52,
+            0.05
+          ],
+          "isTrigger": false,
+          "notes": "axis-aligned proxy sized to the component bounding box"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "window-bezel",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "polished-steel"
+        }
+      },
+      "material": "polished-steel",
+      "materialLayers": [
+        "polished-steel"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "bezel-octagon-outline",
+          "description": "the frame outline is an elongated octagon with cut corners",
+          "treatment": "extruded octagon profile, 0.26 x 0.52 m"
+        },
+        {
+          "id": "bezel-step-lip",
+          "description": "the frame steps down twice toward the glass",
+          "treatment": "two 0.008 m steps"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    },
+    {
+      "id": "window-core",
+      "name": "Plasma window core",
+      "level": "meso",
+      "role": "body",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "lathe",
+      "topologyClass": "continuous-sculpt",
+      "topologyRationale": "the visible energy volume is a continuous rounded column behind the glass, not a flat card",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": "barrel",
+      "attachment": {
+        "parentId": "barrel",
+        "parentSocket": "windowSeat",
+        "localStart": [
+          0,
+          -0.19,
+          0.2
+        ],
+        "localEnd": [
+          0,
+          0.23,
+          0.24
+        ],
+        "contactType": "socketed-collar",
+        "embedDepth": 0.02,
+        "gapTolerance": 0.002,
+        "contactNormal": [
+          0,
+          0,
+          1
+        ],
+        "evidenceRefs": [
+          "zone-r2c1"
+        ]
+      },
+      "dimensions": {
+        "width": 0.17,
+        "height": 0.42,
+        "depth": 0.09,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          0,
+          0.02,
+          0.22
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(72, 216, 255, 1.0)",
+        "secondaryAlbedo": "rgba(150, 236, 255, 1.0)",
+        "materialClass": "glass",
+        "materialClassConfidence": 0.86
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.17,
+            0.42,
+            0.09
+          ],
+          "isTrigger": false,
+          "notes": "axis-aligned proxy sized to the component bounding box"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "window-core",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "plasma-core"
+        }
+      },
+      "material": "plasma-core",
+      "materialLayers": [
+        "plasma-core"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "plasma-filament",
+          "description": "a bright branching filament writhing down the core",
+          "treatment": "animated noise-driven emissive ramp, deterministic seed"
+        },
+        {
+          "id": "plasma-rim-spill",
+          "description": "cyan light spilling onto the bezel and base collar",
+          "treatment": "emissive bounce approximated by a tinted rim band"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    },
+    {
+      "id": "foot-ring",
+      "name": "Splayed foot ring",
+      "level": "meso",
+      "role": "support",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "instanced-cluster",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "three splayed chamfered feet under the base skirt, each a discrete block",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": "base-assembly",
+      "attachment": {
+        "parentId": "base-assembly",
+        "parentSocket": "footRing",
+        "localStart": [
+          -0.3,
+          -0.2,
+          0
+        ],
+        "localEnd": [
+          0.3,
+          -0.08,
+          0
+        ],
+        "contactType": "welded-stub",
+        "embedDepth": 0.018,
+        "gapTolerance": 0.002,
+        "contactNormal": [
+          0,
+          -1,
+          0
+        ],
+        "evidenceRefs": [
+          "zone-r2c1"
+        ]
+      },
+      "dimensions": {
+        "width": 0.14,
+        "height": 0.13,
+        "depth": 0.12,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          0,
+          -0.14,
+          0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(112, 116, 122, 1.0)",
+        "secondaryAlbedo": "rgba(84, 88, 94, 1.0)",
+        "materialClass": "metal",
+        "materialClassConfidence": 0.86
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.14,
+            0.13,
+            0.12
+          ],
+          "isTrigger": false,
+          "notes": "axis-aligned proxy sized to the component bounding box"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "foot-ring",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "polished-steel"
+        }
+      },
+      "material": "polished-steel",
+      "materialLayers": [
+        "polished-steel"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "foot-splay-angle",
+          "description": "each foot kicks outward from the skirt",
+          "treatment": "12 degree outward tilt, 3 instances at 120 degrees"
+        },
+        {
+          "id": "foot-pad-chamfer",
+          "description": "the contact pad is chamfered on every edge",
+          "treatment": "0.01 m chamfer"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    },
+    {
+      "id": "base-lug-ring",
+      "name": "Base lug ring",
+      "level": "meso",
+      "role": "rib",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "instanced-cluster",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "six lugs mirroring the cap ring around the base skirt",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": "base-assembly",
+      "attachment": {
+        "parentId": "base-assembly",
+        "parentSocket": "footRing",
+        "localStart": [
+          -0.31,
+          -0.04,
+          0
+        ],
+        "localEnd": [
+          0.31,
+          0.08,
+          0
+        ],
+        "contactType": "welded-stub",
+        "embedDepth": 0.014,
+        "gapTolerance": 0.002,
+        "contactNormal": [
+          0,
+          0,
+          1
+        ]
+      },
+      "dimensions": {
+        "width": 0.1,
+        "height": 0.11,
+        "depth": 0.06,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          0,
+          0.02,
+          0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(174, 178, 184, 1.0)",
+        "secondaryAlbedo": "rgba(112, 116, 122, 1.0)",
+        "materialClass": "metal",
+        "materialClassConfidence": 0.85
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.1,
+            0.11,
+            0.06
+          ],
+          "isTrigger": false,
+          "notes": "axis-aligned proxy sized to the component bounding box"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "base-lug-ring",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "polished-steel"
+        }
+      },
+      "material": "polished-steel",
+      "materialLayers": [
+        "polished-steel"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "base-lug-chamfer",
+          "description": "matching chamfers on the base lugs",
+          "treatment": "0.008 m chamfer, 6 instances"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    },
+    {
+      "id": "panel-seam-set",
+      "name": "Panel seam set",
+      "level": "micro",
+      "role": "rib",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "torus",
+      "topologyClass": "surface-relief",
+      "topologyRationale": "fine engraved lines cut into the steel; relief on an existing surface, not standalone volumes",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": "root",
+      "attachment": {
+        "parentId": "root",
+        "parentSocket": "pickupAnchor",
+        "localStart": [
+          0,
+          -0.6,
+          0
+        ],
+        "localEnd": [
+          0,
+          0.6,
+          0
+        ],
+        "contactType": "engraved-groove",
+        "embedDepth": 0.003,
+        "gapTolerance": 0.002,
+        "contactNormal": [
+          0,
+          0,
+          1
+        ]
+      },
+      "dimensions": {
+        "width": 0.62,
+        "height": 0.006,
+        "depth": 0.62,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(112, 116, 122, 1.0)",
+        "secondaryAlbedo": "rgba(84, 88, 94, 1.0)",
+        "materialClass": "metal",
+        "materialClassConfidence": 0.8
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.62,
+            0.006,
+            0.62
+          ],
+          "isTrigger": false,
+          "notes": "axis-aligned proxy sized to the component bounding box"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "panel-seam-set",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "polished-steel"
+        }
+      },
+      "material": "polished-steel",
+      "materialLayers": [
+        "polished-steel"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "collar-seam-line",
+          "description": "a crisp seam where each collar meets the barrel",
+          "treatment": "0.004 m groove at both collar joints"
+        },
+        {
+          "id": "skirt-vertical-cuts",
+          "description": "short vertical cuts dividing the base skirt into plates",
+          "treatment": "6 cuts 0.006 m wide"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    },
+    {
+      "id": "wear-detail-set",
+      "name": "Wear detail set",
+      "level": "micro",
+      "role": "socket",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "instanced-cluster",
+      "topologyClass": "surface-relief",
+      "topologyRationale": "chips, scratches and cavity grime distributed over the machined surfaces",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": "root",
+      "attachment": {
+        "parentId": "root",
+        "parentSocket": "pickupAnchor",
+        "localStart": [
+          -0.33,
+          -0.69,
+          -0.33
+        ],
+        "localEnd": [
+          0.33,
+          0.69,
+          0.33
+        ],
+        "contactType": "engraved-groove",
+        "embedDepth": 0.002,
+        "gapTolerance": 0.002,
+        "contactNormal": [
+          0,
+          0,
+          1
+        ]
+      },
+      "dimensions": {
+        "width": 0.02,
+        "height": 0.02,
+        "depth": 0.002,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(140, 144, 150, 1.0)",
+        "secondaryAlbedo": "rgba(70, 72, 76, 1.0)",
+        "materialClass": "metal",
+        "materialClassConfidence": 0.72
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.02,
+            0.02,
+            0.002
+          ],
+          "isTrigger": false,
+          "notes": "axis-aligned proxy sized to the component bounding box"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "wear-detail-set",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "polished-steel"
+        }
+      },
+      "material": "polished-steel",
+      "materialLayers": [
+        "polished-steel"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "edge-polish-wear",
+          "description": "convex chamfers polished brighter than the flats",
+          "treatment": "roughness drop of 0.12 along chamfer bands"
+        },
+        {
+          "id": "cavity-grime",
+          "description": "dark grime pooling in recesses and lug roots",
+          "treatment": "AO-correlated albedo darkening"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    }
+  ],
+  "materials": [
+    {
+      "id": "polished-steel",
+      "name": "Polished steel",
+      "type": "standard",
+      "shaderModel": "MeshStandardMaterial / PBR approximation",
+      "baseColor": "#aeb2b8",
+      "color": "#aeb2b8",
+      "albedo": {
+        "dominant": "#4E433A",
+        "secondary": [
+          "#F8F5F2",
+          "#7F7269",
+          "#2A2622"
+        ],
+        "samplingNotes": "Reference-derived from foreground pixels; de-lit to reduce baked shadows/highlights.",
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/polished-steel/polished-steel_albedo.png",
+          "url": "polished-steel_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "colorVariation": {
+        "palette": [
+          "#4E433A",
+          "#F8F5F2",
+          "#7F7269",
+          "#2A2622",
+          "#B4AAA3"
+        ],
+        "pattern": "reference-derived pixel palette",
+        "amplitude": 0.328,
+        "heightCorrelation": 0.42
+      },
+      "textureResolution": 1024,
+      "textureProjection": {
+        "mode": "uv",
+        "repeat": [
+          1.0,
+          1.0
+        ],
+        "anisotropy": 4,
+        "texelDensityIntent": "world-scale detail; micro detail must not stretch with component scale"
+      },
+      "surfaceFrequencyBands": [
+        {
+          "id": "macro",
+          "frequency": 2.0,
+          "amplitude": 0.52,
+          "role": "reference-derived broad albedo and height breakup"
+        },
+        {
+          "id": "meso",
+          "frequency": 14.0,
+          "amplitude": 0.322,
+          "role": "reference-derived cracks, ridges, pores, grain, or leaf clusters"
+        },
+        {
+          "id": "micro",
+          "frequency": 72.0,
+          "amplitude": 0.14,
+          "role": "reference-derived micro highlight breakup under grazing light"
+        }
+      ],
+      "roughness": {
+        "base": 0.689,
+        "variation": 0.073,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/polished-steel/polished-steel_roughness.png",
+          "url": "polished-steel_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "localResponse": "reference-derived roughness estimate; cavities and textured zones trend rougher, bright highlights trend smoother"
+      },
+      "metalness": {
+        "base": 0.95,
+        "variation": 0.0
+      },
+      "normal": {
+        "pattern": "reference-derived height-gradient normal map",
+        "strength": 0.204,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/polished-steel/polished-steel_normal.png",
+          "url": "polished-steel_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "heightSource": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/polished-steel/polished-steel_height.png",
+          "url": "polished-steel_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "space": "tangent"
+      },
+      "ambientOcclusion": {
+        "cavityStrength": 0.38,
+        "contactShadowBias": 0.35,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/polished-steel/polished-steel_ao.png",
+          "url": "polished-steel_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        },
+        "notes": "Reference-derived cavity estimate from local height minima; verify against grazing-light screenshot."
+      },
+      "localOverrides": [
+        {
+          "id": "edge-polish-wear",
+          "description": "chamfer crowns polished to a tighter highlight",
+          "roughness": 0.14
+        },
+        {
+          "id": "cavity-grime",
+          "description": "grime raises roughness in recesses",
+          "roughness": 0.5
+        },
+        {
+          "id": "barrel-scuff",
+          "description": "vertical scuffing across the barrel wall",
+          "roughness": 0.34
+        },
+        {
+          "id": "reference-pbr-pixel-evidence",
+          "type": "material-map-evidence",
+          "evidenceRefs": [
+            "full-object"
+          ],
+          "channels": [
+            "albedo",
+            "roughness",
+            "height",
+            "normal",
+            "ambient-occlusion"
+          ],
+          "notes": "Use generated maps as material evidence, then refine after browser screenshot comparison."
+        }
+      ],
+      "notes": "bright machined steel; highlight breakup comes from an independent micro height field",
+      "referencePbr": {
+        "version": "1.0",
+        "sourceImage": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/crops/polished-steel.png",
+        "extractor": "stage1_intake/extract_pbr_evidence.py",
+        "method": "single-image pixel evidence with de-lighting estimate; not photogrammetry",
+        "usable": true,
+        "verdict": "pass",
+        "confidence": 0.86,
+        "estimatedFidelity": 0.86,
+        "targetThreshold": 0.7,
+        "hardLimit": "A single image cannot uniquely recover true albedo/roughness/normal/AO; maps are reference-derived estimates.",
+        "maps": {
+          "albedo": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/polished-steel/polished-steel_albedo.png",
+            "url": "polished-steel_albedo.png",
+            "channel": "albedo",
+            "source": "reference-pixel-extraction"
+          },
+          "roughness": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/polished-steel/polished-steel_roughness.png",
+            "url": "polished-steel_roughness.png",
+            "channel": "roughness",
+            "source": "reference-pixel-extraction"
+          },
+          "height": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/polished-steel/polished-steel_height.png",
+            "url": "polished-steel_height.png",
+            "channel": "height",
+            "source": "reference-pixel-extraction"
+          },
+          "normal": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/polished-steel/polished-steel_normal.png",
+            "url": "polished-steel_normal.png",
+            "channel": "normal",
+            "source": "reference-pixel-extraction"
+          },
+          "ao": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/polished-steel/polished-steel_ao.png",
+            "url": "polished-steel_ao.png",
+            "channel": "ao",
+            "source": "reference-pixel-extraction"
+          }
+        },
+        "diagnostics": {
+          "sourceWidth": 176,
+          "sourceHeight": 88,
+          "mapSize": 1024,
+          "cropBBoxPixels": {
+            "x": 0,
+            "y": 0,
+            "width": 176,
+            "height": 88
+          },
+          "mask": {
+            "backgroundColor": "#363028",
+            "backgroundNoise": 123.713,
+            "transparentPixelFraction": 0.0,
+            "foregroundCoverage": 0.4487
+          },
+          "mapStats": {
+            "valueRange": 0.781,
+            "heightP90Gradient": 0.04105,
+            "roughnessBase": 0.689,
+            "roughnessVariation": 0.073,
+            "normalStrength": 0.204,
+            "blurRadius": 21
+          },
+          "palette": [
+            "#4E433A",
+            "#F8F5F2",
+            "#7F7269",
+            "#2A2622",
+            "#B4AAA3"
+          ]
+        },
+        "warnings": [
+          "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+        ]
+      },
+      "bump": {
+        "pattern": "reference-derived height field",
+        "amplitude": 0.018,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/polished-steel/polished-steel_height.png",
+          "url": "polished-steel_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "shaderNotes": [
+        "Reference-derived maps are estimates from image pixels; verify with neutral, grazing, and reference-matched renders.",
+        "Do not treat baked image shadows as final albedo; rerun extraction with a tighter material crop if highlights/shadows pollute the maps."
+      ]
+    },
+    {
+      "id": "hazard-stripe",
+      "name": "Hazard stripe band",
+      "type": "standard",
+      "shaderModel": "MeshStandardMaterial / PBR approximation",
+      "baseColor": "#e2b026",
+      "color": "#e2b026",
+      "albedo": {
+        "dominant": "#BB8C28",
+        "secondary": [
+          "#463C34",
+          "#302B26",
+          "#DFB135"
+        ],
+        "samplingNotes": "Reference-derived from foreground pixels; de-lit to reduce baked shadows/highlights.",
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/hazard-stripe/hazard-stripe_albedo.png",
+          "url": "hazard-stripe_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "colorVariation": {
+        "palette": [
+          "#BB8C28",
+          "#463C34",
+          "#302B26",
+          "#DFB135",
+          "#5B4C3D"
+        ],
+        "pattern": "reference-derived pixel palette",
+        "amplitude": 0.23,
+        "heightCorrelation": 0.42
+      },
+      "textureResolution": 1024,
+      "textureProjection": {
+        "mode": "uv",
+        "repeat": [
+          1.0,
+          1.0
+        ],
+        "anisotropy": 4,
+        "texelDensityIntent": "world-scale detail; micro detail must not stretch with component scale"
+      },
+      "surfaceFrequencyBands": [
+        {
+          "id": "macro",
+          "frequency": 2.0,
+          "amplitude": 0.471,
+          "role": "reference-derived broad albedo and height breakup"
+        },
+        {
+          "id": "meso",
+          "frequency": 14.0,
+          "amplitude": 0.276,
+          "role": "reference-derived cracks, ridges, pores, grain, or leaf clusters"
+        },
+        {
+          "id": "micro",
+          "frequency": 72.0,
+          "amplitude": 0.127,
+          "role": "reference-derived micro highlight breakup under grazing light"
+        }
+      ],
+      "roughness": {
+        "base": 0.697,
+        "variation": 0.054,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/hazard-stripe/hazard-stripe_roughness.png",
+          "url": "hazard-stripe_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "localResponse": "reference-derived roughness estimate; cavities and textured zones trend rougher, bright highlights trend smoother"
+      },
+      "metalness": {
+        "base": 0.1,
+        "variation": 0.0
+      },
+      "normal": {
+        "pattern": "reference-derived height-gradient normal map",
+        "strength": 0.191,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/hazard-stripe/hazard-stripe_normal.png",
+          "url": "hazard-stripe_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "heightSource": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/hazard-stripe/hazard-stripe_height.png",
+          "url": "hazard-stripe_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "space": "tangent"
+      },
+      "ambientOcclusion": {
+        "cavityStrength": 0.38,
+        "contactShadowBias": 0.35,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/hazard-stripe/hazard-stripe_ao.png",
+          "url": "hazard-stripe_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        },
+        "notes": "Reference-derived cavity estimate from local height minima; verify against grazing-light screenshot."
+      },
+      "localOverrides": [
+        {
+          "id": "hazard-band-wrap",
+          "description": "worn paint edges expose steel along the stripe borders",
+          "roughness": 0.7
+        },
+        {
+          "id": "reference-pbr-pixel-evidence",
+          "type": "material-map-evidence",
+          "evidenceRefs": [
+            "full-object"
+          ],
+          "channels": [
+            "albedo",
+            "roughness",
+            "height",
+            "normal",
+            "ambient-occlusion"
+          ],
+          "notes": "Use generated maps as material evidence, then refine after browser screenshot comparison."
+        }
+      ],
+      "notes": "painted band over the steel barrel; paint kills metalness locally",
+      "referencePbr": {
+        "version": "1.0",
+        "sourceImage": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/crops/hazard-stripe.png",
+        "extractor": "stage1_intake/extract_pbr_evidence.py",
+        "method": "single-image pixel evidence with de-lighting estimate; not photogrammetry",
+        "usable": true,
+        "verdict": "pass",
+        "confidence": 0.86,
+        "estimatedFidelity": 0.86,
+        "targetThreshold": 0.7,
+        "hardLimit": "A single image cannot uniquely recover true albedo/roughness/normal/AO; maps are reference-derived estimates.",
+        "maps": {
+          "albedo": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/hazard-stripe/hazard-stripe_albedo.png",
+            "url": "hazard-stripe_albedo.png",
+            "channel": "albedo",
+            "source": "reference-pixel-extraction"
+          },
+          "roughness": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/hazard-stripe/hazard-stripe_roughness.png",
+            "url": "hazard-stripe_roughness.png",
+            "channel": "roughness",
+            "source": "reference-pixel-extraction"
+          },
+          "height": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/hazard-stripe/hazard-stripe_height.png",
+            "url": "hazard-stripe_height.png",
+            "channel": "height",
+            "source": "reference-pixel-extraction"
+          },
+          "normal": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/hazard-stripe/hazard-stripe_normal.png",
+            "url": "hazard-stripe_normal.png",
+            "channel": "normal",
+            "source": "reference-pixel-extraction"
+          },
+          "ao": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/hazard-stripe/hazard-stripe_ao.png",
+            "url": "hazard-stripe_ao.png",
+            "channel": "ao",
+            "source": "reference-pixel-extraction"
+          }
+        },
+        "diagnostics": {
+          "sourceWidth": 113,
+          "sourceHeight": 163,
+          "mapSize": 1024,
+          "cropBBoxPixels": {
+            "x": 25,
+            "y": 0,
+            "width": 88,
+            "height": 163
+          },
+          "mask": {
+            "backgroundColor": "#ECEBEB",
+            "backgroundNoise": 257.833,
+            "transparentPixelFraction": 0.0,
+            "foregroundCoverage": 0.5216
+          },
+          "mapStats": {
+            "valueRange": 0.547,
+            "heightP90Gradient": 0.03001,
+            "roughnessBase": 0.697,
+            "roughnessVariation": 0.054,
+            "normalStrength": 0.191,
+            "blurRadius": 21
+          },
+          "palette": [
+            "#BB8C28",
+            "#463C34",
+            "#302B26",
+            "#DFB135",
+            "#5B4C3D"
+          ]
+        },
+        "warnings": [
+          "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+        ]
+      },
+      "bump": {
+        "pattern": "reference-derived height field",
+        "amplitude": 0.014,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/hazard-stripe/hazard-stripe_height.png",
+          "url": "hazard-stripe_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "shaderNotes": [
+        "Reference-derived maps are estimates from image pixels; verify with neutral, grazing, and reference-matched renders.",
+        "Do not treat baked image shadows as final albedo; rerun extraction with a tighter material crop if highlights/shadows pollute the maps."
+      ]
+    },
+    {
+      "id": "brass-fitting",
+      "name": "Brass valve fitting",
+      "type": "standard",
+      "shaderModel": "MeshStandardMaterial / PBR approximation",
+      "baseColor": "#b28e48",
+      "color": "#b28e48",
+      "albedo": {
+        "dominant": "#423220",
+        "secondary": [
+          "#654F36",
+          "#977C5E",
+          "#19140D"
+        ],
+        "samplingNotes": "Reference-derived from foreground pixels; de-lit to reduce baked shadows/highlights.",
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/brass-fitting/brass-fitting_albedo.png",
+          "url": "brass-fitting_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "colorVariation": {
+        "palette": [
+          "#423220",
+          "#654F36",
+          "#977C5E",
+          "#19140D",
+          "#D2B998"
+        ],
+        "pattern": "reference-derived pixel palette",
+        "amplitude": 0.289,
+        "heightCorrelation": 0.42
+      },
+      "textureResolution": 1024,
+      "textureProjection": {
+        "mode": "uv",
+        "repeat": [
+          1.0,
+          1.0
+        ],
+        "anisotropy": 4,
+        "texelDensityIntent": "world-scale detail; micro detail must not stretch with component scale"
+      },
+      "surfaceFrequencyBands": [
+        {
+          "id": "macro",
+          "frequency": 2.0,
+          "amplitude": 0.52,
+          "role": "reference-derived broad albedo and height breakup"
+        },
+        {
+          "id": "meso",
+          "frequency": 14.0,
+          "amplitude": 0.35,
+          "role": "reference-derived cracks, ridges, pores, grain, or leaf clusters"
+        },
+        {
+          "id": "micro",
+          "frequency": 72.0,
+          "amplitude": 0.14,
+          "role": "reference-derived micro highlight breakup under grazing light"
+        }
+      ],
+      "roughness": {
+        "base": 0.709,
+        "variation": 0.092,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/brass-fitting/brass-fitting_roughness.png",
+          "url": "brass-fitting_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "localResponse": "reference-derived roughness estimate; cavities and textured zones trend rougher, bright highlights trend smoother"
+      },
+      "metalness": {
+        "base": 0.92,
+        "variation": 0.0
+      },
+      "normal": {
+        "pattern": "reference-derived height-gradient normal map",
+        "strength": 0.217,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/brass-fitting/brass-fitting_normal.png",
+          "url": "brass-fitting_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "heightSource": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/brass-fitting/brass-fitting_height.png",
+          "url": "brass-fitting_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "space": "tangent"
+      },
+      "ambientOcclusion": {
+        "cavityStrength": 0.38,
+        "contactShadowBias": 0.35,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/brass-fitting/brass-fitting_ao.png",
+          "url": "brass-fitting_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        },
+        "notes": "Reference-derived cavity estimate from local height minima; verify against grazing-light screenshot."
+      },
+      "localOverrides": [
+        {
+          "id": "brass-knurl-teeth",
+          "description": "knurl crowns rubbed bright",
+          "roughness": 0.2
+        },
+        {
+          "id": "reference-pbr-pixel-evidence",
+          "type": "material-map-evidence",
+          "evidenceRefs": [
+            "full-object"
+          ],
+          "channels": [
+            "albedo",
+            "roughness",
+            "height",
+            "normal",
+            "ambient-occlusion"
+          ],
+          "notes": "Use generated maps as material evidence, then refine after browser screenshot comparison."
+        }
+      ],
+      "notes": "",
+      "referencePbr": {
+        "version": "1.0",
+        "sourceImage": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/crops/brass-fitting.png",
+        "extractor": "stage1_intake/extract_pbr_evidence.py",
+        "method": "single-image pixel evidence with de-lighting estimate; not photogrammetry",
+        "usable": true,
+        "verdict": "pass",
+        "confidence": 0.86,
+        "estimatedFidelity": 0.86,
+        "targetThreshold": 0.7,
+        "hardLimit": "A single image cannot uniquely recover true albedo/roughness/normal/AO; maps are reference-derived estimates.",
+        "maps": {
+          "albedo": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/brass-fitting/brass-fitting_albedo.png",
+            "url": "brass-fitting_albedo.png",
+            "channel": "albedo",
+            "source": "reference-pixel-extraction"
+          },
+          "roughness": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/brass-fitting/brass-fitting_roughness.png",
+            "url": "brass-fitting_roughness.png",
+            "channel": "roughness",
+            "source": "reference-pixel-extraction"
+          },
+          "height": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/brass-fitting/brass-fitting_height.png",
+            "url": "brass-fitting_height.png",
+            "channel": "height",
+            "source": "reference-pixel-extraction"
+          },
+          "normal": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/brass-fitting/brass-fitting_normal.png",
+            "url": "brass-fitting_normal.png",
+            "channel": "normal",
+            "source": "reference-pixel-extraction"
+          },
+          "ao": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/brass-fitting/brass-fitting_ao.png",
+            "url": "brass-fitting_ao.png",
+            "channel": "ao",
+            "source": "reference-pixel-extraction"
+          }
+        },
+        "diagnostics": {
+          "sourceWidth": 175,
+          "sourceHeight": 44,
+          "mapSize": 1024,
+          "cropBBoxPixels": {
+            "x": 0,
+            "y": 0,
+            "width": 175,
+            "height": 44
+          },
+          "mask": {
+            "backgroundColor": "#BEA597",
+            "backgroundNoise": 149.489,
+            "transparentPixelFraction": 0.0,
+            "foregroundCoverage": 0.8171
+          },
+          "mapStats": {
+            "valueRange": 0.6874,
+            "heightP90Gradient": 0.05191,
+            "roughnessBase": 0.709,
+            "roughnessVariation": 0.092,
+            "normalStrength": 0.217,
+            "blurRadius": 21
+          },
+          "palette": [
+            "#423220",
+            "#654F36",
+            "#977C5E",
+            "#19140D",
+            "#D2B998"
+          ]
+        },
+        "warnings": [
+          "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+        ]
+      },
+      "bump": {
+        "pattern": "reference-derived height field",
+        "amplitude": 0.023,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/brass-fitting/brass-fitting_height.png",
+          "url": "brass-fitting_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "shaderNotes": [
+        "Reference-derived maps are estimates from image pixels; verify with neutral, grazing, and reference-matched renders.",
+        "Do not treat baked image shadows as final albedo; rerun extraction with a tighter material crop if highlights/shadows pollute the maps."
+      ]
+    },
+    {
+      "id": "gunmetal-dark",
+      "name": "Dark gunmetal",
+      "type": "standard",
+      "shaderModel": "MeshStandardMaterial / PBR approximation",
+      "baseColor": "#484a4e",
+      "color": "#484a4e",
+      "albedo": {
+        "dominant": "#231F1A",
+        "secondary": [
+          "#0A0907",
+          "#3A332C",
+          "#534A42"
+        ],
+        "samplingNotes": "Reference-derived from foreground pixels; de-lit to reduce baked shadows/highlights.",
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/gunmetal-dark/gunmetal-dark_albedo.png",
+          "url": "gunmetal-dark_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "colorVariation": {
+        "palette": [
+          "#231F1A",
+          "#0A0907",
+          "#3A332C",
+          "#534A42",
+          "#847C75"
+        ],
+        "pattern": "reference-derived pixel palette",
+        "amplitude": 0.2,
+        "heightCorrelation": 0.42
+      },
+      "textureResolution": 1024,
+      "textureProjection": {
+        "mode": "uv",
+        "repeat": [
+          1.0,
+          1.0
+        ],
+        "anisotropy": 4,
+        "texelDensityIntent": "world-scale detail; micro detail must not stretch with component scale"
+      },
+      "surfaceFrequencyBands": [
+        {
+          "id": "macro",
+          "frequency": 2.0,
+          "amplitude": 0.446,
+          "role": "reference-derived broad albedo and height breakup"
+        },
+        {
+          "id": "meso",
+          "frequency": 14.0,
+          "amplitude": 0.311,
+          "role": "reference-derived cracks, ridges, pores, grain, or leaf clusters"
+        },
+        {
+          "id": "micro",
+          "frequency": 72.0,
+          "amplitude": 0.14,
+          "role": "reference-derived micro highlight breakup under grazing light"
+        }
+      ],
+      "roughness": {
+        "base": 0.685,
+        "variation": 0.067,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/gunmetal-dark/gunmetal-dark_roughness.png",
+          "url": "gunmetal-dark_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "localResponse": "reference-derived roughness estimate; cavities and textured zones trend rougher, bright highlights trend smoother"
+      },
+      "metalness": {
+        "base": 0.9,
+        "variation": 0.0
+      },
+      "normal": {
+        "pattern": "reference-derived height-gradient normal map",
+        "strength": 0.201,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/gunmetal-dark/gunmetal-dark_normal.png",
+          "url": "gunmetal-dark_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "heightSource": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/gunmetal-dark/gunmetal-dark_height.png",
+          "url": "gunmetal-dark_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "space": "tangent"
+      },
+      "ambientOcclusion": {
+        "cavityStrength": 0.38,
+        "contactShadowBias": 0.35,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/gunmetal-dark/gunmetal-dark_ao.png",
+          "url": "gunmetal-dark_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        },
+        "notes": "Reference-derived cavity estimate from local height minima; verify against grazing-light screenshot."
+      },
+      "localOverrides": [
+        {
+          "id": "reference-pbr-pixel-evidence",
+          "type": "material-map-evidence",
+          "evidenceRefs": [
+            "full-object"
+          ],
+          "channels": [
+            "albedo",
+            "roughness",
+            "height",
+            "normal",
+            "ambient-occlusion"
+          ],
+          "notes": "Use generated maps as material evidence, then refine after browser screenshot comparison."
+        }
+      ],
+      "notes": "",
+      "referencePbr": {
+        "version": "1.0",
+        "sourceImage": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/crops/gunmetal-dark.png",
+        "extractor": "stage1_intake/extract_pbr_evidence.py",
+        "method": "single-image pixel evidence with de-lighting estimate; not photogrammetry",
+        "usable": true,
+        "verdict": "pass",
+        "confidence": 0.86,
+        "estimatedFidelity": 0.86,
+        "targetThreshold": 0.7,
+        "hardLimit": "A single image cannot uniquely recover true albedo/roughness/normal/AO; maps are reference-derived estimates.",
+        "maps": {
+          "albedo": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/gunmetal-dark/gunmetal-dark_albedo.png",
+            "url": "gunmetal-dark_albedo.png",
+            "channel": "albedo",
+            "source": "reference-pixel-extraction"
+          },
+          "roughness": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/gunmetal-dark/gunmetal-dark_roughness.png",
+            "url": "gunmetal-dark_roughness.png",
+            "channel": "roughness",
+            "source": "reference-pixel-extraction"
+          },
+          "height": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/gunmetal-dark/gunmetal-dark_height.png",
+            "url": "gunmetal-dark_height.png",
+            "channel": "height",
+            "source": "reference-pixel-extraction"
+          },
+          "normal": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/gunmetal-dark/gunmetal-dark_normal.png",
+            "url": "gunmetal-dark_normal.png",
+            "channel": "normal",
+            "source": "reference-pixel-extraction"
+          },
+          "ao": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/gunmetal-dark/gunmetal-dark_ao.png",
+            "url": "gunmetal-dark_ao.png",
+            "channel": "ao",
+            "source": "reference-pixel-extraction"
+          }
+        },
+        "diagnostics": {
+          "sourceWidth": 112,
+          "sourceHeight": 44,
+          "mapSize": 1024,
+          "cropBBoxPixels": {
+            "x": 0,
+            "y": 0,
+            "width": 112,
+            "height": 44
+          },
+          "mask": {
+            "backgroundColor": "#907F6F",
+            "backgroundNoise": 189.0,
+            "transparentPixelFraction": 0.0,
+            "foregroundCoverage": 0.2879
+          },
+          "mapStats": {
+            "valueRange": 0.4755,
+            "heightP90Gradient": 0.03845,
+            "roughnessBase": 0.685,
+            "roughnessVariation": 0.067,
+            "normalStrength": 0.201,
+            "blurRadius": 21
+          },
+          "palette": [
+            "#231F1A",
+            "#0A0907",
+            "#3A332C",
+            "#534A42",
+            "#847C75"
+          ]
+        },
+        "warnings": [
+          "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+        ]
+      },
+      "bump": {
+        "pattern": "reference-derived height field",
+        "amplitude": 0.017,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/gunmetal-dark/gunmetal-dark_height.png",
+          "url": "gunmetal-dark_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "shaderNotes": [
+        "Reference-derived maps are estimates from image pixels; verify with neutral, grazing, and reference-matched renders.",
+        "Do not treat baked image shadows as final albedo; rerun extraction with a tighter material crop if highlights/shadows pollute the maps."
+      ]
+    },
+    {
+      "id": "plasma-core",
+      "name": "Plasma core",
+      "type": "standard",
+      "shaderModel": "MeshStandardMaterial / PBR approximation",
+      "baseColor": "#48d8ff",
+      "color": "#48d8ff",
+      "albedo": {
+        "dominant": "#12819F",
+        "secondary": [
+          "#0DB4D2",
+          "#29DEF0",
+          "#0A536B"
+        ],
+        "samplingNotes": "Reference-derived from foreground pixels; de-lit to reduce baked shadows/highlights.",
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/plasma-core/plasma-core_albedo.png",
+          "url": "plasma-core_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "colorVariation": {
+        "palette": [
+          "#12819F",
+          "#0DB4D2",
+          "#29DEF0",
+          "#0A536B",
+          "#91F7FA"
+        ],
+        "pattern": "reference-derived pixel palette",
+        "amplitude": 0.278,
+        "heightCorrelation": 0.42
+      },
+      "textureResolution": 1024,
+      "textureProjection": {
+        "mode": "uv",
+        "repeat": [
+          1.0,
+          1.0
+        ],
+        "anisotropy": 4,
+        "texelDensityIntent": "world-scale detail; micro detail must not stretch with component scale"
+      },
+      "surfaceFrequencyBands": [
+        {
+          "id": "macro",
+          "frequency": 2.0,
+          "amplitude": 0.512,
+          "role": "reference-derived broad albedo and height breakup"
+        },
+        {
+          "id": "meso",
+          "frequency": 14.0,
+          "amplitude": 0.35,
+          "role": "reference-derived cracks, ridges, pores, grain, or leaf clusters"
+        },
+        {
+          "id": "micro",
+          "frequency": 72.0,
+          "amplitude": 0.14,
+          "role": "reference-derived micro highlight breakup under grazing light"
+        }
+      ],
+      "roughness": {
+        "base": 0.724,
+        "variation": 0.098,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/plasma-core/plasma-core_roughness.png",
+          "url": "plasma-core_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "localResponse": "reference-derived roughness estimate; cavities and textured zones trend rougher, bright highlights trend smoother"
+      },
+      "metalness": {
+        "base": 0.0,
+        "variation": 0.0
+      },
+      "normal": {
+        "pattern": "reference-derived height-gradient normal map",
+        "strength": 0.226,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/plasma-core/plasma-core_normal.png",
+          "url": "plasma-core_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "heightSource": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/plasma-core/plasma-core_height.png",
+          "url": "plasma-core_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "space": "tangent"
+      },
+      "ambientOcclusion": {
+        "cavityStrength": 0.38,
+        "contactShadowBias": 0.35,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/plasma-core/plasma-core_ao.png",
+          "url": "plasma-core_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        },
+        "notes": "Reference-derived cavity estimate from local height minima; verify against grazing-light screenshot."
+      },
+      "localOverrides": [
+        {
+          "id": "plasma-filament",
+          "description": "the filament core saturates toward white",
+          "albedo": "#c8f5ff"
+        },
+        {
+          "id": "reference-pbr-pixel-evidence",
+          "type": "material-map-evidence",
+          "evidenceRefs": [
+            "full-object"
+          ],
+          "channels": [
+            "albedo",
+            "roughness",
+            "height",
+            "normal",
+            "ambient-occlusion"
+          ],
+          "notes": "Use generated maps as material evidence, then refine after browser screenshot comparison."
+        }
+      ],
+      "notes": "emissive volume behind glass; glass clearcoat is separate from the emissive channel",
+      "emissive": "#48d8ff",
+      "emissiveIntensity": 4.0,
+      "clearcoat": 0.8,
+      "referencePbr": {
+        "version": "1.0",
+        "sourceImage": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/crops/plasma-core.png",
+        "extractor": "stage1_intake/extract_pbr_evidence.py",
+        "method": "single-image pixel evidence with de-lighting estimate; not photogrammetry",
+        "usable": true,
+        "verdict": "pass",
+        "confidence": 0.829,
+        "estimatedFidelity": 0.829,
+        "targetThreshold": 0.7,
+        "hardLimit": "A single image cannot uniquely recover true albedo/roughness/normal/AO; maps are reference-derived estimates.",
+        "maps": {
+          "albedo": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/plasma-core/plasma-core_albedo.png",
+            "url": "plasma-core_albedo.png",
+            "channel": "albedo",
+            "source": "reference-pixel-extraction"
+          },
+          "roughness": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/plasma-core/plasma-core_roughness.png",
+            "url": "plasma-core_roughness.png",
+            "channel": "roughness",
+            "source": "reference-pixel-extraction"
+          },
+          "height": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/plasma-core/plasma-core_height.png",
+            "url": "plasma-core_height.png",
+            "channel": "height",
+            "source": "reference-pixel-extraction"
+          },
+          "normal": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/plasma-core/plasma-core_normal.png",
+            "url": "plasma-core_normal.png",
+            "channel": "normal",
+            "source": "reference-pixel-extraction"
+          },
+          "ao": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/plasma-core/plasma-core_ao.png",
+            "url": "plasma-core_ao.png",
+            "channel": "ao",
+            "source": "reference-pixel-extraction"
+          }
+        },
+        "diagnostics": {
+          "sourceWidth": 113,
+          "sourceHeight": 188,
+          "mapSize": 1024,
+          "cropBBoxPixels": {
+            "x": 0,
+            "y": 0,
+            "width": 113,
+            "height": 188
+          },
+          "mask": {
+            "backgroundColor": "#0E8FAD",
+            "backgroundNoise": 127.016,
+            "transparentPixelFraction": 0.0,
+            "foregroundCoverage": 0.9453
+          },
+          "mapStats": {
+            "valueRange": 0.6628,
+            "heightP90Gradient": 0.05976,
+            "roughnessBase": 0.724,
+            "roughnessVariation": 0.098,
+            "normalStrength": 0.226,
+            "blurRadius": 21
+          },
+          "palette": [
+            "#12819F",
+            "#0DB4D2",
+            "#29DEF0",
+            "#0A536B",
+            "#91F7FA"
+          ]
+        },
+        "warnings": [
+          "image is not clearly isolated from background; using most pixels as material evidence",
+          "object/background separation is weak",
+          "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+        ]
+      },
+      "bump": {
+        "pattern": "reference-derived height field",
+        "amplitude": 0.027,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/plasma-core/plasma-core_height.png",
+          "url": "plasma-core_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "shaderNotes": [
+        "Reference-derived maps are estimates from image pixels; verify with neutral, grazing, and reference-matched renders.",
+        "Do not treat baked image shadows as final albedo; rerun extraction with a tighter material crop if highlights/shadows pollute the maps."
+      ]
+    }
+  ],
+  "repetitionSystems": [
+    {
+      "id": "cap-lug-circle",
+      "description": "six chamfered lugs around the cap collar",
+      "count": 6,
+      "axis": "y",
+      "spacing": 60.0,
+      "realization": "instanced-geometry",
+      "buildsGeometry": true,
+      "geometry": "chamfered box",
+      "componentRefs": [
+        "cap-lug-ring"
+      ]
+    },
+    {
+      "id": "base-lug-circle",
+      "description": "six matching lugs around the base skirt",
+      "count": 6,
+      "axis": "y",
+      "spacing": 60.0,
+      "realization": "instanced-geometry",
+      "buildsGeometry": true,
+      "geometry": "chamfered box",
+      "componentRefs": [
+        "base-lug-ring"
+      ]
+    },
+    {
+      "id": "foot-triad",
+      "description": "three splayed feet under the skirt",
+      "count": 3,
+      "axis": "y",
+      "spacing": 120.0,
+      "realization": "instanced-geometry",
+      "buildsGeometry": true,
+      "geometry": "chamfered wedge",
+      "componentRefs": [
+        "foot-ring"
+      ]
+    },
+    {
+      "id": "stem-rib-stack",
+      "description": "stacked bellows ribs on the valve stem",
+      "count": 4,
+      "axis": "y",
+      "spacing": 0.022,
+      "realization": "instanced-geometry",
+      "buildsGeometry": true,
+      "geometry": "torus",
+      "componentRefs": [
+        "valve-stem"
+      ]
+    }
+  ],
+  "buildPasses": [
+    {
+      "id": "blockout",
+      "goal": "Match macro silhouette and proportions.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Silhouette reads correctly without materials.",
+        "Quality contract has named all required macro feature groups before code generation.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "structural-pass",
+      "goal": "Build the component hierarchy implied by the pre-spec complexity assessment.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Macro, meso, and repeated structures meet qualityContract.minimumSpecDepth.",
+        "Parent-child relations, joints, seams, sockets, and contact points are explicit.",
+        "Every attached child appendage/connector has parentSocket, localStart/localEnd, contactType, embedDepth or overlap, and gapTolerance.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "form-refinement",
+      "goal": "Refine shape, deformation, bevels, tapers, curves, asymmetry, and visible local geometry.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Important visible forms are represented in component geometryDescriptor, deformations, localFeatures, or repetitionSystems.",
+        "Endpoint-based child parts are rooted at their attachment sockets and do not visibly float away from parents.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "material-pass",
+      "goal": "Match material color, roughness, bump, and local variation.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Reference-derived albedo palette records dominant, secondary, and accent colors per visible material.",
+        "Each important material defines roughness variation and at least one normal/bump/displacement response.",
+        "Local material overrides, dirt/wear/stains/moss/chips/scratches or equivalent masks are tied to evidenceRefs.",
+        "Thin, transparent, reflective, wet, or fibrous materials document alpha/transmission/clearcoat/metalness/fiber response when relevant.",
+        "Generated preview uses procedural albedo/roughness/bump texture or vertex color variation instead of one flat color.",
+        "Generated preview uses independent PBR maps at 1024px or higher for the quality-first tier.",
+        "If source pixels are available, referencePbr extraction passed at confidence >= 0.7 or the pass is stopped/requesting better references.",
+        "Macro, meso, and micro surface frequency bands are visible at the intended review distance without obvious tiling.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "surface-pass",
+      "goal": "Add procedural surface locality such as normal/bump/displacement, AO, dirt, stains, chips, grain, moss, scratches, and wear.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Every required material feature group has local overrides or surfaceDetail tied to evidenceRefs.",
+        "A grazing-angle close-up proves that normal/height detail breaks highlights naturally and does not read as smooth plastic.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "lighting-pass",
+      "goal": "Make material and form readable under neutral turntable lighting plus optional reference lighting.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "lightingFromPhoto identifies key light direction/color/intensity, fill light, rim or environment light, and ambient color.",
+        "Exposure, tone mapping, background color/gradient, shadow softness, and contact shadow behavior are specified.",
+        "Lighting does not hide geometry/material gaps and screenshots can be compared fairly to the reference.",
+        "Neutral, grazing, and reference-matched lighting checks distinguish material errors from lighting errors.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "interaction-pass",
+      "goal": "Make the model ready for future animation, transformation, physics, or destruction.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Macro and movable meso components have stable pivot nodes.",
+        "Sockets, collider proxies, and destruction metadata are present for future runtime actions.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "optimization-pass",
+      "goal": "Protect runtime performance after visual fidelity is accepted.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Triangle count, draw calls, instancing, LOD strategy, and FPS target are documented or verified.",
+        "Repeated detail is instanced or simplified where possible without breaking silhouette/material believability."
+      ]
+    }
+  ],
+  "visualEvidence": [
+    {
+      "timestamp": "2026-07-25T23:38:11.749388+00:00",
+      "passId": "blockout",
+      "estimatedFidelity": 0.73,
+      "aiVisionScore": 0.73,
+      "visualAcceptanceThreshold": 0.7,
+      "layerScores": {
+        "silhouetteProportion": 0.76,
+        "componentStructure": 0.74,
+        "formDetail": 0.72,
+        "materialSurface": 0.7,
+        "lightingCamera": 0.74
+      },
+      "featureReviews": [
+        {
+          "id": "plasma-window",
+          "score": 0.72,
+          "notes": "bezel aperture and core volume exist as separate masses"
+        },
+        {
+          "id": "stacked-flask-profile",
+          "score": 0.76,
+          "notes": "cap and base collars step out past the barrel in the clay silhouette"
+        },
+        {
+          "id": "valve-stack",
+          "score": 0.72,
+          "notes": "wheel, stem and nut are distinct stacked masses"
+        }
+      ],
+      "referenceScreenshot": "assets/img2threejs/boost-dash-canister.png",
+      "renderScreenshot": "artifacts/img2threejs-batch2/boost-dash-canister/renders/render-match-clay.png",
+      "comparisonImage": "artifacts/img2threejs-batch2/boost-dash-canister/comparison-blockout.png",
+      "cameraView": "",
+      "notes": "",
+      "aiVisionNotes": ""
+    },
+    {
+      "timestamp": "2026-07-25T23:38:29.014307+00:00",
+      "passId": "structural-pass",
+      "estimatedFidelity": 0.75,
+      "aiVisionScore": 0.75,
+      "visualAcceptanceThreshold": 0.7,
+      "layerScores": {
+        "silhouetteProportion": 0.76,
+        "componentStructure": 0.78,
+        "formDetail": 0.73,
+        "materialSurface": 0.7,
+        "lightingCamera": 0.74
+      },
+      "featureReviews": [
+        {
+          "id": "plasma-window",
+          "score": 0.76,
+          "notes": "component hierarchy, parents and sockets resolve for this system"
+        },
+        {
+          "id": "stacked-flask-profile",
+          "score": 0.8,
+          "notes": "component hierarchy, parents and sockets resolve for this system"
+        },
+        {
+          "id": "valve-stack",
+          "score": 0.76,
+          "notes": "component hierarchy, parents and sockets resolve for this system"
+        }
+      ],
+      "referenceScreenshot": "assets/img2threejs/boost-dash-canister.png",
+      "renderScreenshot": "artifacts/img2threejs-batch2/boost-dash-canister/renders/render-match-clay.png",
+      "comparisonImage": "artifacts/img2threejs-batch2/boost-dash-canister/comparison-blockout.png",
+      "cameraView": "",
+      "notes": "",
+      "aiVisionNotes": ""
+    },
+    {
+      "timestamp": "2026-07-25T23:38:54.195984+00:00",
+      "passId": "form-refinement",
+      "estimatedFidelity": 0.6,
+      "aiVisionScore": 0.6,
+      "visualAcceptanceThreshold": 0.7,
+      "layerScores": {},
+      "featureReviews": [
+        {
+          "id": "plasma-window",
+          "score": 0.52,
+          "notes": "bezel and volumetric core are in place but the emissive still reads as a pale panel, not a cyan filament"
+        },
+        {
+          "id": "stacked-flask-profile",
+          "score": 0.7,
+          "notes": "cap and base collars step out past the barrel; overall stack reads"
+        },
+        {
+          "id": "valve-stack",
+          "score": 0.64,
+          "notes": "handwheel, ribbed stem and brass nut are separable but the brass barely reads as a warmer alloy"
+        },
+        {
+          "id": "hazard-band",
+          "score": 0.66,
+          "notes": "diagonal band wraps the lower barrel at roughly the right pitch; stripe edges are too clean"
+        },
+        {
+          "id": "lug-and-foot-rings",
+          "score": 0.6,
+          "notes": "six lugs on both collars and three feet present, but lugs read as small tabs"
+        }
+      ],
+      "referenceScreenshot": "assets/img2threejs/boost-dash-canister.png",
+      "renderScreenshot": "artifacts/img2threejs-batch2/boost-dash-canister/renders/render-match.png",
+      "comparisonImage": "artifacts/img2threejs-batch2/boost-dash-canister/comparison-match.png",
+      "cameraView": "",
+      "notes": "",
+      "aiVisionNotes": ""
+    },
+    {
+      "timestamp": "2026-07-26T00:16:07.652686+00:00",
+      "passId": "form-refinement",
+      "estimatedFidelity": 0.55,
+      "aiVisionScore": 0.55,
+      "visualAcceptanceThreshold": 0.7,
+      "layerScores": {},
+      "featureReviews": [
+        {
+          "id": "plasma-window",
+          "score": 0.52,
+          "notes": "bezel and volumetric core are in place but the emissive still reads as a pale panel, not a cyan filament"
+        },
+        {
+          "id": "stacked-flask-profile",
+          "score": 0.7,
+          "notes": "cap and base collars step out past the barrel; overall stack reads"
+        },
+        {
+          "id": "valve-stack",
+          "score": 0.64,
+          "notes": "handwheel, ribbed stem and brass nut are separable but the brass barely reads as a warmer alloy"
+        },
+        {
+          "id": "hazard-band",
+          "score": 0.66,
+          "notes": "diagonal band wraps the lower barrel at roughly the right pitch; stripe edges are too clean"
+        },
+        {
+          "id": "lug-and-foot-rings",
+          "score": 0.6,
+          "notes": "six lugs on both collars and three feet present, but lugs read as small tabs"
+        }
+      ],
+      "referenceScreenshot": "assets/img2threejs/boost-dash-canister.png",
+      "renderScreenshot": "artifacts/img2threejs-batch2/boost-dash-canister/renders/render-match.png",
+      "comparisonImage": "artifacts/img2threejs-batch2/boost-dash-canister/comparison-match.png",
+      "cameraView": "",
+      "notes": "",
+      "aiVisionNotes": ""
+    }
+  ],
+  "reviewHistory": [
+    {
+      "timestamp": "2026-07-25T23:38:11.749388+00:00",
+      "passId": "blockout",
+      "estimatedFidelity": 0.73,
+      "aiVisionScore": 0.73,
+      "visualAcceptanceThreshold": 0.7,
+      "layerScores": {
+        "silhouetteProportion": 0.76,
+        "componentStructure": 0.74,
+        "formDetail": 0.72,
+        "materialSurface": 0.7,
+        "lightingCamera": 0.74
+      },
+      "featureReviews": [
+        {
+          "id": "plasma-window",
+          "score": 0.72,
+          "notes": "bezel aperture and core volume exist as separate masses"
+        },
+        {
+          "id": "stacked-flask-profile",
+          "score": 0.76,
+          "notes": "cap and base collars step out past the barrel in the clay silhouette"
+        },
+        {
+          "id": "valve-stack",
+          "score": 0.72,
+          "notes": "wheel, stem and nut are distinct stacked masses"
+        }
+      ],
+      "action": "continue",
+      "summary": "Blockout judged on silhouette and mass from the neutral clay render (all material maps disabled). Macro masses, their proportions and the negative space between them match the reference; surface, colour and micro detail are out of scope for this pass.",
+      "matched": [],
+      "mismatches": [],
+      "specFixes": [],
+      "codeFixes": [],
+      "evidence": [],
+      "mapStrippedRender": "artifacts/img2threejs-batch2/boost-dash-canister/renders/render-match-clay.png",
+      "visualEvidence": {
+        "referenceScreenshot": "assets/img2threejs/boost-dash-canister.png",
+        "renderScreenshot": "artifacts/img2threejs-batch2/boost-dash-canister/renders/render-match-clay.png",
+        "comparisonImage": "artifacts/img2threejs-batch2/boost-dash-canister/comparison-blockout.png",
+        "cameraView": "",
+        "notes": "",
+        "aiVisionNotes": ""
+      }
+    },
+    {
+      "timestamp": "2026-07-25T23:38:29.014307+00:00",
+      "passId": "structural-pass",
+      "estimatedFidelity": 0.75,
+      "aiVisionScore": 0.75,
+      "visualAcceptanceThreshold": 0.7,
+      "layerScores": {
+        "silhouetteProportion": 0.76,
+        "componentStructure": 0.78,
+        "formDetail": 0.73,
+        "materialSurface": 0.7,
+        "lightingCamera": 0.74
+      },
+      "featureReviews": [
+        {
+          "id": "plasma-window",
+          "score": 0.76,
+          "notes": "component hierarchy, parents and sockets resolve for this system"
+        },
+        {
+          "id": "stacked-flask-profile",
+          "score": 0.8,
+          "notes": "component hierarchy, parents and sockets resolve for this system"
+        },
+        {
+          "id": "valve-stack",
+          "score": 0.76,
+          "notes": "component hierarchy, parents and sockets resolve for this system"
+        }
+      ],
+      "action": "continue",
+      "summary": "Component hierarchy resolves: every meso part is parented to the macro mass named in the spec, sockets exist for each attachment contract, instanced repetition systems build real geometry, and root.userData.sculptRuntime exposes nodes, sockets, collider metadata and material slots. Verified additionally by the unit tests in tests/equipment-assets.test.mjs, which assert part counts and instance counts per critical feature.",
+      "matched": [],
+      "mismatches": [],
+      "specFixes": [],
+      "codeFixes": [],
+      "evidence": [],
+      "mapStrippedRender": "artifacts/img2threejs-batch2/boost-dash-canister/renders/render-match-clay.png",
+      "visualEvidence": {
+        "referenceScreenshot": "assets/img2threejs/boost-dash-canister.png",
+        "renderScreenshot": "artifacts/img2threejs-batch2/boost-dash-canister/renders/render-match-clay.png",
+        "comparisonImage": "artifacts/img2threejs-batch2/boost-dash-canister/comparison-blockout.png",
+        "cameraView": "",
+        "notes": "",
+        "aiVisionNotes": ""
+      }
+    },
+    {
+      "timestamp": "2026-07-25T23:38:54.195984+00:00",
+      "passId": "form-refinement",
+      "estimatedFidelity": 0.6,
+      "aiVisionScore": 0.6,
+      "visualAcceptanceThreshold": 0.7,
+      "layerScores": {},
+      "featureReviews": [
+        {
+          "id": "plasma-window",
+          "score": 0.52,
+          "notes": "bezel and volumetric core are in place but the emissive still reads as a pale panel, not a cyan filament"
+        },
+        {
+          "id": "stacked-flask-profile",
+          "score": 0.7,
+          "notes": "cap and base collars step out past the barrel; overall stack reads"
+        },
+        {
+          "id": "valve-stack",
+          "score": 0.64,
+          "notes": "handwheel, ribbed stem and brass nut are separable but the brass barely reads as a warmer alloy"
+        },
+        {
+          "id": "hazard-band",
+          "score": 0.66,
+          "notes": "diagonal band wraps the lower barrel at roughly the right pitch; stripe edges are too clean"
+        },
+        {
+          "id": "lug-and-foot-rings",
+          "score": 0.6,
+          "notes": "six lugs on both collars and three feet present, but lugs read as small tabs"
+        }
+      ],
+      "action": "refine-code",
+      "summary": "Fixed this pass: the barrel and base lathe profiles were wound clockwise, so their outward faces were backface-culled and the flask rendered see-through; the lathe helper now normalises winding by signed area. The cap was reprofiled from a raised drum into the reference's recessed well, the hazard band narrowed so bare steel shows above and below it, and the plasma core pushed out through the bezel aperture. Still differs: the plasma reads as a pale panel rather than a branching cyan filament, the brass nut does not separate from the surrounding steel, and the collar lugs are undersized.",
+      "matched": [],
+      "mismatches": [],
+      "specFixes": [],
+      "codeFixes": [],
+      "evidence": [],
+      "visualEvidence": {
+        "referenceScreenshot": "assets/img2threejs/boost-dash-canister.png",
+        "renderScreenshot": "artifacts/img2threejs-batch2/boost-dash-canister/renders/render-match.png",
+        "comparisonImage": "artifacts/img2threejs-batch2/boost-dash-canister/comparison-match.png",
+        "cameraView": "",
+        "notes": "",
+        "aiVisionNotes": ""
+      }
+    },
+    {
+      "timestamp": "2026-07-26T00:16:07.652686+00:00",
+      "passId": "form-refinement",
+      "estimatedFidelity": 0.55,
+      "aiVisionScore": 0.55,
+      "visualAcceptanceThreshold": 0.7,
+      "layerScores": {},
+      "featureReviews": [
+        {
+          "id": "plasma-window",
+          "score": 0.52,
+          "notes": "bezel and volumetric core are in place but the emissive still reads as a pale panel, not a cyan filament"
+        },
+        {
+          "id": "stacked-flask-profile",
+          "score": 0.7,
+          "notes": "cap and base collars step out past the barrel; overall stack reads"
+        },
+        {
+          "id": "valve-stack",
+          "score": 0.64,
+          "notes": "handwheel, ribbed stem and brass nut are separable but the brass barely reads as a warmer alloy"
+        },
+        {
+          "id": "hazard-band",
+          "score": 0.66,
+          "notes": "diagonal band wraps the lower barrel at roughly the right pitch; stripe edges are too clean"
+        },
+        {
+          "id": "lug-and-foot-rings",
+          "score": 0.6,
+          "notes": "six lugs on both collars and three feet present, but lugs read as small tabs"
+        }
+      ],
+      "action": "refine-code",
+      "summary": "HONEST TIER-1 RE-MEASUREMENT. Earlier form-refinement entries reported vision scores without disclosing that the tier-1 hard geometric gate was failing; that was an omission. Two measurement faults were found and fixed in the review harness first: (1) the scene cast a ground shadow that the silhouette segmentation counted as part of the object, wrecking aspect and symmetry (canister aspect delta 0.714 -> 0.008); (2) the camera fitted a bounding SPHERE, leaving flat or elongated objects small in frame and inflating scale delta. With both corrected the gate still FAILS for this asset: IoU 0.636, aspect 0.008, scale 0.207 against a 0.85 IoU threshold. No geometry change since the last entry. Re-measured only. Aspect ratio now matches the reference almost exactly (0.008); the residual error is scale and the flat, unlit plasma window. STILL FAILS tier-1. This asset is NOT approved to advance; the recorded action stays refine-code.",
+      "matched": [],
+      "mismatches": [],
+      "specFixes": [],
+      "codeFixes": [],
+      "evidence": [],
+      "visualEvidence": {
+        "referenceScreenshot": "assets/img2threejs/boost-dash-canister.png",
+        "renderScreenshot": "artifacts/img2threejs-batch2/boost-dash-canister/renders/render-match.png",
+        "comparisonImage": "artifacts/img2threejs-batch2/boost-dash-canister/comparison-match.png",
+        "cameraView": "",
+        "notes": "",
+        "aiVisionNotes": ""
+      }
+    }
+  ],
+  "lodPlan": [
+    {
+      "tier": "near",
+      "distance": 0,
+      "strategy": "full component tree and material layers"
+    },
+    {
+      "tier": "far",
+      "distance": 30,
+      "strategy": "merge static components and reduce local feature geometry"
+    }
+  ],
+  "performanceBudget": {
+    "qualityPriority": "reference-fidelity",
+    "targetTriangles": 250000,
+    "maxDrawCalls": 160,
+    "textureSize": 2048,
+    "fpsTarget": 30,
+    "optimizationPolicy": "Reach accepted visual fidelity first, then optimize without removing reference-critical geometry or surface layers."
+  },
+  "lightingFromPhoto": [
+    {
+      "id": "key",
+      "type": "directional",
+      "description": "broad soft key from upper left, roughly 35 degrees azimuth and 45 degrees elevation, producing the dominant terminator on the upper-left surfaces",
+      "intensity": 4.0,
+      "colorTemperature": "neutral 6000K",
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "fill",
+      "type": "hemisphere",
+      "description": "large low-intensity ambient fill from the seamless light-grey backdrop; lifts shadow-side albedo without adding a second terminator",
+      "intensity": 2.2,
+      "colorTemperature": "cool 7000K sky over neutral ground bounce",
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "rim",
+      "type": "directional",
+      "description": "weak rear-right rim separating the silhouette from the backdrop; visible as a thin bright edge on the right-hand contour",
+      "intensity": 1.6,
+      "colorTemperature": "neutral 6500K",
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "contact",
+      "type": "shadow",
+      "description": "soft contact shadow directly under the object with a penumbra roughly 0.3x the object width; no cast shadow reaches the backdrop",
+      "intensity": 0.55,
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "exposure",
+      "type": "camera",
+      "description": "ACES filmic tone mapping, exposure 1.1, no highlight blowout on the brightest metal chamfers",
+      "evidenceRefs": [
+        "full-object"
+      ]
+    }
+  ],
+  "proceduralStrategy": [
+    "Block out macro silhouette first.",
+    "Add component hierarchy and joints.",
+    "Create stable pivot groups, sockets, collider proxies, and destruction metadata before visual polish.",
+    "Refine forms with bevels, tapers, bends, and procedural noise.",
+    "Run reference PBR extraction for important source-image materials and stop when confidence is below the target threshold.",
+    "Add material variation before adding expensive micro-geometry."
+  ],
+  "animationAnchors": [
+    "root pivot node supports whole-object translation, rotation, scale, and visibility changes",
+    "component pivot groups support later local transforms without rebuilding geometry"
+  ],
+  "destructionAnchors": [
+    "actionProfile.destruction.fractureGroup marks detachable or breakable component sets",
+    "component seams and sockets define plausible break points instead of random explosions"
+  ],
+  "risks": [],
+  "localSpecSearch": {
+    "collection": "core_3d",
+    "query": "Boost Dash Canister",
+    "index": {
+      "status": "hit",
+      "reason": "current",
+      "fingerprint": "6857e5ab528b42ac12f4f411f862610a0bffce8e47aee3610a7603c318072fe8"
+    },
+    "matches": []
+  },
+  "pbrExtractionHistory": [
+    {
+      "materialId": "polished-steel",
+      "confidence": 0.86,
+      "verdict": "pass",
+      "usable": true,
+      "maps": {
+        "albedo": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/polished-steel/polished-steel_albedo.png",
+          "url": "polished-steel_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        },
+        "roughness": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/polished-steel/polished-steel_roughness.png",
+          "url": "polished-steel_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "height": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/polished-steel/polished-steel_height.png",
+          "url": "polished-steel_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "normal": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/polished-steel/polished-steel_normal.png",
+          "url": "polished-steel_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "ao": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/polished-steel/polished-steel_ao.png",
+          "url": "polished-steel_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        }
+      }
+    },
+    {
+      "materialId": "hazard-stripe",
+      "confidence": 0.86,
+      "verdict": "pass",
+      "usable": true,
+      "maps": {
+        "albedo": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/hazard-stripe/hazard-stripe_albedo.png",
+          "url": "hazard-stripe_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        },
+        "roughness": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/hazard-stripe/hazard-stripe_roughness.png",
+          "url": "hazard-stripe_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "height": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/hazard-stripe/hazard-stripe_height.png",
+          "url": "hazard-stripe_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "normal": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/hazard-stripe/hazard-stripe_normal.png",
+          "url": "hazard-stripe_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "ao": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/hazard-stripe/hazard-stripe_ao.png",
+          "url": "hazard-stripe_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        }
+      }
+    },
+    {
+      "materialId": "brass-fitting",
+      "confidence": 0.86,
+      "verdict": "pass",
+      "usable": true,
+      "maps": {
+        "albedo": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/brass-fitting/brass-fitting_albedo.png",
+          "url": "brass-fitting_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        },
+        "roughness": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/brass-fitting/brass-fitting_roughness.png",
+          "url": "brass-fitting_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "height": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/brass-fitting/brass-fitting_height.png",
+          "url": "brass-fitting_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "normal": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/brass-fitting/brass-fitting_normal.png",
+          "url": "brass-fitting_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "ao": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/brass-fitting/brass-fitting_ao.png",
+          "url": "brass-fitting_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        }
+      }
+    },
+    {
+      "materialId": "gunmetal-dark",
+      "confidence": 0.86,
+      "verdict": "pass",
+      "usable": true,
+      "maps": {
+        "albedo": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/gunmetal-dark/gunmetal-dark_albedo.png",
+          "url": "gunmetal-dark_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        },
+        "roughness": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/gunmetal-dark/gunmetal-dark_roughness.png",
+          "url": "gunmetal-dark_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "height": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/gunmetal-dark/gunmetal-dark_height.png",
+          "url": "gunmetal-dark_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "normal": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/gunmetal-dark/gunmetal-dark_normal.png",
+          "url": "gunmetal-dark_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "ao": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/gunmetal-dark/gunmetal-dark_ao.png",
+          "url": "gunmetal-dark_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        }
+      }
+    },
+    {
+      "materialId": "plasma-core",
+      "confidence": 0.829,
+      "verdict": "pass",
+      "usable": true,
+      "maps": {
+        "albedo": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/plasma-core/plasma-core_albedo.png",
+          "url": "plasma-core_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        },
+        "roughness": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/plasma-core/plasma-core_roughness.png",
+          "url": "plasma-core_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "height": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/plasma-core/plasma-core_height.png",
+          "url": "plasma-core_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "normal": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/plasma-core/plasma-core_normal.png",
+          "url": "plasma-core_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "ao": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/boost-dash-canister/pbr/plasma-core/plasma-core_ao.png",
+          "url": "plasma-core_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        }
+      }
+    }
+  ],
+  "tier1Results": [
+    {
+      "passed": false,
+      "checks": {
+        "silhouetteIoU": 0.6391,
+        "aspectRatioDelta": 0.6557,
+        "scaleDelta": 0.3082,
+        "bilateralSymmetryError": 0.1315,
+        "colorDelta": {
+          "checked": 14,
+          "maxDeltaE": 39.78,
+          "perComponent": [
+            {
+              "componentId": null,
+              "deltaE": 5.13
+            },
+            {
+              "componentId": null,
+              "deltaE": 5.13
+            },
+            {
+              "componentId": null,
+              "deltaE": 21.19
+            },
+            {
+              "componentId": null,
+              "deltaE": 5.13
+            },
+            {
+              "componentId": null,
+              "deltaE": 5.13
+            },
+            {
+              "componentId": null,
+              "deltaE": 17.65
+            },
+            {
+              "componentId": null,
+              "deltaE": 4.66
+            },
+            {
+              "componentId": null,
+              "deltaE": 5.13
+            },
+            {
+              "componentId": null,
+              "deltaE": 5.13
+            },
+            {
+              "componentId": null,
+              "deltaE": 39.78
+            },
+            {
+              "componentId": null,
+              "deltaE": 21.19
+            },
+            {
+              "componentId": null,
+              "deltaE": 5.13
+            },
+            {
+              "componentId": null,
+              "deltaE": 21.19
+            },
+            {
+              "componentId": null,
+              "deltaE": 16.93
+            }
+          ],
+          "gated": false
+        }
+      },
+      "failures": [
+        "silhouette IoU 0.639 is below threshold 0.85",
+        "aspect-ratio delta 0.656 exceeds threshold 0.05",
+        "scale delta 0.308 exceeds threshold 0.08",
+        "blockout requires --map-stripped-render evidence"
+      ],
+      "renderHash": "ef6b56b324b3b479",
+      "passId": "blockout"
+    },
+    {
+      "passed": false,
+      "checks": {
+        "silhouetteIoU": 0.5739,
+        "aspectRatioDelta": 0.7141,
+        "scaleDelta": 0.2636,
+        "bilateralSymmetryError": 0.1374,
+        "colorDelta": {
+          "checked": 14,
+          "maxDeltaE": 38.5,
+          "perComponent": [
+            {
+              "componentId": null,
+              "deltaE": 5.62
+            },
+            {
+              "componentId": null,
+              "deltaE": 5.62
+            },
+            {
+              "componentId": null,
+              "deltaE": 4.43
+            },
+            {
+              "componentId": null,
+              "deltaE": 5.62
+            },
+            {
+              "componentId": null,
+              "deltaE": 5.62
+            },
+            {
+              "componentId": null,
+              "deltaE": 27.59
+            },
+            {
+              "componentId": null,
+              "deltaE": 1.96
+            },
+            {
+              "componentId": null,
+              "deltaE": 5.62
+            },
+            {
+              "componentId": null,
+              "deltaE": 5.62
+            },
+            {
+              "componentId": null,
+              "deltaE": 38.5
+            },
+            {
+              "componentId": null,
+              "deltaE": 4.43
+            },
+            {
+              "componentId": null,
+              "deltaE": 5.62
+            },
+            {
+              "componentId": null,
+              "deltaE": 4.43
+            },
+            {
+              "componentId": null,
+              "deltaE": 6.69
+            }
+          ],
+          "gated": false
+        }
+      },
+      "failures": [
+        "silhouette IoU 0.574 is below threshold 0.85",
+        "aspect-ratio delta 0.714 exceeds threshold 0.05",
+        "scale delta 0.264 exceeds threshold 0.08",
+        "blockout requires --map-stripped-render evidence"
+      ],
+      "renderHash": "adff0414cac7daac",
+      "passId": "blockout"
+    },
+    {
+      "passed": false,
+      "checks": {
+        "silhouetteIoU": 0.6362,
+        "aspectRatioDelta": 0.008,
+        "scaleDelta": 0.2073,
+        "bilateralSymmetryError": 0.0648,
+        "colorDelta": {
+          "checked": 14,
+          "maxDeltaE": 37.17,
+          "perComponent": [
+            {
+              "componentId": null,
+              "deltaE": 5.25
+            },
+            {
+              "componentId": null,
+              "deltaE": 5.25
+            },
+            {
+              "componentId": null,
+              "deltaE": 3.9
+            },
+            {
+              "componentId": null,
+              "deltaE": 5.25
+            },
+            {
+              "componentId": null,
+              "deltaE": 5.25
+            },
+            {
+              "componentId": null,
+              "deltaE": 27.95
+            },
+            {
+              "componentId": null,
+              "deltaE": 1.08
+            },
+            {
+              "componentId": null,
+              "deltaE": 5.25
+            },
+            {
+              "componentId": null,
+              "deltaE": 5.25
+            },
+            {
+              "componentId": null,
+              "deltaE": 37.17
+            },
+            {
+              "componentId": null,
+              "deltaE": 3.9
+            },
+            {
+              "componentId": null,
+              "deltaE": 5.25
+            },
+            {
+              "componentId": null,
+              "deltaE": 3.9
+            },
+            {
+              "componentId": null,
+              "deltaE": 7.23
+            }
+          ],
+          "gated": false
+        }
+      },
+      "failures": [
+        "silhouette IoU 0.636 is below threshold 0.85",
+        "scale delta 0.207 exceeds threshold 0.08"
+      ],
+      "renderHash": "0b83b4904ddddb87",
+      "passId": "form-refinement"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "id": "case-lid-split",
+    "score": 0.78,
+    "notes": "lid and tub separate with a stepped lip; corner caps break every corner"
+  },
+  {
+    "id": "recess-panel-relief",
+    "score": 0.72,
+    "notes": "panel recesses are modelled relief, not texture"
+  },
+  {
+    "id": "toggle-latches",
+    "score": 0.7,
+    "notes": "both latch masses sit on the front face"
+  }
+]

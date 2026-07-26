@@ -1,0 +1,17 @@
+[
+  {
+    "id": "plasma-window",
+    "score": 0.72,
+    "notes": "bezel aperture and core volume exist as separate masses"
+  },
+  {
+    "id": "stacked-flask-profile",
+    "score": 0.76,
+    "notes": "cap and base collars step out past the barrel in the clay silhouette"
+  },
+  {
+    "id": "valve-stack",
+    "score": 0.72,
+    "notes": "wheel, stem and nut are distinct stacked masses"
+  }
+]

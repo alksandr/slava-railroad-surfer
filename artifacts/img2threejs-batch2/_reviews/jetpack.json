@@ -1,0 +1,27 @@
+[
+  {
+    "id": "twin-tank-silhouette",
+    "score": 0.82,
+    "notes": "two lathed capsule tanks flank a narrower spine plate with real negative space; proportions read"
+  },
+  {
+    "id": "thruster-bell-flare",
+    "score": 0.55,
+    "notes": "bells flare and are dark tempered steel, but the emissive throat still does not read from the reference angle"
+  },
+  {
+    "id": "tank-banding",
+    "score": 0.8,
+    "notes": "white waist band plus steel hoops above and below on both tanks"
+  },
+  {
+    "id": "harness-hardware",
+    "score": 0.45,
+    "notes": "straps are a single dark swept mass; buckles, keepers and the padded quilt do not separate"
+  },
+  {
+    "id": "gauge-instrument",
+    "score": 0.62,
+    "notes": "octagonal bezel and dial present but the dial face reads flat white, not a ticked instrument"
+  }
+]

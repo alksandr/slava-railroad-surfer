@@ -1,0 +1,27 @@
+[
+  {
+    "id": "concentric-arc-field",
+    "score": 0.8,
+    "notes": "four separate recessed emissive channels, correct count and nesting"
+  },
+  {
+    "id": "fin-triad-silhouette",
+    "score": 0.78,
+    "notes": "three chunky wedges at 120 degrees overhanging the rim, each with an edge strip"
+  },
+  {
+    "id": "hub-lens-focus",
+    "score": 0.72,
+    "notes": "domed green lens with a brighter core sits inside the retaining collar"
+  },
+  {
+    "id": "disc-step-profile",
+    "score": 0.66,
+    "notes": "three concentric levels present but the steps are shallower than the reference"
+  },
+  {
+    "id": "rim-bolt-rhythm",
+    "score": 0.5,
+    "notes": "rim band is far narrower than the reference and carries no panel cuts; bolts read undersized"
+  }
+]

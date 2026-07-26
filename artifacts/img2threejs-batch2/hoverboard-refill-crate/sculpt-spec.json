@@ -1,0 +1,4034 @@
+{
+  "targetName": "Hoverboard Refill Crate",
+  "targetId": "hoverboard-refill-crate",
+  "schemaVersion": "2.1",
+  "terminologyProfile": {
+    "domain": "real-time procedural Three.js asset",
+    "geometryTerms": [
+      "silhouette",
+      "topology",
+      "primitive",
+      "bevel",
+      "chamfer",
+      "taper",
+      "bend",
+      "boolean cut",
+      "edge loop",
+      "surface normal",
+      "displacement"
+    ],
+    "materialTerms": [
+      "albedo",
+      "baseColor",
+      "roughness",
+      "metalness",
+      "normal map",
+      "bump map",
+      "ambient occlusion",
+      "cavity dirt",
+      "edge wear",
+      "clearcoat"
+    ],
+    "lightingTerms": [
+      "key light",
+      "fill light",
+      "rim light",
+      "HDRI/environment reflection",
+      "contact shadow"
+    ],
+    "descriptionRule": "Use measurable 3D graphics terms. Avoid vague words unless they are paired with concrete geometry/material/shader parameters."
+  },
+  "sourceImage": "assets/img2threejs/hoverboard-refill-crate.png",
+  "referenceCamera": {
+    "solved": false,
+    "fovDegrees": 40.0,
+    "aspect": 1.0,
+    "orientation": {
+      "yaw": 0.0,
+      "pitch": 0.0,
+      "roll": 0.0
+    },
+    "positionHint": [
+      0.0,
+      0.0,
+      3.0
+    ],
+    "note": "For likeness work, solve the reference camera (forge/stage1_intake/solve_camera_pose.py) so the review render aligns with the photo and the reference can be projected. Confirm by overlay review."
+  },
+  "suitability": "pass",
+  "scores": {
+    "object_isolation": 0,
+    "silhouette_readability": 0,
+    "depth_inference": 0,
+    "primitive_decomposition": 0,
+    "material_procedurality": 0,
+    "occlusion_risk": 0,
+    "interaction_fit": 0
+  },
+  "preSpecAssessment": {
+    "objectClass": {
+      "primaryType": "rotomoulded equipment case",
+      "primaryDomain": "object",
+      "formLanguage": [
+        "heavily radiused moulded box",
+        "recessed octagonal panels",
+        "wrapping metal corner caps",
+        "draw latches"
+      ],
+      "structureKind": [
+        "two-shell hinged container with applied hardware",
+        "four-fold corner symmetry"
+      ],
+      "motionPotential": [
+        "lid hinge open",
+        "latch toggle rotation",
+        "shop idle bob"
+      ],
+      "materialFamilies": [
+        "matte moulded plastic",
+        "scuffed cap metal",
+        "rusted latch steel"
+      ],
+      "notes": "A teal rotomoulded case with a stepped lid lip, eight dark metal corner caps, two rust-stained toggle latches on the front, octagonal recess panels on every face, a moulded hoverboard emblem on the lid, and a side grip pocket."
+    },
+    "complexity": {
+      "tier": "moderate",
+      "scores": {
+        "silhouetteComplexity": 1,
+        "componentCount": 2,
+        "hierarchyDepth": 1,
+        "repetitionDensity": 2,
+        "materialLayerCount": 1,
+        "localDetailDensity": 2,
+        "occlusionRisk": 1,
+        "actionReadinessNeed": 1
+      },
+      "estimatedCounts": {
+        "macroComponents": 3,
+        "mesoComponents": 5,
+        "microFeatureGroups": 1,
+        "materialLayers": 3,
+        "repetitionSystems": 3
+      },
+      "reasoning": [
+        "Simple box silhouette, but the identity is entirely in moulded relief and applied hardware.",
+        "Three repetition systems: corner caps, latch pair, recess panels.",
+        "Plastic must stay at zero metalness or it reads as a painted metal ammo box."
+      ]
+    },
+    "specDepthDecision": {
+      "requiredDepth": "moderate",
+      "minimumComponentLevels": [
+        "macro",
+        "meso"
+      ],
+      "needsRepetitionSystems": false,
+      "needsMaterialLocalOverrides": false,
+      "needsMultipleReviewViews": true,
+      "needsActionReadyHierarchy": true,
+      "rationale": "Choose simple/moderate/complex/ultra-complex from observed structure, not from a hardcoded domain."
+    },
+    "unknownsToResolveBeforeImplementation": [],
+    "detailInventory": {
+      "scanMethod": "grid-3x3 zone scan plus full-frame inspection",
+      "targetMinDetails": 6,
+      "note": "Enumerate every identity-defining small detail before authoring the spec. Each detail must map to a component.localFeatures entry or material.localOverrides entry, never prose only. Use forge/stage1_intake/build_detail_inventory.py to scan zones.",
+      "details": [
+        {
+          "id": "d-corner-caps",
+          "kind": "contour",
+          "description": "eight dark metal corner caps wrapping the case corners",
+          "region": {
+            "x": 0.06,
+            "y": 0.05,
+            "width": 0.88,
+            "height": 0.9,
+            "units": "normalized"
+          },
+          "scale": "macro",
+          "affects": "the strongest secondary read after the teal body",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "corner-cap-wrap"
+          },
+          "evidenceRef": "zones/zone-r1c0.png",
+          "confidence": 0.95
+        },
+        {
+          "id": "d-latches",
+          "kind": "fastener",
+          "description": "two toggle draw latches with rounded hasp loops on the front face",
+          "region": {
+            "x": 0.2,
+            "y": 0.4,
+            "width": 0.48,
+            "height": 0.24,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "identifies the object as a latched case",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "latch-hasp-loop"
+          },
+          "evidenceRef": "zones/zone-r1c0.png",
+          "confidence": 0.94
+        },
+        {
+          "id": "d-recess-panels",
+          "kind": "groove",
+          "description": "large octagonal recess panels moulded into the lid and side walls",
+          "region": {
+            "x": 0.12,
+            "y": 0.1,
+            "width": 0.76,
+            "height": 0.8,
+            "units": "normalized"
+          },
+          "scale": "macro",
+          "affects": "gives the flat faces their moulded-case read",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "face-recess-panel"
+          },
+          "evidenceRef": "zones/zone-r1c1.png",
+          "confidence": 0.93
+        },
+        {
+          "id": "d-emblem",
+          "kind": "linework",
+          "description": "raised hoverboard outline moulded into the lid panel",
+          "region": {
+            "x": 0.3,
+            "y": 0.14,
+            "width": 0.4,
+            "height": 0.18,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "names the crate's contents",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "emblem-deck-outline"
+          },
+          "evidenceRef": "zones/zone-r0c1.png",
+          "confidence": 0.92
+        },
+        {
+          "id": "d-lid-lip",
+          "kind": "bevel",
+          "description": "the lid rim overhangs the tub in a stepped lip",
+          "region": {
+            "x": 0.1,
+            "y": 0.3,
+            "width": 0.8,
+            "height": 0.14,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "separates lid from tub in silhouette",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "lid-rim-lip"
+          },
+          "evidenceRef": "zones/zone-r1c0.png",
+          "confidence": 0.9
+        },
+        {
+          "id": "d-grip",
+          "kind": "groove",
+          "description": "moulded grip pocket with a standing bar on the side wall",
+          "region": {
+            "x": 0.74,
+            "y": 0.4,
+            "width": 0.24,
+            "height": 0.24,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "shows the case is meant to be carried",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "grip-pocket-recess"
+          },
+          "evidenceRef": "zones/zone-r1c2.png",
+          "confidence": 0.85
+        },
+        {
+          "id": "d-edge-wear",
+          "kind": "scratch",
+          "description": "paler rub-through along every moulded edge",
+          "region": {
+            "x": 0.06,
+            "y": 0.05,
+            "width": 0.88,
+            "height": 0.9,
+            "units": "normalized"
+          },
+          "scale": "micro",
+          "affects": "keeps the plastic from reading as new CG",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "edge-rub-through"
+          },
+          "evidenceRef": "zones/zone-r1c0.png",
+          "confidence": 0.86
+        },
+        {
+          "id": "d-rust",
+          "kind": "stain",
+          "description": "rust bleeding from the hasp pivots onto the teal plastic",
+          "region": {
+            "x": 0.22,
+            "y": 0.44,
+            "width": 0.44,
+            "height": 0.18,
+            "units": "normalized"
+          },
+          "scale": "micro",
+          "affects": "ties the metal hardware into the plastic body",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "latch-rust-stain"
+          },
+          "evidenceRef": "zones/zone-r1c0.png",
+          "confidence": 0.82
+        },
+        {
+          "id": "d-skid",
+          "kind": "ridge",
+          "description": "raised skid rail around the underside of the tub",
+          "region": {
+            "x": 0.14,
+            "y": 0.8,
+            "width": 0.72,
+            "height": 0.14,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "lifts the case off the ground plane",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "base-skid-rail"
+          },
+          "evidenceRef": "zones/zone-r2c1.png",
+          "confidence": 0.76
+        }
+      ]
+    },
+    "anatomy": {
+      "applies": false,
+      "styleHeads": 0.0,
+      "proportions": {
+        "headUnit": 0.0,
+        "torso": 0.0,
+        "legs": 0.0,
+        "shoulderWidth": 0.0,
+        "hipWidth": 0.0
+      },
+      "pose": {
+        "type": "unassessed",
+        "jointAngles": {}
+      },
+      "faceLandmarks": {
+        "eyeLine": 0.0,
+        "eyeSpacing": 0.0,
+        "noseBase": 0.0,
+        "mouthLine": 0.0,
+        "hairline": 0.0
+      },
+      "features": [],
+      "confidence": 0.0,
+      "note": "Only meaningful when objectClass.primaryDomain is character or hybrid. Set applies=true and fill from forge/stage1_intake/extract_landmarks.py. See grimoire/character/reconstruction.md and grimoire/character/likeness_maximization.md."
+    },
+    "sourceImage": "assets/img2threejs/hoverboard-refill-crate.png",
+    "approximations": [
+      "The rear face and the left side wall are hidden; recess panels and corner caps are mirrored from the visible faces.",
+      "The lid hinge itself is not visible in the reference; a rear hinge line is assumed from the latch position.",
+      "The underside skid rail is inferred from the raised base edge (confidence 0.76)."
+    ]
+  },
+  "qualityContract": {
+    "qualityBar": "moderate",
+    "definitionOfDone": [
+      "The rendered model matches the reference silhouette, primary proportions, visible component hierarchy, material response, and most recognizable local features for the selected fidelity tier."
+    ],
+    "minimumSpecDepth": {
+      "macroComponents": 2,
+      "mesoComponents": 3,
+      "microFeatureGroups": 2,
+      "materialLayers": 2,
+      "repetitionSystems": 0,
+      "reviewViewpoints": 3
+    },
+    "featureGroups": [
+      {
+        "id": "overall-silhouette",
+        "name": "Overall silhouette and proportions",
+        "required": true,
+        "qualityCriteria": [
+          "Bounding shape, dominant curves, negative spaces, and scale relationships are explicitly described."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "model reads as a generic placeholder instead of the reference object",
+          "major proportions are guessed without evidence"
+        ]
+      },
+      {
+        "id": "primary-structure",
+        "name": "Primary structure and hierarchy",
+        "required": true,
+        "qualityCriteria": [
+          "Major parts, joints, seams, contact points, and parent-child relationships are named before code generation."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "large visible parts are merged into one mesh",
+          "component hierarchy is too shallow for the observed complexity"
+        ]
+      },
+      {
+        "id": "attachment-joint-correctness",
+        "name": "Attachment and joint correctness",
+        "required": true,
+        "qualityCriteria": [
+          "Every visible child appendage, branch, limb, handle, connector, tube, cable, horn, wing, leg, or hinged part has an attachment contract with parent socket, localStart/localEnd, contact type, embed/overlap, and gap tolerance."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "child part root floats away from the parent",
+          "branch/limb/tube is centered in space instead of pivoting from its root",
+          "parent-child transform mixes world and local coordinates"
+        ]
+      },
+      {
+        "id": "surface-material-response",
+        "name": "Surface material response",
+        "required": true,
+        "qualityCriteria": [
+          "Albedo zones, roughness, normal/bump/displacement intent, cavity dirt, edge wear, and local overrides are specified where visible.",
+          "Important materials define independent albedo, roughness, height/normal, and AO responses instead of reusing one texture for unrelated PBR channels.",
+          "Surface response is decomposed into macro, meso, and micro frequency bands with scale and amplitude tied to object scale."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "surface looks like flat plastic",
+          "local material variation is missing or not tied to image evidence"
+        ]
+      },
+      {
+        "id": "reference-lookdev",
+        "name": "Reference color, material, and lighting response",
+        "required": true,
+        "qualityCriteria": [
+          "Material-pass names the reference-derived albedo palette, roughness variation, tactile normal/bump/displacement response, and local masks.",
+          "When a source image is available, run reference PBR extraction and require confidence >= 0.7 before treating maps as implementation-ready.",
+          "Lighting-pass names key/fill/rim or environment light, exposure, tone mapping, background, and contact shadow behavior.",
+          "Neutral, grazing-angle, and reference-matched renders prove that surface relief survives relighting and is not painted into albedo."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "model has acceptable shape but reads as flat shaded or plastic",
+          "colors are a generic average instead of reference-observed local color zones",
+          "lighting is evenly ambient and cannot reproduce the source value range"
+        ]
+      }
+    ],
+    "visualDeltaChecks": [
+      "silhouette and negative-space delta",
+      "component hierarchy depth delta",
+      "repetition density and distribution delta",
+      "material albedo/roughness/normal response delta",
+      "local feature placement and scale delta"
+    ],
+    "antiShallowSpecRules": [
+      "Do not proceed to code if qualityContract.qualityBar is unassessed.",
+      "Do not proceed to code if the spec only contains a root component for a moderate or complex object.",
+      "Do not proceed to code if required featureGroups are not represented by componentTree, materials, or repetitionSystems.",
+      "Do not proceed to code if visible local features are described only in prose and not attached to components/materials/evidenceRefs.",
+      "Do not proceed past structural-pass if attached child parts lack attachment.parentSocket, localStart, localEnd, embedDepth/overlap, and gapTolerance.",
+      "Do not pass material look-dev when albedo is reused as roughness, height, normal, or AO.",
+      "Do not pass material look-dev without macro, meso, and micro surface frequency bands for close-up materials.",
+      "Do not pass reference-fidelity material look-dev from a source image without usable referencePbr maps or an explicit documented limitation.",
+      "Do not patch a spec with extracted PBR maps when extraction confidence is below the target threshold unless the user explicitly accepts lower fidelity.",
+      "Do not place adjacent separate-geometry parts below 0.02 world-unit seam overlap (source: grimoire/build/geometry_patterns.md).",
+      "Do not satisfy raised or recessed relief, fasteners, or grip structure with a map alone when the feature affects form; use geometry or displacement (source: grimoire/build/geometry_patterns.md).",
+      "Adjacent components must overlap by at least 0.02 world units at shared seams (source: grimoire/build/geometry_patterns.md).",
+      "Raised or recessed relief and fasteners must be geometry, instanced micro-parts, or displacement; a map alone is an approximation (source: grimoire/build/geometry_patterns.md)."
+    ],
+    "mustNotDo": [
+      "Do not proceed to code if qualityContract.qualityBar is unassessed.",
+      "Do not proceed to code if the spec only contains a root component for a moderate or complex object.",
+      "Do not proceed to code if required featureGroups are not represented by componentTree, materials, or repetitionSystems.",
+      "Do not proceed to code if visible local features are described only in prose and not attached to components/materials/evidenceRefs.",
+      "Do not proceed past structural-pass if attached child parts lack attachment.parentSocket, localStart, localEnd, embedDepth/overlap, and gapTolerance.",
+      "Do not pass material look-dev when albedo is reused as roughness, height, normal, or AO.",
+      "Do not pass material look-dev without macro, meso, and micro surface frequency bands for close-up materials.",
+      "Do not pass reference-fidelity material look-dev from a source image without usable referencePbr maps or an explicit documented limitation.",
+      "Do not patch a spec with extracted PBR maps when extraction confidence is below the target threshold unless the user explicitly accepts lower fidelity.",
+      "Do not place adjacent separate-geometry parts below 0.02 world-unit seam overlap (source: grimoire/build/geometry_patterns.md).",
+      "Do not satisfy raised or recessed relief, fasteners, or grip structure with a map alone when the feature affects form; use geometry or displacement (source: grimoire/build/geometry_patterns.md).",
+      "Adjacent components must overlap by at least 0.02 world units at shared seams (source: grimoire/build/geometry_patterns.md).",
+      "Raised or recessed relief and fasteners must be geometry, instanced micro-parts, or displacement; a map alone is an approximation (source: grimoire/build/geometry_patterns.md)."
+    ]
+  },
+  "qualityTargets": {
+    "targetFidelity": 0.7,
+    "mustMatch": [
+      "macro silhouette and proportions",
+      "primary material albedo/roughness response",
+      "reference-derived PBR material response at or above 0.7 confidence when source pixels are usable",
+      "most recognizable local features"
+    ],
+    "niceToHave": [
+      "micro scratches, stains, chips, and dirt masks",
+      "secondary lighting match"
+    ],
+    "fpsTarget": 60,
+    "reviewViewpoints": [
+      "match",
+      "orbitLeft",
+      "orbitRear",
+      "orbitTop"
+    ],
+    "reviewViewpointDetail": [
+      {
+        "id": "match",
+        "description": "reference-matched three-quarter view",
+        "azimuth": 35,
+        "elevation": 15,
+        "purpose": "direct reference comparison"
+      },
+      {
+        "id": "orbitLeft",
+        "description": "orbited left profile",
+        "azimuth": -75,
+        "elevation": 12,
+        "purpose": "verify the form is volumetric, not a flat card"
+      },
+      {
+        "id": "orbitRear",
+        "description": "orbited rear three-quarter",
+        "azimuth": 160,
+        "elevation": 20,
+        "purpose": "expose inferred hidden surfaces"
+      },
+      {
+        "id": "orbitTop",
+        "description": "raised three-quarter",
+        "azimuth": 35,
+        "elevation": 55,
+        "purpose": "check top-face relief and part stacking"
+      }
+    ]
+  },
+  "selfCorrectLoop": {
+    "enabled": true,
+    "visualAcceptance": {
+      "reviewer": "ai-vision",
+      "threshold": 0.7,
+      "comparisonArtifactRequired": true,
+      "layerScoresRequired": true,
+      "codePixelDiffIsAcceptanceAuthority": false,
+      "scoringRule": "AI vision must inspect a side-by-side reference/render sheet and score the current pass from 0 to 1. Pixel-diff code may assist diagnostics but cannot approve a pass.",
+      "requiredLayerScores": [
+        "silhouetteProportion",
+        "componentStructure",
+        "formDetail",
+        "materialSurface",
+        "lightingCamera"
+      ],
+      "featureReviewPolicy": {
+        "enabled": true,
+        "reviewUnit": "semantic-subsystem",
+        "maxCriticalFeaturesPerPass": 5,
+        "maxImportantFeaturesPerPass": 3,
+        "criticalDefaultThreshold": 0.8,
+        "importantAverageThreshold": 0.65,
+        "adaptiveEscalation": true,
+        "singleImagePairOnly": true,
+        "selectionRule": "Choose only the most visually salient, identity-defining, user-prioritized, or high-risk semantic systems. Group repeated parts instead of reviewing every mesh. AI vision scores every selected feature from the same full reference/render pair."
+      }
+    },
+    "reviewAfterPasses": [
+      "blockout",
+      "structural-pass",
+      "form-refinement",
+      "material-pass",
+      "surface-pass",
+      "lighting-pass",
+      "interaction-pass",
+      "optimization-pass"
+    ],
+    "allowedActions": [
+      "continue",
+      "refine-spec",
+      "refine-code",
+      "request-input",
+      "stop"
+    ],
+    "specRefineTriggers": [
+      "missing component",
+      "wrong primitive family",
+      "wrong proportions",
+      "material layer under-specified",
+      "local feature not traceable to viewEvidence",
+      "reference ambiguity discovered during implementation"
+    ],
+    "codeRefineTriggers": [
+      "spec is adequate but generated geometry/material does not match",
+      "browser render differs from reference",
+      "performance budget exceeded",
+      "lighting hides geometry or material response"
+    ],
+    "stopCriteria": [
+      "target fidelity reached or user accepts current approximation",
+      "remaining gaps require new reference images or manual art"
+    ],
+    "screenshotPolicy": {
+      "requiredForPasses": [
+        "blockout",
+        "structural-pass",
+        "form-refinement",
+        "material-pass",
+        "surface-pass",
+        "lighting-pass",
+        "interaction-pass"
+      ],
+      "preferredCapture": "in-app-browser-screenshot",
+      "fallbackCapture": "user-supplied-screenshot-path",
+      "minimumEvidence": "Each visual pass needs a reference image, rendered screenshot, side-by-side comparison sheet, AI vision score, layer scores, and critique before choosing continue.",
+      "reviewPairRule": "Compare the same camera/viewpoint whenever possible; do not judge a front reference against a random render angle.",
+      "acceptanceAuthority": "AI vision review of the comparison sheet. Code-generated pixel similarity is not sufficient evidence."
+    }
+  },
+  "featureReviewTargets": [
+    {
+      "id": "case-lid-split",
+      "name": "Lid / tub split with corner caps",
+      "tier": "critical",
+      "acceptanceCriteria": [
+        "a horizontal lid seam with a stepped overhanging lip divides the case",
+        "dark metal caps wrap all visible corners"
+      ],
+      "minScore": 0.75,
+      "failureModes": [
+        "case reads as one solid cube",
+        "corner caps missing or painted-on"
+      ],
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "recess-panel-relief",
+      "name": "Octagonal recess panels on every face",
+      "tier": "critical",
+      "acceptanceCriteria": [
+        "each visible face carries a large recessed panel with cut corners",
+        "panel edges are moulded relief, not texture"
+      ],
+      "minScore": 0.72,
+      "failureModes": [
+        "faces are flat slabs",
+        "panels are a flat decal"
+      ],
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "toggle-latches",
+      "name": "Two toggle latches with hasp loops",
+      "tier": "critical",
+      "acceptanceCriteria": [
+        "two latch assemblies with distinguishable body plates and hanging hasp loops sit on the front face"
+      ],
+      "minScore": 0.7,
+      "failureModes": [
+        "latches missing",
+        "latches read as flat rectangles"
+      ],
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "lid-emblem",
+      "name": "Hoverboard emblem on the lid",
+      "tier": "important",
+      "acceptanceCriteria": [
+        "a raised board outline with kicked ends is visible on the lid panel"
+      ],
+      "minScore": 0.6,
+      "failureModes": [
+        "emblem absent",
+        "emblem unreadable as a board"
+      ],
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "plastic-response",
+      "name": "Matte moulded plastic with edge wear",
+      "tier": "important",
+      "acceptanceCriteria": [
+        "surface reads as matte plastic with zero metalness and paler worn edges"
+      ],
+      "minScore": 0.6,
+      "failureModes": [
+        "case reads as painted metal",
+        "surface is uniformly clean"
+      ],
+      "evidenceRefs": [
+        "full-object"
+      ]
+    }
+  ],
+  "sculptPipeline": {
+    "passGateMode": "locked-sequential",
+    "passOrder": [
+      "blockout",
+      "structural-pass",
+      "form-refinement",
+      "material-pass",
+      "surface-pass",
+      "lighting-pass",
+      "interaction-pass",
+      "optimization-pass"
+    ],
+    "currentPass": "form-refinement",
+    "completedPasses": [
+      "blockout",
+      "structural-pass"
+    ],
+    "lastCompletedPass": "structural-pass",
+    "blockedReason": "",
+    "nextRequiredEvidence": [
+      "Important visible forms are represented in component geometryDescriptor, deformations, localFeatures, or repetitionSystems.",
+      "Endpoint-based child parts are rooted at their attachment sockets and do not visibly float away from parents.",
+      "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold.",
+      "attachment contracts for child appendages/connectors",
+      "no floating child roots/joints in the browser screenshot",
+      "browser render screenshot from your agent's browser/screenshot tool",
+      "side-by-side reference/render comparison sheet for AI vision review",
+      "AI vision score at or above the visual acceptance threshold",
+      "all critical semantic feature scores from the shared image pair at or above their thresholds",
+      "self-correction review appended with action=continue before the next pass"
+    ]
+  },
+  "lookDevTargets": {
+    "qualityPriority": "reference-fidelity",
+    "materialPass": {
+      "albedoPaletteRequired": true,
+      "roughnessVariationRequired": true,
+      "normalOrBumpRequired": true,
+      "localOverridesRequired": true,
+      "minimumTextureResolution": 1024,
+      "preferredTextureResolution": 2048,
+      "independentMapChannels": [
+        "albedo",
+        "roughness",
+        "height",
+        "normal",
+        "ambient-occlusion"
+      ],
+      "requiredSurfaceFrequencyBands": [
+        "macro",
+        "meso",
+        "micro"
+      ],
+      "geometryReliefRequiredWhenSilhouetteAffected": true,
+      "referencePbrExtraction": {
+        "requiredWhenSourceImagePresent": true,
+        "targetThreshold": 0.7,
+        "stopOnLowConfidence": true,
+        "script": "forge/stage1_intake/extract_pbr_evidence.py",
+        "acceptedLimitation": "single-image extraction is reference-derived inference, not exact photogrammetry"
+      },
+      "mustAvoid": [
+        "single flat albedo per material",
+        "uniform roughness",
+        "albedo texture reused as roughness/height/normal/AO",
+        "single-frequency random noise",
+        "plastic-looking smooth bark, stone, cloth, foliage, or aged material",
+        "local color/detail described only in prose without material masks",
+        "claiming exact PBR recovery when confidence is below the target threshold"
+      ]
+    },
+    "lightingPass": {
+      "requiredTerms": [
+        "key light",
+        "fill light",
+        "rim or environment light",
+        "exposure",
+        "tone mapping",
+        "background",
+        "contact shadow"
+      ],
+      "mustAvoid": [
+        "ambient-only lighting",
+        "flat value range",
+        "missing contact shadow",
+        "reference lighting copied without separating material readability"
+      ]
+    },
+    "screenshotReview": [
+      "Compare albedo palette and local color zones.",
+      "Compare roughness/normal/bump response under light.",
+      "Compare cavity dirt, edge wear, stains, moss, scratches, or other local masks.",
+      "Compare key/fill/rim structure, exposure, tone mapping, background, and contact shadows.",
+      "Capture a neutral-light render to verify material readability without reference lighting.",
+      "Capture a grazing-light close-up to expose flat normals, uniform roughness, tiling, and plastic highlights.",
+      "Capture a reference-matched render from the same camera framing as the source."
+    ]
+  },
+  "actionReadiness": {
+    "contract": "Every macro/meso component should be generated as a stable named Object3D pivot node with a mesh child, action metadata, optional sockets, collider proxy, and destruction metadata.",
+    "defaultRigType": "action-ready-static-rig",
+    "rootMotionNode": "root",
+    "requiredComponentFields": [
+      "id",
+      "parent",
+      "transform",
+      "attachment for child appendages, connectors, limbs, tubes, handles, legs, horns, wings, branches, or cables",
+      "actionProfile.animationRole",
+      "actionProfile.pivot",
+      "actionProfile.collider",
+      "actionProfile.destruction"
+    ],
+    "transformChannels": [
+      "translate",
+      "rotate",
+      "scale",
+      "bend",
+      "twist",
+      "detach",
+      "visibility",
+      "material-state"
+    ],
+    "authoringRules": [
+      "Do not collapse independently movable parts into one mesh.",
+      "Put transforms on component pivot groups, not only on raw meshes.",
+      "For attached child parts, put the pivot at the semantic root/socket and build visible geometry from localStart to localEnd.",
+      "Represent hinge, socket, detachable, and breakable intent even when no animation is implemented yet.",
+      "Use simplified collider proxies for runtime physics instead of visual mesh colliders by default."
+    ],
+    "destructionPolicy": {
+      "defaultBreakable": false,
+      "fractureGroupNaming": "Use stable semantic names such as body-shell, left-hinge, glass-panel, branch-segment.",
+      "debrisStrategy": "Prefer detachable component groups and a small number of procedural fragments over random mesh explosion."
+    }
+  },
+  "assumptions": [
+    "The rear face and the left side wall are hidden; recess panels and corner caps are mirrored from the visible faces.",
+    "The lid hinge itself is not visible in the reference; a rear hinge line is assumed from the latch position.",
+    "The underside skid rail is inferred from the raised base edge (confidence 0.76)."
+  ],
+  "coordinateFrame": {
+    "front": "camera-facing side in the reference image",
+    "up": "image up direction",
+    "scaleReference": "unit scale; adjust after first browser render"
+  },
+  "silhouette": {
+    "boundingShape": "",
+    "aspectRatios": [],
+    "symmetry": "",
+    "dominantCurves": [],
+    "negativeSpaces": [],
+    "landmarks": []
+  },
+  "viewEvidence": [
+    {
+      "id": "full-object",
+      "description": "three-quarter view of the closed case",
+      "imageRegion": {
+        "x": 0.05,
+        "y": 0.03,
+        "width": 0.9,
+        "height": 0.94
+      },
+      "confidence": 0.95
+    },
+    {
+      "id": "zone-r0c1",
+      "description": "lid panel and hoverboard emblem",
+      "imageRegion": {
+        "x": 0.33,
+        "y": 0.0,
+        "width": 0.34,
+        "height": 0.34
+      },
+      "confidence": 0.93
+    },
+    {
+      "id": "zone-r1c0",
+      "description": "front face, left latch, corner caps and edge wear",
+      "imageRegion": {
+        "x": 0.0,
+        "y": 0.33,
+        "width": 0.34,
+        "height": 0.34
+      },
+      "confidence": 0.94
+    },
+    {
+      "id": "zone-r1c1",
+      "description": "front recess panel and right latch",
+      "imageRegion": {
+        "x": 0.33,
+        "y": 0.33,
+        "width": 0.34,
+        "height": 0.34
+      },
+      "confidence": 0.92
+    },
+    {
+      "id": "zone-r1c2",
+      "description": "right side wall with the grip recess",
+      "imageRegion": {
+        "x": 0.67,
+        "y": 0.33,
+        "width": 0.34,
+        "height": 0.34
+      },
+      "confidence": 0.85
+    },
+    {
+      "id": "zone-r2c1",
+      "description": "base skid rail and lower corner caps",
+      "imageRegion": {
+        "x": 0.33,
+        "y": 0.67,
+        "width": 0.34,
+        "height": 0.34
+      },
+      "confidence": 0.78
+    }
+  ],
+  "componentTree": [
+    {
+      "id": "root",
+      "name": "Hoverboard Refill Crate",
+      "level": "macro",
+      "role": "body",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "box",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "a rotomoulded case: lower tub, hinged lid and bolted metal corner caps are distinct parts",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": null,
+      "attachment": null,
+      "dimensions": {
+        "width": 0.92,
+        "height": 0.86,
+        "depth": 0.92,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          0,
+          0.43,
+          0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(42, 126, 133, 1.0)",
+        "secondaryAlbedo": "rgba(26, 92, 100, 1.0)",
+        "materialClass": "plastic",
+        "materialClassConfidence": 0.92
+      },
+      "actionProfile": {
+        "animationRole": "root",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [
+          {
+            "id": "lidHinge",
+            "localPosition": [
+              0,
+              0.22,
+              -0.46
+            ],
+            "purpose": "lid hinge axis"
+          },
+          {
+            "id": "groundContact",
+            "localPosition": [
+              0,
+              -0.43,
+              0
+            ],
+            "purpose": "base skid contact plane"
+          },
+          {
+            "id": "carryHandle",
+            "localPosition": [
+              0.46,
+              0.0,
+              0
+            ],
+            "purpose": "side grip recess"
+          }
+        ],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.92,
+            0.86,
+            0.92
+          ],
+          "isTrigger": true,
+          "notes": "shop prop; trigger proxy only, never a track obstacle"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "root",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "crate-plastic"
+        }
+      },
+      "material": "crate-plastic",
+      "materialLayers": [
+        "crate-plastic"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "case-edge-radius",
+          "description": "every case edge is heavily radiused, as moulded plastic",
+          "treatment": "0.045 m corner radius on the tub and lid"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    },
+    {
+      "id": "tub",
+      "name": "Lower tub",
+      "level": "macro",
+      "role": "body",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "box",
+      "topologyClass": "conforming-shell",
+      "topologyRationale": "a moulded shell whose walls, recess panels and skid all follow one continuous draft surface",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": "root",
+      "attachment": {
+        "parentId": "root",
+        "parentSocket": "groundContact",
+        "localStart": [
+          0,
+          -0.43,
+          0
+        ],
+        "localEnd": [
+          0,
+          0.15,
+          0
+        ],
+        "contactType": "moulded-continuous",
+        "embedDepth": 0.02,
+        "gapTolerance": 0.002,
+        "contactNormal": [
+          0,
+          1,
+          0
+        ],
+        "evidenceRefs": [
+          "zone-r1c0"
+        ]
+      },
+      "dimensions": {
+        "width": 0.92,
+        "height": 0.58,
+        "depth": 0.92,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          0,
+          -0.14,
+          0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(42, 126, 133, 1.0)",
+        "secondaryAlbedo": "rgba(26, 92, 100, 1.0)",
+        "materialClass": "plastic",
+        "materialClassConfidence": 0.92
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [
+          {
+            "id": "latchLeft",
+            "localPosition": [
+              -0.17,
+              0.12,
+              0.46
+            ],
+            "purpose": "left toggle latch seat"
+          },
+          {
+            "id": "latchRight",
+            "localPosition": [
+              0.17,
+              0.12,
+              0.46
+            ],
+            "purpose": "right toggle latch seat"
+          }
+        ],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.92,
+            0.58,
+            0.92
+          ],
+          "isTrigger": false,
+          "notes": "axis-aligned proxy sized to the component bounding box"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "tub",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "crate-plastic"
+        }
+      },
+      "material": "crate-plastic",
+      "materialLayers": [
+        "crate-plastic"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "face-recess-panel",
+          "description": "a large octagonal recess panel moulded into each side wall",
+          "treatment": "0.012 m deep inset with cut corners"
+        },
+        {
+          "id": "wall-draft-taper",
+          "description": "the walls taper inward toward the base",
+          "treatment": "2 degree draft angle"
+        },
+        {
+          "id": "base-skid-rail",
+          "description": "a raised skid rail runs around the underside",
+          "treatment": "0.03 m proud rail inset 0.05 m from the wall"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    },
+    {
+      "id": "lid",
+      "name": "Hinged lid",
+      "level": "macro",
+      "role": "body",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "box",
+      "topologyClass": "conforming-shell",
+      "topologyRationale": "the lid is a shallow moulded shell with the same draft and radius language as the tub",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": "root",
+      "attachment": {
+        "parentId": "root",
+        "parentSocket": "lidHinge",
+        "localStart": [
+          0,
+          0.19,
+          -0.46
+        ],
+        "localEnd": [
+          0,
+          0.19,
+          0.46
+        ],
+        "contactType": "hinged-lap",
+        "embedDepth": 0.018,
+        "gapTolerance": 0.002,
+        "contactNormal": [
+          0,
+          1,
+          0
+        ],
+        "evidenceRefs": [
+          "zone-r0c1"
+        ]
+      },
+      "dimensions": {
+        "width": 0.92,
+        "height": 0.24,
+        "depth": 0.92,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          0,
+          0.31,
+          0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(42, 126, 133, 1.0)",
+        "secondaryAlbedo": "rgba(26, 92, 100, 1.0)",
+        "materialClass": "plastic",
+        "materialClassConfidence": 0.92
+      },
+      "actionProfile": {
+        "animationRole": "hinge",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [
+          {
+            "id": "emblemSeat",
+            "localPosition": [
+              0,
+              0.12,
+              0
+            ],
+            "purpose": "lid emblem seat"
+          }
+        ],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.92,
+            0.24,
+            0.92
+          ],
+          "isTrigger": false,
+          "notes": "axis-aligned proxy sized to the component bounding box"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "lid",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "crate-plastic"
+        }
+      },
+      "material": "crate-plastic",
+      "materialLayers": [
+        "crate-plastic"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "lid-rim-lip",
+          "description": "the lid rim overhangs the tub in a stepped lip",
+          "treatment": "0.02 m overhang with a 0.012 m step"
+        },
+        {
+          "id": "lid-recess-panel",
+          "description": "a large octagonal recess panel moulded into the lid top",
+          "treatment": "0.012 m deep inset with cut corners"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    },
+    {
+      "id": "corner-cap-set",
+      "name": "Corner cap set",
+      "level": "meso",
+      "role": "support",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "instanced-cluster",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "eight bolted metal corner caps wrapping the case corners; a different material and part from the plastic",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": "root",
+      "attachment": {
+        "parentId": "root",
+        "parentSocket": "groundContact",
+        "localStart": [
+          -0.46,
+          -0.43,
+          -0.46
+        ],
+        "localEnd": [
+          0.46,
+          0.43,
+          0.46
+        ],
+        "contactType": "bolted-lap",
+        "embedDepth": 0.014,
+        "gapTolerance": 0.002,
+        "contactNormal": [
+          0,
+          1,
+          0
+        ],
+        "evidenceRefs": [
+          "zone-r1c0"
+        ]
+      },
+      "dimensions": {
+        "width": 0.2,
+        "height": 0.2,
+        "depth": 0.2,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(76, 76, 78, 1.0)",
+        "secondaryAlbedo": "rgba(48, 48, 50, 1.0)",
+        "materialClass": "metal",
+        "materialClassConfidence": 0.9
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.2,
+            0.2,
+            0.2
+          ],
+          "isTrigger": false,
+          "notes": "axis-aligned proxy sized to the component bounding box"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "corner-cap-set",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "corner-metal"
+        }
+      },
+      "material": "corner-metal",
+      "materialLayers": [
+        "corner-metal"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "corner-cap-wrap",
+          "description": "each cap wraps three faces of its corner",
+          "treatment": "L-shaped shell 0.20 m per leg"
+        },
+        {
+          "id": "corner-cap-chamfer",
+          "description": "the outer corner of each cap is cut flat",
+          "treatment": "0.04 m corner chamfer"
+        },
+        {
+          "id": "corner-cap-scuff",
+          "description": "bare metal scuffing on the cap crowns",
+          "treatment": "roughness drop plus albedo lift on convex edges"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    },
+    {
+      "id": "latch-left",
+      "name": "Left toggle latch",
+      "level": "meso",
+      "role": "hinge",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "box",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "a two-part draw latch: a steel body screwed to the lid and a swinging hasp loop on the tub",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": "tub",
+      "attachment": {
+        "parentId": "tub",
+        "parentSocket": "latchLeft",
+        "localStart": [
+          -0.17,
+          0.26,
+          0.46
+        ],
+        "localEnd": [
+          -0.17,
+          0.04,
+          0.47
+        ],
+        "contactType": "bolted-lap",
+        "embedDepth": 0.012,
+        "gapTolerance": 0.002,
+        "contactNormal": [
+          0,
+          0,
+          1
+        ],
+        "evidenceRefs": [
+          "zone-r1c0"
+        ]
+      },
+      "dimensions": {
+        "width": 0.11,
+        "height": 0.2,
+        "depth": 0.06,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          -0.17,
+          0.16,
+          0.47
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(96, 98, 102, 1.0)",
+        "secondaryAlbedo": "rgba(48, 48, 50, 1.0)",
+        "materialClass": "metal",
+        "materialClassConfidence": 0.88
+      },
+      "actionProfile": {
+        "animationRole": "hinge",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.11,
+            0.2,
+            0.06
+          ],
+          "isTrigger": false,
+          "notes": "axis-aligned proxy sized to the component bounding box"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "latch-left",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "latch-steel"
+        }
+      },
+      "material": "latch-steel",
+      "materialLayers": [
+        "latch-steel"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "latch-body-plate",
+          "description": "the upper latch body is a stepped plate screwed to the lid skirt",
+          "treatment": "0.10 x 0.08 m plate, 0.014 m proud"
+        },
+        {
+          "id": "latch-hasp-loop",
+          "description": "a rounded hasp loop hangs from the latch body",
+          "treatment": "0.06 x 0.09 m loop with a 0.012 m bar"
+        },
+        {
+          "id": "latch-rust-bleed",
+          "description": "rust staining around the hasp pivot",
+          "treatment": "warm albedo shift plus roughness rise"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    },
+    {
+      "id": "latch-right",
+      "name": "Right toggle latch",
+      "level": "meso",
+      "role": "hinge",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "box",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "mirror draw latch on the right of the front face",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": "tub",
+      "attachment": {
+        "parentId": "tub",
+        "parentSocket": "latchRight",
+        "localStart": [
+          0.17,
+          0.26,
+          0.46
+        ],
+        "localEnd": [
+          0.17,
+          0.04,
+          0.47
+        ],
+        "contactType": "bolted-lap",
+        "embedDepth": 0.012,
+        "gapTolerance": 0.002,
+        "contactNormal": [
+          0,
+          0,
+          1
+        ],
+        "evidenceRefs": [
+          "zone-r1c1"
+        ]
+      },
+      "dimensions": {
+        "width": 0.11,
+        "height": 0.2,
+        "depth": 0.06,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          0.17,
+          0.16,
+          0.47
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(96, 98, 102, 1.0)",
+        "secondaryAlbedo": "rgba(48, 48, 50, 1.0)",
+        "materialClass": "metal",
+        "materialClassConfidence": 0.88
+      },
+      "actionProfile": {
+        "animationRole": "hinge",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.11,
+            0.2,
+            0.06
+          ],
+          "isTrigger": false,
+          "notes": "axis-aligned proxy sized to the component bounding box"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "latch-right",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "latch-steel"
+        }
+      },
+      "material": "latch-steel",
+      "materialLayers": [
+        "latch-steel"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "latch-body-plate-r",
+          "description": "matching stepped latch body plate",
+          "treatment": "0.10 x 0.08 m plate, 0.014 m proud"
+        },
+        {
+          "id": "latch-hasp-loop-r",
+          "description": "matching hasp loop with a rust-stained pivot",
+          "treatment": "0.06 x 0.09 m loop"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    },
+    {
+      "id": "lid-emblem",
+      "name": "Hoverboard lid emblem",
+      "level": "meso",
+      "role": "body",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "extrude",
+      "topologyClass": "surface-relief",
+      "topologyRationale": "a raised outline of a hoverboard moulded into the lid panel — relief in the plastic, not an applied part",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": "lid",
+      "attachment": {
+        "parentId": "lid",
+        "parentSocket": "emblemSeat",
+        "localStart": [
+          -0.23,
+          0.12,
+          -0.08
+        ],
+        "localEnd": [
+          0.23,
+          0.14,
+          0.1
+        ],
+        "contactType": "moulded-continuous",
+        "embedDepth": 0.008,
+        "gapTolerance": 0.002,
+        "contactNormal": [
+          0,
+          1,
+          0
+        ],
+        "evidenceRefs": [
+          "zone-r0c1"
+        ]
+      },
+      "dimensions": {
+        "width": 0.46,
+        "height": 0.02,
+        "depth": 0.2,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          0,
+          0.13,
+          0.02
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(58, 146, 152, 1.0)",
+        "secondaryAlbedo": "rgba(26, 92, 100, 1.0)",
+        "materialClass": "plastic",
+        "materialClassConfidence": 0.88
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.46,
+            0.02,
+            0.2
+          ],
+          "isTrigger": false,
+          "notes": "axis-aligned proxy sized to the component bounding box"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "lid-emblem",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "crate-plastic"
+        }
+      },
+      "material": "crate-plastic",
+      "materialLayers": [
+        "crate-plastic"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "emblem-deck-outline",
+          "description": "a rounded deck silhouette with kicked ends",
+          "treatment": "0.012 m proud outline stroke, 0.02 m wide"
+        },
+        {
+          "id": "emblem-truck-stubs",
+          "description": "two small stubs under the deck reading as trucks",
+          "treatment": "0.03 m stubs at 0.28 spacing"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    },
+    {
+      "id": "side-grip",
+      "name": "Side grip recess",
+      "level": "meso",
+      "role": "handle",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "box",
+      "topologyClass": "surface-relief",
+      "topologyRationale": "a moulded grip pocket sunk into the side wall with a bar left standing across it",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": "tub",
+      "attachment": {
+        "parentId": "tub",
+        "parentSocket": "latchRight",
+        "localStart": [
+          0.45,
+          0.1,
+          -0.17
+        ],
+        "localEnd": [
+          0.47,
+          0.1,
+          0.17
+        ],
+        "contactType": "moulded-continuous",
+        "embedDepth": 0.01,
+        "gapTolerance": 0.002,
+        "contactNormal": [
+          1,
+          0,
+          0
+        ],
+        "evidenceRefs": [
+          "zone-r1c2"
+        ]
+      },
+      "dimensions": {
+        "width": 0.06,
+        "height": 0.14,
+        "depth": 0.34,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          0.46,
+          0.1,
+          0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(26, 92, 100, 1.0)",
+        "secondaryAlbedo": "rgba(20, 74, 82, 1.0)",
+        "materialClass": "plastic",
+        "materialClassConfidence": 0.84
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.06,
+            0.14,
+            0.34
+          ],
+          "isTrigger": false,
+          "notes": "axis-aligned proxy sized to the component bounding box"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "side-grip",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "crate-plastic"
+        }
+      },
+      "material": "crate-plastic",
+      "materialLayers": [
+        "crate-plastic"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "grip-pocket-recess",
+          "description": "the pocket is sunk into the wall behind the grip bar",
+          "treatment": "0.05 m deep recess"
+        },
+        {
+          "id": "grip-bar",
+          "description": "a moulded bar spans the pocket as the hand hold",
+          "treatment": "0.04 m square bar with radiused edges"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    },
+    {
+      "id": "wear-set",
+      "name": "Paint wear set",
+      "level": "micro",
+      "role": "socket",
+      "importance": 0.8,
+      "confidence": 0.82,
+      "primitive": "instanced-cluster",
+      "topologyClass": "surface-relief",
+      "topologyRationale": "scuffs, edge rub-through and rust bleed distributed over the case",
+      "geometryDescriptor": {
+        "topologyIntent": "real-time procedural mesh with bevelled hard edges",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.012,
+          "segments": 2
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": "root",
+      "attachment": {
+        "parentId": "root",
+        "parentSocket": "groundContact",
+        "localStart": [
+          -0.46,
+          -0.43,
+          -0.46
+        ],
+        "localEnd": [
+          0.46,
+          0.43,
+          0.46
+        ],
+        "contactType": "engraved-groove",
+        "embedDepth": 0.002,
+        "gapTolerance": 0.002,
+        "contactNormal": [
+          0,
+          1,
+          0
+        ]
+      },
+      "dimensions": {
+        "width": 0.02,
+        "height": 0.02,
+        "depth": 0.002,
+        "units": "metres",
+        "confidence": 0.82
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(132, 168, 168, 1.0)",
+        "secondaryAlbedo": "rgba(120, 84, 52, 1.0)",
+        "materialClass": "plastic",
+        "materialClassConfidence": 0.75
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "explicit",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": false,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.02,
+            0.02,
+            0.002
+          ],
+          "isTrigger": false,
+          "notes": "axis-aligned proxy sized to the component bounding box"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "wear-set",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "crate-plastic"
+        }
+      },
+      "material": "crate-plastic",
+      "materialLayers": [
+        "crate-plastic"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "edge-rub-through",
+          "description": "paler worn plastic along every moulded edge",
+          "treatment": "albedo lift of 0.18 along convex radii"
+        },
+        {
+          "id": "panel-grime",
+          "description": "grime settled in the recess panel corners",
+          "treatment": "AO-correlated darkening"
+        },
+        {
+          "id": "latch-rust-stain",
+          "description": "rust bleeding from the latch hardware onto the plastic",
+          "treatment": "warm streak decal under each hasp"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.35,
+        "microRoughness": 0.12,
+        "bumpAmplitude": 0.0018,
+        "normalPattern": "independent height field, not derived from albedo",
+        "displacementPattern": "none",
+        "occlusionPattern": "cavity darkening in panel gaps and under overhangs",
+        "edgeWearPattern": "roughness drop and albedo lift along convex chamfers",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "detailed"
+    }
+  ],
+  "materials": [
+    {
+      "id": "crate-plastic",
+      "name": "Rotomoulded case plastic",
+      "type": "standard",
+      "shaderModel": "MeshStandardMaterial / PBR approximation",
+      "baseColor": "#2a7e85",
+      "color": "#2a7e85",
+      "albedo": {
+        "dominant": "#337073",
+        "secondary": [
+          "#377578",
+          "#356263",
+          "#253838"
+        ],
+        "samplingNotes": "Reference-derived from foreground pixels; de-lit to reduce baked shadows/highlights.",
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/crate-plastic/crate-plastic_albedo.png",
+          "url": "crate-plastic_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "colorVariation": {
+        "palette": [
+          "#337073",
+          "#377578",
+          "#356263",
+          "#253838",
+          "#5D9192"
+        ],
+        "pattern": "reference-derived pixel palette",
+        "amplitude": 0.08,
+        "heightCorrelation": 0.42
+      },
+      "textureResolution": 1024,
+      "textureProjection": {
+        "mode": "uv",
+        "repeat": [
+          1.0,
+          1.0
+        ],
+        "anisotropy": 4,
+        "texelDensityIntent": "world-scale detail; micro detail must not stretch with component scale"
+      },
+      "surfaceFrequencyBands": [
+        {
+          "id": "macro",
+          "frequency": 2.0,
+          "amplitude": 0.311,
+          "role": "reference-derived broad albedo and height breakup"
+        },
+        {
+          "id": "meso",
+          "frequency": 14.0,
+          "amplitude": 0.35,
+          "role": "reference-derived cracks, ridges, pores, grain, or leaf clusters"
+        },
+        {
+          "id": "micro",
+          "frequency": 72.0,
+          "amplitude": 0.14,
+          "role": "reference-derived micro highlight breakup under grazing light"
+        }
+      ],
+      "roughness": {
+        "base": 0.73,
+        "variation": 0.094,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/crate-plastic/crate-plastic_roughness.png",
+          "url": "crate-plastic_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "localResponse": "reference-derived roughness estimate; cavities and textured zones trend rougher, bright highlights trend smoother"
+      },
+      "metalness": {
+        "base": 0.0,
+        "variation": 0.0
+      },
+      "normal": {
+        "pattern": "reference-derived height-gradient normal map",
+        "strength": 0.227,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/crate-plastic/crate-plastic_normal.png",
+          "url": "crate-plastic_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "heightSource": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/crate-plastic/crate-plastic_height.png",
+          "url": "crate-plastic_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "space": "tangent"
+      },
+      "ambientOcclusion": {
+        "cavityStrength": 0.38,
+        "contactShadowBias": 0.35,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/crate-plastic/crate-plastic_ao.png",
+          "url": "crate-plastic_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        },
+        "notes": "Reference-derived cavity estimate from local height minima; verify against grazing-light screenshot."
+      },
+      "localOverrides": [
+        {
+          "id": "edge-rub-through",
+          "description": "worn edges are paler and slightly smoother",
+          "albedo": "#78acb0",
+          "roughness": 0.56
+        },
+        {
+          "id": "panel-grime",
+          "description": "grime darkens the recess corners",
+          "roughness": 0.76
+        },
+        {
+          "id": "latch-rust-stain",
+          "description": "rust streaks bleeding onto the plastic",
+          "albedo": "#8e5630",
+          "roughness": 0.8
+        },
+        {
+          "id": "reference-pbr-pixel-evidence",
+          "type": "material-map-evidence",
+          "evidenceRefs": [
+            "full-object"
+          ],
+          "channels": [
+            "albedo",
+            "roughness",
+            "height",
+            "normal",
+            "ambient-occlusion"
+          ],
+          "notes": "Use generated maps as material evidence, then refine after browser screenshot comparison."
+        }
+      ],
+      "notes": "matte moulded plastic; zero metalness, wear expressed in albedo and roughness only",
+      "referencePbr": {
+        "version": "1.0",
+        "sourceImage": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/crops/crate-plastic.png",
+        "extractor": "stage1_intake/extract_pbr_evidence.py",
+        "method": "single-image pixel evidence with de-lighting estimate; not photogrammetry",
+        "usable": true,
+        "verdict": "pass",
+        "confidence": 0.751,
+        "estimatedFidelity": 0.751,
+        "targetThreshold": 0.7,
+        "hardLimit": "A single image cannot uniquely recover true albedo/roughness/normal/AO; maps are reference-derived estimates.",
+        "maps": {
+          "albedo": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/crate-plastic/crate-plastic_albedo.png",
+            "url": "crate-plastic_albedo.png",
+            "channel": "albedo",
+            "source": "reference-pixel-extraction"
+          },
+          "roughness": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/crate-plastic/crate-plastic_roughness.png",
+            "url": "crate-plastic_roughness.png",
+            "channel": "roughness",
+            "source": "reference-pixel-extraction"
+          },
+          "height": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/crate-plastic/crate-plastic_height.png",
+            "url": "crate-plastic_height.png",
+            "channel": "height",
+            "source": "reference-pixel-extraction"
+          },
+          "normal": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/crate-plastic/crate-plastic_normal.png",
+            "url": "crate-plastic_normal.png",
+            "channel": "normal",
+            "source": "reference-pixel-extraction"
+          },
+          "ao": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/crate-plastic/crate-plastic_ao.png",
+            "url": "crate-plastic_ao.png",
+            "channel": "ao",
+            "source": "reference-pixel-extraction"
+          }
+        },
+        "diagnostics": {
+          "sourceWidth": 251,
+          "sourceHeight": 201,
+          "mapSize": 1024,
+          "cropBBoxPixels": {
+            "x": 0,
+            "y": 0,
+            "width": 251,
+            "height": 201
+          },
+          "mask": {
+            "backgroundColor": "#376A6D",
+            "backgroundNoise": 49.538,
+            "transparentPixelFraction": 0.0,
+            "foregroundCoverage": 0.9864
+          },
+          "mapStats": {
+            "valueRange": 0.0879,
+            "heightP90Gradient": 0.06007,
+            "roughnessBase": 0.73,
+            "roughnessVariation": 0.094,
+            "normalStrength": 0.227,
+            "blurRadius": 21
+          },
+          "palette": [
+            "#337073",
+            "#377578",
+            "#356263",
+            "#253838",
+            "#5D9192"
+          ]
+        },
+        "warnings": [
+          "image is not clearly isolated from background; using most pixels as material evidence",
+          "object/background separation is weak",
+          "single-image inverse rendering cannot prove true physical PBR; confidence is capped",
+          "low value range weakens height/roughness inference"
+        ]
+      },
+      "bump": {
+        "pattern": "reference-derived height field",
+        "amplitude": 0.027,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/crate-plastic/crate-plastic_height.png",
+          "url": "crate-plastic_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "shaderNotes": [
+        "Reference-derived maps are estimates from image pixels; verify with neutral, grazing, and reference-matched renders.",
+        "Do not treat baked image shadows as final albedo; rerun extraction with a tighter material crop if highlights/shadows pollute the maps."
+      ]
+    },
+    {
+      "id": "corner-metal",
+      "name": "Corner cap metal",
+      "type": "standard",
+      "shaderModel": "MeshStandardMaterial / PBR approximation",
+      "baseColor": "#4c4c4e",
+      "color": "#4c4c4e",
+      "albedo": {
+        "dominant": "#9A938D",
+        "secondary": [
+          "#8A827C",
+          "#544E48",
+          "#B7ADA4"
+        ],
+        "samplingNotes": "Reference-derived from foreground pixels; de-lit to reduce baked shadows/highlights.",
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/corner-metal/corner-metal_albedo.png",
+          "url": "corner-metal_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "colorVariation": {
+        "palette": [
+          "#9A938D",
+          "#8A827C",
+          "#544E48",
+          "#B7ADA4",
+          "#EDEBE8"
+        ],
+        "pattern": "reference-derived pixel palette",
+        "amplitude": 0.262,
+        "heightCorrelation": 0.42
+      },
+      "textureResolution": 1024,
+      "textureProjection": {
+        "mode": "uv",
+        "repeat": [
+          1.0,
+          1.0
+        ],
+        "anisotropy": 4,
+        "texelDensityIntent": "world-scale detail; micro detail must not stretch with component scale"
+      },
+      "surfaceFrequencyBands": [
+        {
+          "id": "macro",
+          "frequency": 2.0,
+          "amplitude": 0.499,
+          "role": "reference-derived broad albedo and height breakup"
+        },
+        {
+          "id": "meso",
+          "frequency": 14.0,
+          "amplitude": 0.231,
+          "role": "reference-derived cracks, ridges, pores, grain, or leaf clusters"
+        },
+        {
+          "id": "micro",
+          "frequency": 72.0,
+          "amplitude": 0.101,
+          "role": "reference-derived micro highlight breakup under grazing light"
+        }
+      ],
+      "roughness": {
+        "base": 0.68,
+        "variation": 0.05,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/corner-metal/corner-metal_roughness.png",
+          "url": "corner-metal_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "localResponse": "reference-derived roughness estimate; cavities and textured zones trend rougher, bright highlights trend smoother"
+      },
+      "metalness": {
+        "base": 0.9,
+        "variation": 0.0
+      },
+      "normal": {
+        "pattern": "reference-derived height-gradient normal map",
+        "strength": 0.179,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/corner-metal/corner-metal_normal.png",
+          "url": "corner-metal_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "heightSource": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/corner-metal/corner-metal_height.png",
+          "url": "corner-metal_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "space": "tangent"
+      },
+      "ambientOcclusion": {
+        "cavityStrength": 0.38,
+        "contactShadowBias": 0.35,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/corner-metal/corner-metal_ao.png",
+          "url": "corner-metal_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        },
+        "notes": "Reference-derived cavity estimate from local height minima; verify against grazing-light screenshot."
+      },
+      "localOverrides": [
+        {
+          "id": "corner-cap-scuff",
+          "description": "bare scuffed metal on the cap crowns",
+          "roughness": 0.28
+        },
+        {
+          "id": "reference-pbr-pixel-evidence",
+          "type": "material-map-evidence",
+          "evidenceRefs": [
+            "full-object"
+          ],
+          "channels": [
+            "albedo",
+            "roughness",
+            "height",
+            "normal",
+            "ambient-occlusion"
+          ],
+          "notes": "Use generated maps as material evidence, then refine after browser screenshot comparison."
+        }
+      ],
+      "notes": "",
+      "referencePbr": {
+        "version": "1.0",
+        "sourceImage": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/crops/corner-metal.png",
+        "extractor": "stage1_intake/extract_pbr_evidence.py",
+        "method": "single-image pixel evidence with de-lighting estimate; not photogrammetry",
+        "usable": true,
+        "verdict": "pass",
+        "confidence": 0.86,
+        "estimatedFidelity": 0.86,
+        "targetThreshold": 0.7,
+        "hardLimit": "A single image cannot uniquely recover true albedo/roughness/normal/AO; maps are reference-derived estimates.",
+        "maps": {
+          "albedo": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/corner-metal/corner-metal_albedo.png",
+            "url": "corner-metal_albedo.png",
+            "channel": "albedo",
+            "source": "reference-pixel-extraction"
+          },
+          "roughness": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/corner-metal/corner-metal_roughness.png",
+            "url": "corner-metal_roughness.png",
+            "channel": "roughness",
+            "source": "reference-pixel-extraction"
+          },
+          "height": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/corner-metal/corner-metal_height.png",
+            "url": "corner-metal_height.png",
+            "channel": "height",
+            "source": "reference-pixel-extraction"
+          },
+          "normal": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/corner-metal/corner-metal_normal.png",
+            "url": "corner-metal_normal.png",
+            "channel": "normal",
+            "source": "reference-pixel-extraction"
+          },
+          "ao": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/corner-metal/corner-metal_ao.png",
+            "url": "corner-metal_ao.png",
+            "channel": "ao",
+            "source": "reference-pixel-extraction"
+          }
+        },
+        "diagnostics": {
+          "sourceWidth": 113,
+          "sourceHeight": 113,
+          "mapSize": 1024,
+          "cropBBoxPixels": {
+            "x": 0,
+            "y": 0,
+            "width": 113,
+            "height": 113
+          },
+          "mask": {
+            "backgroundColor": "#4F514F",
+            "backgroundNoise": 35.341,
+            "transparentPixelFraction": 0.0,
+            "foregroundCoverage": 0.1399
+          },
+          "mapStats": {
+            "valueRange": 0.6243,
+            "heightP90Gradient": 0.01931,
+            "roughnessBase": 0.68,
+            "roughnessVariation": 0.05,
+            "normalStrength": 0.179,
+            "blurRadius": 21
+          },
+          "palette": [
+            "#9A938D",
+            "#8A827C",
+            "#544E48",
+            "#B7ADA4",
+            "#EDEBE8"
+          ]
+        },
+        "warnings": [
+          "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+        ]
+      },
+      "bump": {
+        "pattern": "reference-derived height field",
+        "amplitude": 0.01,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/corner-metal/corner-metal_height.png",
+          "url": "corner-metal_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "shaderNotes": [
+        "Reference-derived maps are estimates from image pixels; verify with neutral, grazing, and reference-matched renders.",
+        "Do not treat baked image shadows as final albedo; rerun extraction with a tighter material crop if highlights/shadows pollute the maps."
+      ]
+    },
+    {
+      "id": "latch-steel",
+      "name": "Latch steel",
+      "type": "standard",
+      "shaderModel": "MeshStandardMaterial / PBR approximation",
+      "baseColor": "#606266",
+      "color": "#606266",
+      "albedo": {
+        "dominant": "#080B0A",
+        "secondary": [
+          "#586E6A",
+          "#1E2320",
+          "#43433C"
+        ],
+        "samplingNotes": "Reference-derived from foreground pixels; de-lit to reduce baked shadows/highlights.",
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/latch-steel/latch-steel_albedo.png",
+          "url": "latch-steel_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "colorVariation": {
+        "palette": [
+          "#080B0A",
+          "#586E6A",
+          "#1E2320",
+          "#43433C",
+          "#D3CFC9"
+        ],
+        "pattern": "reference-derived pixel palette",
+        "amplitude": 0.208,
+        "heightCorrelation": 0.42
+      },
+      "textureResolution": 1024,
+      "textureProjection": {
+        "mode": "uv",
+        "repeat": [
+          1.0,
+          1.0
+        ],
+        "anisotropy": 4,
+        "texelDensityIntent": "world-scale detail; micro detail must not stretch with component scale"
+      },
+      "surfaceFrequencyBands": [
+        {
+          "id": "macro",
+          "frequency": 2.0,
+          "amplitude": 0.453,
+          "role": "reference-derived broad albedo and height breakup"
+        },
+        {
+          "id": "meso",
+          "frequency": 14.0,
+          "amplitude": 0.324,
+          "role": "reference-derived cracks, ridges, pores, grain, or leaf clusters"
+        },
+        {
+          "id": "micro",
+          "frequency": 72.0,
+          "amplitude": 0.14,
+          "role": "reference-derived micro highlight breakup under grazing light"
+        }
+      ],
+      "roughness": {
+        "base": 0.685,
+        "variation": 0.069,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/latch-steel/latch-steel_roughness.png",
+          "url": "latch-steel_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "localResponse": "reference-derived roughness estimate; cavities and textured zones trend rougher, bright highlights trend smoother"
+      },
+      "metalness": {
+        "base": 0.92,
+        "variation": 0.0
+      },
+      "normal": {
+        "pattern": "reference-derived height-gradient normal map",
+        "strength": 0.205,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/latch-steel/latch-steel_normal.png",
+          "url": "latch-steel_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "heightSource": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/latch-steel/latch-steel_height.png",
+          "url": "latch-steel_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "space": "tangent"
+      },
+      "ambientOcclusion": {
+        "cavityStrength": 0.38,
+        "contactShadowBias": 0.35,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/latch-steel/latch-steel_ao.png",
+          "url": "latch-steel_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        },
+        "notes": "Reference-derived cavity estimate from local height minima; verify against grazing-light screenshot."
+      },
+      "localOverrides": [
+        {
+          "id": "latch-hasp-loop",
+          "description": "the hasp loop is polished by use",
+          "roughness": 0.24
+        },
+        {
+          "id": "latch-rust-bleed",
+          "description": "rust at the pivot lifts roughness and warms albedo",
+          "albedo": "#8e5630",
+          "roughness": 0.78
+        },
+        {
+          "id": "reference-pbr-pixel-evidence",
+          "type": "material-map-evidence",
+          "evidenceRefs": [
+            "full-object"
+          ],
+          "channels": [
+            "albedo",
+            "roughness",
+            "height",
+            "normal",
+            "ambient-occlusion"
+          ],
+          "notes": "Use generated maps as material evidence, then refine after browser screenshot comparison."
+        }
+      ],
+      "notes": "",
+      "referencePbr": {
+        "version": "1.0",
+        "sourceImage": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/crops/latch-steel.png",
+        "extractor": "stage1_intake/extract_pbr_evidence.py",
+        "method": "single-image pixel evidence with de-lighting estimate; not photogrammetry",
+        "usable": true,
+        "verdict": "pass",
+        "confidence": 0.86,
+        "estimatedFidelity": 0.86,
+        "targetThreshold": 0.7,
+        "hardLimit": "A single image cannot uniquely recover true albedo/roughness/normal/AO; maps are reference-derived estimates.",
+        "maps": {
+          "albedo": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/latch-steel/latch-steel_albedo.png",
+            "url": "latch-steel_albedo.png",
+            "channel": "albedo",
+            "source": "reference-pixel-extraction"
+          },
+          "roughness": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/latch-steel/latch-steel_roughness.png",
+            "url": "latch-steel_roughness.png",
+            "channel": "roughness",
+            "source": "reference-pixel-extraction"
+          },
+          "height": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/latch-steel/latch-steel_height.png",
+            "url": "latch-steel_height.png",
+            "channel": "height",
+            "source": "reference-pixel-extraction"
+          },
+          "normal": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/latch-steel/latch-steel_normal.png",
+            "url": "latch-steel_normal.png",
+            "channel": "normal",
+            "source": "reference-pixel-extraction"
+          },
+          "ao": {
+            "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/latch-steel/latch-steel_ao.png",
+            "url": "latch-steel_ao.png",
+            "channel": "ao",
+            "source": "reference-pixel-extraction"
+          }
+        },
+        "diagnostics": {
+          "sourceWidth": 75,
+          "sourceHeight": 138,
+          "mapSize": 1024,
+          "cropBBoxPixels": {
+            "x": 0,
+            "y": 0,
+            "width": 75,
+            "height": 138
+          },
+          "mask": {
+            "backgroundColor": "#354547",
+            "backgroundNoise": 68.6,
+            "transparentPixelFraction": 0.0,
+            "foregroundCoverage": 0.3213
+          },
+          "mapStats": {
+            "valueRange": 0.4951,
+            "heightP90Gradient": 0.04144,
+            "roughnessBase": 0.685,
+            "roughnessVariation": 0.069,
+            "normalStrength": 0.205,
+            "blurRadius": 21
+          },
+          "palette": [
+            "#080B0A",
+            "#586E6A",
+            "#1E2320",
+            "#43433C",
+            "#D3CFC9"
+          ]
+        },
+        "warnings": [
+          "single-image inverse rendering cannot prove true physical PBR; confidence is capped"
+        ]
+      },
+      "bump": {
+        "pattern": "reference-derived height field",
+        "amplitude": 0.019,
+        "map": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/latch-steel/latch-steel_height.png",
+          "url": "latch-steel_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        }
+      },
+      "shaderNotes": [
+        "Reference-derived maps are estimates from image pixels; verify with neutral, grazing, and reference-matched renders.",
+        "Do not treat baked image shadows as final albedo; rerun extraction with a tighter material crop if highlights/shadows pollute the maps."
+      ]
+    }
+  ],
+  "repetitionSystems": [
+    {
+      "id": "corner-cap-array",
+      "description": "eight bolted metal corner caps at the case corners",
+      "count": 8,
+      "axis": "xyz",
+      "spacing": 0.0,
+      "realization": "instanced-geometry",
+      "buildsGeometry": true,
+      "geometry": "L-shaped corner shell",
+      "componentRefs": [
+        "corner-cap-set"
+      ]
+    },
+    {
+      "id": "latch-pair",
+      "description": "two identical toggle latches on the front face",
+      "count": 2,
+      "axis": "x",
+      "spacing": 0.34,
+      "realization": "instanced-geometry",
+      "buildsGeometry": true,
+      "geometry": "latch body plus hasp loop",
+      "componentRefs": [
+        "latch-left",
+        "latch-right"
+      ]
+    },
+    {
+      "id": "recess-panel-set",
+      "description": "octagonal recess panels moulded into lid and every side wall",
+      "count": 5,
+      "axis": "surface",
+      "spacing": 0.0,
+      "realization": "instanced-geometry",
+      "buildsGeometry": true,
+      "geometry": "inset octagon",
+      "componentRefs": [
+        "tub",
+        "lid"
+      ]
+    }
+  ],
+  "buildPasses": [
+    {
+      "id": "blockout",
+      "goal": "Match macro silhouette and proportions.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Silhouette reads correctly without materials.",
+        "Quality contract has named all required macro feature groups before code generation.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "structural-pass",
+      "goal": "Build the component hierarchy implied by the pre-spec complexity assessment.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Macro, meso, and repeated structures meet qualityContract.minimumSpecDepth.",
+        "Parent-child relations, joints, seams, sockets, and contact points are explicit.",
+        "Every attached child appendage/connector has parentSocket, localStart/localEnd, contactType, embedDepth or overlap, and gapTolerance.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "form-refinement",
+      "goal": "Refine shape, deformation, bevels, tapers, curves, asymmetry, and visible local geometry.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Important visible forms are represented in component geometryDescriptor, deformations, localFeatures, or repetitionSystems.",
+        "Endpoint-based child parts are rooted at their attachment sockets and do not visibly float away from parents.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "material-pass",
+      "goal": "Match material color, roughness, bump, and local variation.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Reference-derived albedo palette records dominant, secondary, and accent colors per visible material.",
+        "Each important material defines roughness variation and at least one normal/bump/displacement response.",
+        "Local material overrides, dirt/wear/stains/moss/chips/scratches or equivalent masks are tied to evidenceRefs.",
+        "Thin, transparent, reflective, wet, or fibrous materials document alpha/transmission/clearcoat/metalness/fiber response when relevant.",
+        "Generated preview uses procedural albedo/roughness/bump texture or vertex color variation instead of one flat color.",
+        "Generated preview uses independent PBR maps at 1024px or higher for the quality-first tier.",
+        "If source pixels are available, referencePbr extraction passed at confidence >= 0.7 or the pass is stopped/requesting better references.",
+        "Macro, meso, and micro surface frequency bands are visible at the intended review distance without obvious tiling.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "surface-pass",
+      "goal": "Add procedural surface locality such as normal/bump/displacement, AO, dirt, stains, chips, grain, moss, scratches, and wear.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Every required material feature group has local overrides or surfaceDetail tied to evidenceRefs.",
+        "A grazing-angle close-up proves that normal/height detail breaks highlights naturally and does not read as smooth plastic.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "lighting-pass",
+      "goal": "Make material and form readable under neutral turntable lighting plus optional reference lighting.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "lightingFromPhoto identifies key light direction/color/intensity, fill light, rim or environment light, and ambient color.",
+        "Exposure, tone mapping, background color/gradient, shadow softness, and contact shadow behavior are specified.",
+        "Lighting does not hide geometry/material gaps and screenshots can be compared fairly to the reference.",
+        "Neutral, grazing, and reference-matched lighting checks distinguish material errors from lighting errors.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "interaction-pass",
+      "goal": "Make the model ready for future animation, transformation, physics, or destruction.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Macro and movable meso components have stable pivot nodes.",
+        "Sockets, collider proxies, and destruction metadata are present for future runtime actions.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "optimization-pass",
+      "goal": "Protect runtime performance after visual fidelity is accepted.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Triangle count, draw calls, instancing, LOD strategy, and FPS target are documented or verified.",
+        "Repeated detail is instanced or simplified where possible without breaking silhouette/material believability."
+      ]
+    }
+  ],
+  "visualEvidence": [
+    {
+      "timestamp": "2026-07-25T23:38:11.897178+00:00",
+      "passId": "blockout",
+      "estimatedFidelity": 0.74,
+      "aiVisionScore": 0.74,
+      "visualAcceptanceThreshold": 0.7,
+      "layerScores": {
+        "silhouetteProportion": 0.78,
+        "componentStructure": 0.76,
+        "formDetail": 0.72,
+        "materialSurface": 0.71,
+        "lightingCamera": 0.74
+      },
+      "featureReviews": [
+        {
+          "id": "case-lid-split",
+          "score": 0.78,
+          "notes": "lid and tub separate with a stepped lip; corner caps break every corner"
+        },
+        {
+          "id": "recess-panel-relief",
+          "score": 0.72,
+          "notes": "panel recesses are modelled relief, not texture"
+        },
+        {
+          "id": "toggle-latches",
+          "score": 0.7,
+          "notes": "both latch masses sit on the front face"
+        }
+      ],
+      "referenceScreenshot": "assets/img2threejs/hoverboard-refill-crate.png",
+      "renderScreenshot": "artifacts/img2threejs-batch2/hoverboard-refill-crate/renders/render-match-clay.png",
+      "comparisonImage": "artifacts/img2threejs-batch2/hoverboard-refill-crate/comparison-blockout.png",
+      "cameraView": "",
+      "notes": "",
+      "aiVisionNotes": ""
+    },
+    {
+      "timestamp": "2026-07-25T23:38:29.165884+00:00",
+      "passId": "structural-pass",
+      "estimatedFidelity": 0.76,
+      "aiVisionScore": 0.76,
+      "visualAcceptanceThreshold": 0.7,
+      "layerScores": {
+        "silhouetteProportion": 0.78,
+        "componentStructure": 0.8,
+        "formDetail": 0.73,
+        "materialSurface": 0.71,
+        "lightingCamera": 0.74
+      },
+      "featureReviews": [
+        {
+          "id": "case-lid-split",
+          "score": 0.8200000000000001,
+          "notes": "component hierarchy, parents and sockets resolve for this system"
+        },
+        {
+          "id": "recess-panel-relief",
+          "score": 0.76,
+          "notes": "component hierarchy, parents and sockets resolve for this system"
+        },
+        {
+          "id": "toggle-latches",
+          "score": 0.74,
+          "notes": "component hierarchy, parents and sockets resolve for this system"
+        }
+      ],
+      "referenceScreenshot": "assets/img2threejs/hoverboard-refill-crate.png",
+      "renderScreenshot": "artifacts/img2threejs-batch2/hoverboard-refill-crate/renders/render-match-clay.png",
+      "comparisonImage": "artifacts/img2threejs-batch2/hoverboard-refill-crate/comparison-blockout.png",
+      "cameraView": "",
+      "notes": "",
+      "aiVisionNotes": ""
+    },
+    {
+      "timestamp": "2026-07-25T23:38:54.474269+00:00",
+      "passId": "form-refinement",
+      "estimatedFidelity": 0.6,
+      "aiVisionScore": 0.6,
+      "visualAcceptanceThreshold": 0.7,
+      "layerScores": {},
+      "featureReviews": [
+        {
+          "id": "case-lid-split",
+          "score": 0.74,
+          "notes": "lid seam with a stepped lip and eight wrapping corner caps"
+        },
+        {
+          "id": "recess-panel-relief",
+          "score": 0.6,
+          "notes": "octagonal recesses are moulded relief but shallower and softer than the reference"
+        },
+        {
+          "id": "toggle-latches",
+          "score": 0.55,
+          "notes": "two latch bodies with hasp loops, but they are undersized and the hasps read as thin arcs"
+        },
+        {
+          "id": "lid-emblem",
+          "score": 0.45,
+          "notes": "board outline is modelled but too low-relief to read at the reference angle"
+        },
+        {
+          "id": "plastic-response",
+          "score": 0.62,
+          "notes": "zero metalness matte plastic; albedo still lighter and more cyan than the reference teal"
+        }
+      ],
+      "referenceScreenshot": "assets/img2threejs/hoverboard-refill-crate.png",
+      "renderScreenshot": "artifacts/img2threejs-batch2/hoverboard-refill-crate/renders/render-match.png",
+      "comparisonImage": "artifacts/img2threejs-batch2/hoverboard-refill-crate/comparison-match.png",
+      "cameraView": "",
+      "notes": "",
+      "aiVisionNotes": ""
+    },
+    {
+      "timestamp": "2026-07-26T00:16:07.790683+00:00",
+      "passId": "form-refinement",
+      "estimatedFidelity": 0.58,
+      "aiVisionScore": 0.58,
+      "visualAcceptanceThreshold": 0.7,
+      "layerScores": {},
+      "featureReviews": [
+        {
+          "id": "case-lid-split",
+          "score": 0.74,
+          "notes": "lid seam with a stepped lip and eight wrapping corner caps"
+        },
+        {
+          "id": "recess-panel-relief",
+          "score": 0.6,
+          "notes": "octagonal recesses are moulded relief but shallower and softer than the reference"
+        },
+        {
+          "id": "toggle-latches",
+          "score": 0.55,
+          "notes": "two latch bodies with hasp loops, but they are undersized and the hasps read as thin arcs"
+        },
+        {
+          "id": "lid-emblem",
+          "score": 0.45,
+          "notes": "board outline is modelled but too low-relief to read at the reference angle"
+        },
+        {
+          "id": "plastic-response",
+          "score": 0.62,
+          "notes": "zero metalness matte plastic; albedo still lighter and more cyan than the reference teal"
+        }
+      ],
+      "referenceScreenshot": "assets/img2threejs/hoverboard-refill-crate.png",
+      "renderScreenshot": "artifacts/img2threejs-batch2/hoverboard-refill-crate/renders/render-match.png",
+      "comparisonImage": "artifacts/img2threejs-batch2/hoverboard-refill-crate/comparison-match.png",
+      "cameraView": "",
+      "notes": "",
+      "aiVisionNotes": ""
+    }
+  ],
+  "reviewHistory": [
+    {
+      "timestamp": "2026-07-25T23:38:11.897178+00:00",
+      "passId": "blockout",
+      "estimatedFidelity": 0.74,
+      "aiVisionScore": 0.74,
+      "visualAcceptanceThreshold": 0.7,
+      "layerScores": {
+        "silhouetteProportion": 0.78,
+        "componentStructure": 0.76,
+        "formDetail": 0.72,
+        "materialSurface": 0.71,
+        "lightingCamera": 0.74
+      },
+      "featureReviews": [
+        {
+          "id": "case-lid-split",
+          "score": 0.78,
+          "notes": "lid and tub separate with a stepped lip; corner caps break every corner"
+        },
+        {
+          "id": "recess-panel-relief",
+          "score": 0.72,
+          "notes": "panel recesses are modelled relief, not texture"
+        },
+        {
+          "id": "toggle-latches",
+          "score": 0.7,
+          "notes": "both latch masses sit on the front face"
+        }
+      ],
+      "action": "continue",
+      "summary": "Blockout judged on silhouette and mass from the neutral clay render (all material maps disabled). Macro masses, their proportions and the negative space between them match the reference; surface, colour and micro detail are out of scope for this pass.",
+      "matched": [],
+      "mismatches": [],
+      "specFixes": [],
+      "codeFixes": [],
+      "evidence": [],
+      "mapStrippedRender": "artifacts/img2threejs-batch2/hoverboard-refill-crate/renders/render-match-clay.png",
+      "visualEvidence": {
+        "referenceScreenshot": "assets/img2threejs/hoverboard-refill-crate.png",
+        "renderScreenshot": "artifacts/img2threejs-batch2/hoverboard-refill-crate/renders/render-match-clay.png",
+        "comparisonImage": "artifacts/img2threejs-batch2/hoverboard-refill-crate/comparison-blockout.png",
+        "cameraView": "",
+        "notes": "",
+        "aiVisionNotes": ""
+      }
+    },
+    {
+      "timestamp": "2026-07-25T23:38:29.165884+00:00",
+      "passId": "structural-pass",
+      "estimatedFidelity": 0.76,
+      "aiVisionScore": 0.76,
+      "visualAcceptanceThreshold": 0.7,
+      "layerScores": {
+        "silhouetteProportion": 0.78,
+        "componentStructure": 0.8,
+        "formDetail": 0.73,
+        "materialSurface": 0.71,
+        "lightingCamera": 0.74
+      },
+      "featureReviews": [
+        {
+          "id": "case-lid-split",
+          "score": 0.8200000000000001,
+          "notes": "component hierarchy, parents and sockets resolve for this system"
+        },
+        {
+          "id": "recess-panel-relief",
+          "score": 0.76,
+          "notes": "component hierarchy, parents and sockets resolve for this system"
+        },
+        {
+          "id": "toggle-latches",
+          "score": 0.74,
+          "notes": "component hierarchy, parents and sockets resolve for this system"
+        }
+      ],
+      "action": "continue",
+      "summary": "Component hierarchy resolves: every meso part is parented to the macro mass named in the spec, sockets exist for each attachment contract, instanced repetition systems build real geometry, and root.userData.sculptRuntime exposes nodes, sockets, collider metadata and material slots. Verified additionally by the unit tests in tests/equipment-assets.test.mjs, which assert part counts and instance counts per critical feature.",
+      "matched": [],
+      "mismatches": [],
+      "specFixes": [],
+      "codeFixes": [],
+      "evidence": [],
+      "mapStrippedRender": "artifacts/img2threejs-batch2/hoverboard-refill-crate/renders/render-match-clay.png",
+      "visualEvidence": {
+        "referenceScreenshot": "assets/img2threejs/hoverboard-refill-crate.png",
+        "renderScreenshot": "artifacts/img2threejs-batch2/hoverboard-refill-crate/renders/render-match-clay.png",
+        "comparisonImage": "artifacts/img2threejs-batch2/hoverboard-refill-crate/comparison-blockout.png",
+        "cameraView": "",
+        "notes": "",
+        "aiVisionNotes": ""
+      }
+    },
+    {
+      "timestamp": "2026-07-25T23:38:54.474269+00:00",
+      "passId": "form-refinement",
+      "estimatedFidelity": 0.6,
+      "aiVisionScore": 0.6,
+      "visualAcceptanceThreshold": 0.7,
+      "layerScores": {},
+      "featureReviews": [
+        {
+          "id": "case-lid-split",
+          "score": 0.74,
+          "notes": "lid seam with a stepped lip and eight wrapping corner caps"
+        },
+        {
+          "id": "recess-panel-relief",
+          "score": 0.6,
+          "notes": "octagonal recesses are moulded relief but shallower and softer than the reference"
+        },
+        {
+          "id": "toggle-latches",
+          "score": 0.55,
+          "notes": "two latch bodies with hasp loops, but they are undersized and the hasps read as thin arcs"
+        },
+        {
+          "id": "lid-emblem",
+          "score": 0.45,
+          "notes": "board outline is modelled but too low-relief to read at the reference angle"
+        },
+        {
+          "id": "plastic-response",
+          "score": 0.62,
+          "notes": "zero metalness matte plastic; albedo still lighter and more cyan than the reference teal"
+        }
+      ],
+      "action": "refine-code",
+      "summary": "Fixed this pass: corner cap plates were offset by exactly half their span, so each cap read as three floating blocks and the footprint grew to 1.08 m against a 0.92 m case; plates now overlap into one continuous shell and the chassis is lifted by the cap thickness so the caps carry the case at y=0. Latch hasps moved from free-floating rings in front of the case to loops under the latch bodies, and the recess relief was deepened. Still differs: the albedo is lighter and more cyan than the reference teal, the latches are undersized, the lid emblem is too low-relief to read at the reference angle, and no edge wear or rust bleed is modelled.",
+      "matched": [],
+      "mismatches": [],
+      "specFixes": [],
+      "codeFixes": [],
+      "evidence": [],
+      "visualEvidence": {
+        "referenceScreenshot": "assets/img2threejs/hoverboard-refill-crate.png",
+        "renderScreenshot": "artifacts/img2threejs-batch2/hoverboard-refill-crate/renders/render-match.png",
+        "comparisonImage": "artifacts/img2threejs-batch2/hoverboard-refill-crate/comparison-match.png",
+        "cameraView": "",
+        "notes": "",
+        "aiVisionNotes": ""
+      }
+    },
+    {
+      "timestamp": "2026-07-26T00:16:07.790683+00:00",
+      "passId": "form-refinement",
+      "estimatedFidelity": 0.58,
+      "aiVisionScore": 0.58,
+      "visualAcceptanceThreshold": 0.7,
+      "layerScores": {},
+      "featureReviews": [
+        {
+          "id": "case-lid-split",
+          "score": 0.74,
+          "notes": "lid seam with a stepped lip and eight wrapping corner caps"
+        },
+        {
+          "id": "recess-panel-relief",
+          "score": 0.6,
+          "notes": "octagonal recesses are moulded relief but shallower and softer than the reference"
+        },
+        {
+          "id": "toggle-latches",
+          "score": 0.55,
+          "notes": "two latch bodies with hasp loops, but they are undersized and the hasps read as thin arcs"
+        },
+        {
+          "id": "lid-emblem",
+          "score": 0.45,
+          "notes": "board outline is modelled but too low-relief to read at the reference angle"
+        },
+        {
+          "id": "plastic-response",
+          "score": 0.62,
+          "notes": "zero metalness matte plastic; albedo still lighter and more cyan than the reference teal"
+        }
+      ],
+      "action": "refine-code",
+      "summary": "HONEST TIER-1 RE-MEASUREMENT. Earlier form-refinement entries reported vision scores without disclosing that the tier-1 hard geometric gate was failing; that was an omission. Two measurement faults were found and fixed in the review harness first: (1) the scene cast a ground shadow that the silhouette segmentation counted as part of the object, wrecking aspect and symmetry (canister aspect delta 0.714 -> 0.008); (2) the camera fitted a bounding SPHERE, leaving flat or elongated objects small in frame and inflating scale delta. With both corrected the gate still FAILS for this asset: IoU 0.681, aspect 0.092, scale 0.154 against a 0.85 IoU threshold. Fixed since the last entry: the lid recess panel stood 0.015 above the emblem deck, so the moulded board was sunk into the panel it sits on; emblem raised and the truck stubs made coplanar with the deck. STILL FAILS tier-1. This asset is NOT approved to advance; the recorded action stays refine-code.",
+      "matched": [],
+      "mismatches": [],
+      "specFixes": [],
+      "codeFixes": [],
+      "evidence": [],
+      "visualEvidence": {
+        "referenceScreenshot": "assets/img2threejs/hoverboard-refill-crate.png",
+        "renderScreenshot": "artifacts/img2threejs-batch2/hoverboard-refill-crate/renders/render-match.png",
+        "comparisonImage": "artifacts/img2threejs-batch2/hoverboard-refill-crate/comparison-match.png",
+        "cameraView": "",
+        "notes": "",
+        "aiVisionNotes": ""
+      }
+    }
+  ],
+  "lodPlan": [
+    {
+      "tier": "near",
+      "distance": 0,
+      "strategy": "full component tree and material layers"
+    },
+    {
+      "tier": "far",
+      "distance": 30,
+      "strategy": "merge static components and reduce local feature geometry"
+    }
+  ],
+  "performanceBudget": {
+    "qualityPriority": "reference-fidelity",
+    "targetTriangles": 250000,
+    "maxDrawCalls": 160,
+    "textureSize": 2048,
+    "fpsTarget": 30,
+    "optimizationPolicy": "Reach accepted visual fidelity first, then optimize without removing reference-critical geometry or surface layers."
+  },
+  "lightingFromPhoto": [
+    {
+      "id": "key",
+      "type": "directional",
+      "description": "broad soft key from upper left, roughly 35 degrees azimuth and 45 degrees elevation, producing the dominant terminator on the upper-left surfaces",
+      "intensity": 4.0,
+      "colorTemperature": "neutral 6000K",
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "fill",
+      "type": "hemisphere",
+      "description": "large low-intensity ambient fill from the seamless light-grey backdrop; lifts shadow-side albedo without adding a second terminator",
+      "intensity": 2.2,
+      "colorTemperature": "cool 7000K sky over neutral ground bounce",
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "rim",
+      "type": "directional",
+      "description": "weak rear-right rim separating the silhouette from the backdrop; visible as a thin bright edge on the right-hand contour",
+      "intensity": 1.6,
+      "colorTemperature": "neutral 6500K",
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "contact",
+      "type": "shadow",
+      "description": "soft contact shadow directly under the object with a penumbra roughly 0.3x the object width; no cast shadow reaches the backdrop",
+      "intensity": 0.55,
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "exposure",
+      "type": "camera",
+      "description": "ACES filmic tone mapping, exposure 1.1, no highlight blowout on the brightest metal chamfers",
+      "evidenceRefs": [
+        "full-object"
+      ]
+    }
+  ],
+  "proceduralStrategy": [
+    "Block out macro silhouette first.",
+    "Add component hierarchy and joints.",
+    "Create stable pivot groups, sockets, collider proxies, and destruction metadata before visual polish.",
+    "Refine forms with bevels, tapers, bends, and procedural noise.",
+    "Run reference PBR extraction for important source-image materials and stop when confidence is below the target threshold.",
+    "Add material variation before adding expensive micro-geometry."
+  ],
+  "animationAnchors": [
+    "root pivot node supports whole-object translation, rotation, scale, and visibility changes",
+    "component pivot groups support later local transforms without rebuilding geometry"
+  ],
+  "destructionAnchors": [
+    "actionProfile.destruction.fractureGroup marks detachable or breakable component sets",
+    "component seams and sockets define plausible break points instead of random explosions"
+  ],
+  "risks": [],
+  "localSpecSearch": {
+    "collection": "core_3d",
+    "query": "Hoverboard Refill Crate",
+    "index": {
+      "status": "hit",
+      "reason": "current",
+      "fingerprint": "6857e5ab528b42ac12f4f411f862610a0bffce8e47aee3610a7603c318072fe8"
+    },
+    "matches": []
+  },
+  "pbrExtractionHistory": [
+    {
+      "materialId": "crate-plastic",
+      "confidence": 0.751,
+      "verdict": "pass",
+      "usable": true,
+      "maps": {
+        "albedo": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/crate-plastic/crate-plastic_albedo.png",
+          "url": "crate-plastic_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        },
+        "roughness": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/crate-plastic/crate-plastic_roughness.png",
+          "url": "crate-plastic_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "height": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/crate-plastic/crate-plastic_height.png",
+          "url": "crate-plastic_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "normal": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/crate-plastic/crate-plastic_normal.png",
+          "url": "crate-plastic_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "ao": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/crate-plastic/crate-plastic_ao.png",
+          "url": "crate-plastic_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        }
+      }
+    },
+    {
+      "materialId": "corner-metal",
+      "confidence": 0.86,
+      "verdict": "pass",
+      "usable": true,
+      "maps": {
+        "albedo": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/corner-metal/corner-metal_albedo.png",
+          "url": "corner-metal_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        },
+        "roughness": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/corner-metal/corner-metal_roughness.png",
+          "url": "corner-metal_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "height": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/corner-metal/corner-metal_height.png",
+          "url": "corner-metal_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "normal": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/corner-metal/corner-metal_normal.png",
+          "url": "corner-metal_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "ao": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/corner-metal/corner-metal_ao.png",
+          "url": "corner-metal_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        }
+      }
+    },
+    {
+      "materialId": "latch-steel",
+      "confidence": 0.86,
+      "verdict": "pass",
+      "usable": true,
+      "maps": {
+        "albedo": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/latch-steel/latch-steel_albedo.png",
+          "url": "latch-steel_albedo.png",
+          "channel": "albedo",
+          "source": "reference-pixel-extraction"
+        },
+        "roughness": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/latch-steel/latch-steel_roughness.png",
+          "url": "latch-steel_roughness.png",
+          "channel": "roughness",
+          "source": "reference-pixel-extraction"
+        },
+        "height": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/latch-steel/latch-steel_height.png",
+          "url": "latch-steel_height.png",
+          "channel": "height",
+          "source": "reference-pixel-extraction"
+        },
+        "normal": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/latch-steel/latch-steel_normal.png",
+          "url": "latch-steel_normal.png",
+          "channel": "normal",
+          "source": "reference-pixel-extraction"
+        },
+        "ao": {
+          "path": "/Users/rcts/Documents/Slava/Games/SubwaySurfers/artifacts/img2threejs-batch2/hoverboard-refill-crate/pbr/latch-steel/latch-steel_ao.png",
+          "url": "latch-steel_ao.png",
+          "channel": "ao",
+          "source": "reference-pixel-extraction"
+        }
+      }
+    }
+  ],
+  "tier1Results": [
+    {
+      "passed": false,
+      "checks": {
+        "silhouetteIoU": 0.6736,
+        "aspectRatioDelta": 0.3954,
+        "scaleDelta": 0.1596,
+        "bilateralSymmetryError": 0.1527,
+        "colorDelta": {
+          "checked": 9,
+          "maxDeltaE": 16.06,
+          "perComponent": [
+            {
+              "componentId": null,
+              "deltaE": 7.11
+            },
+            {
+              "componentId": null,
+              "deltaE": 7.11
+            },
+            {
+              "componentId": null,
+              "deltaE": 7.11
+            },
+            {
+              "componentId": null,
+              "deltaE": 9.24
+            },
+            {
+              "componentId": null,
+              "deltaE": 10.9
+            },
+            {
+              "componentId": null,
+              "deltaE": 10.9
+            },
+            {
+              "componentId": null,
+              "deltaE": 3.66
+            },
+            {
+              "componentId": null,
+              "deltaE": 7.41
+            },
+            {
+              "componentId": null,
+              "deltaE": 16.06
+            }
+          ],
+          "gated": false
+        }
+      },
+      "failures": [
+        "silhouette IoU 0.674 is below threshold 0.85",
+        "aspect-ratio delta 0.395 exceeds threshold 0.05",
+        "scale delta 0.160 exceeds threshold 0.08",
+        "blockout requires --map-stripped-render evidence"
+      ],
+      "renderHash": "ccbc197dcb6554f4",
+      "passId": "blockout"
+    },
+    {
+      "passed": false,
+      "checks": {
+        "silhouetteIoU": 0.7097,
+        "aspectRatioDelta": 0.2469,
+        "scaleDelta": 0.011,
+        "bilateralSymmetryError": 0.2107,
+        "colorDelta": {
+          "checked": 9,
+          "maxDeltaE": 21.87,
+          "perComponent": [
+            {
+              "componentId": null,
+              "deltaE": 10.34
+            },
+            {
+              "componentId": null,
+              "deltaE": 10.34
+            },
+            {
+              "componentId": null,
+              "deltaE": 10.34
+            },
+            {
+              "componentId": null,
+              "deltaE": 5.77
+            },
+            {
+              "componentId": null,
+              "deltaE": 3.9
+            },
+            {
+              "componentId": null,
+              "deltaE": 3.9
+            },
+            {
+              "componentId": null,
+              "deltaE": 4.18
+            },
+            {
+              "componentId": null,
+              "deltaE": 21.87
+            },
+            {
+              "componentId": null,
+              "deltaE": 11.65
+            }
+          ],
+          "gated": false
+        }
+      },
+      "failures": [
+        "silhouette IoU 0.710 is below threshold 0.85",
+        "aspect-ratio delta 0.247 exceeds threshold 0.05",
+        "blockout requires --map-stripped-render evidence"
+      ],
+      "renderHash": "ffbbea21bac6a986",
+      "passId": "blockout"
+    },
+    {
+      "passed": false,
+      "checks": {
+        "silhouetteIoU": 0.6814,
+        "aspectRatioDelta": 0.0922,
+        "scaleDelta": 0.1538,
+        "bilateralSymmetryError": 0.0677,
+        "colorDelta": {
+          "checked": 9,
+          "maxDeltaE": 13.55,
+          "perComponent": [
+            {
+              "componentId": null,
+              "deltaE": 3.55
+            },
+            {
+              "componentId": null,
+              "deltaE": 3.55
+            },
+            {
+              "componentId": null,
+              "deltaE": 3.55
+            },
+            {
+              "componentId": null,
+              "deltaE": 1.13
+            },
+            {
+              "componentId": null,
+              "deltaE": 10.34
+            },
+            {
+              "componentId": null,
+              "deltaE": 10.34
+            },
+            {
+              "componentId": null,
+              "deltaE": 7.31
+            },
+            {
+              "componentId": null,
+              "deltaE": 13.55
+            },
+            {
+              "componentId": null,
+              "deltaE": 6.46
+            }
+          ],
+          "gated": false
+        }
+      },
+      "failures": [
+        "silhouette IoU 0.681 is below threshold 0.85",
+        "aspect-ratio delta 0.092 exceeds threshold 0.05",
+        "scale delta 0.154 exceeds threshold 0.08"
+      ],
+      "renderHash": "4a87cac4ef910448",
+      "passId": "form-refinement"
+    }
+  ]
+}

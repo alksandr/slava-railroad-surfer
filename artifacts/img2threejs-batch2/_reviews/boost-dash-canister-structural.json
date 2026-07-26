@@ -1,0 +1,17 @@
+[
+  {
+    "id": "plasma-window",
+    "score": 0.76,
+    "notes": "component hierarchy, parents and sockets resolve for this system"
+  },
+  {
+    "id": "stacked-flask-profile",
+    "score": 0.8,
+    "notes": "component hierarchy, parents and sockets resolve for this system"
+  },
+  {
+    "id": "valve-stack",
+    "score": 0.76,
+    "notes": "component hierarchy, parents and sockets resolve for this system"
+  }
+]

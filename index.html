@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0d1117" />
+    <title>Subway Surfers</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🏃</text></svg>" />
+    <link rel="stylesheet" href="/src/ui/style.css" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+    <!-- ================= HUD ================= -->
+    <div id="hud" class="layer hidden">
+      <div class="hud-top">
+        <div class="hud-block">
+          <span class="hud-label">Score</span>
+          <span id="hud-score" class="hud-value">0</span>
+        </div>
+        <div class="hud-block hud-center">
+          <span id="hud-multiplier" class="multiplier">x1</span>
+          <span id="hud-distance" class="hud-sub">0 m</span>
+        </div>
+        <div class="hud-block hud-right">
+          <span class="hud-label">Coins</span>
+          <span id="hud-coins" class="hud-value coins">0</span>
+        </div>
+      </div>
+
+      <div class="hud-left">
+        <div id="ability-pills" class="pills"></div>
+      </div>
+
+      <div class="hud-bottom">
+        <div class="boost-wrap">
+          <div class="boost-label">
+            <span>Boost</span>
+            <kbd>Shift</kbd>
+          </div>
+          <div class="boost-bar"><div id="boost-fill"></div></div>
+        </div>
+        <div class="board-wrap">
+          <span class="board-icon">🛹</span>
+          <span id="board-count">1</span>
+          <kbd>H</kbd>
+        </div>
+      </div>
+
+      <div id="fps" class="fps hidden"></div>
+    </div>
+
+    <!-- ================= MAIN MENU ================= -->
+    <div id="menu" class="layer overlay">
+      <div class="menu-inner">
+        <h1 class="title">
+          <span class="title-sub">Endless</span>
+          Subway Surfers
+        </h1>
+        <div class="stat-row">
+          <div class="stat"><span id="menu-high">0</span><small>Best score</small></div>
+          <div class="stat"><span id="menu-coins" class="coins">0</span><small>Coins</small></div>
+          <div class="stat"><span id="menu-runs">0</span><small>Runs</small></div>
+        </div>
+        <div class="button-row">
+          <button id="btn-play" class="btn btn-primary">Run</button>
+          <button id="btn-shop" class="btn">Shop</button>
+          <button id="btn-settings" class="btn btn-ghost">Settings</button>
+          <a href="/assets.html" class="btn btn-ghost">Assets</a>
+        </div>
+        <div class="controls-help">
+          <div><kbd>←</kbd><kbd>→</kbd> switch lane</div>
+          <div><kbd>↑</kbd> jump &nbsp; <kbd>↓</kbd> roll / dive</div>
+          <div><kbd>H</kbd> hoverboard &nbsp; <kbd>Shift</kbd> boost</div>
+          <div class="touch-only">Swipe to move · double-swipe down for the board</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= GAME OVER ================= -->
+    <div id="gameover" class="layer overlay hidden">
+      <div class="panel">
+        <h2>Run over</h2>
+        <div class="result-grid">
+          <div><span id="result-score">0</span><small>Score</small></div>
+          <div><span id="result-coins" class="coins">0</span><small>Coins</small></div>
+          <div><span id="result-distance">0 m</span><small>Distance</small></div>
+        </div>
+        <p id="result-best" class="best-note"></p>
+        <div class="button-row">
+          <button id="btn-again" class="btn btn-primary">Run again</button>
+          <button id="btn-menu" class="btn">Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= PAUSE ================= -->
+    <div id="pause" class="layer overlay hidden">
+      <div class="panel">
+        <h2>Paused</h2>
+        <div class="button-row">
+          <button id="btn-resume" class="btn btn-primary">Resume</button>
+          <button id="btn-quit" class="btn">Quit run</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SHOP ================= -->
+    <div id="shop" class="layer overlay hidden">
+      <div class="shop-panel">
+        <header class="shop-head">
+          <h2>Shop</h2>
+          <div class="wallet"><span id="shop-coins" class="coins">0</span></div>
+          <button id="btn-shop-close" class="btn btn-ghost">Close</button>
+        </header>
+
+        <div class="shop-body">
+          <div class="preview-col">
+            <canvas id="preview"></canvas>
+            <div class="preview-meta">
+              <h3 id="preview-name">Jake</h3>
+              <p id="preview-blurb"></p>
+              <button id="btn-buy" class="btn btn-primary">Equipped</button>
+            </div>
+          </div>
+
+          <div class="shop-col">
+            <h4>Characters</h4>
+            <div id="skin-grid" class="skin-grid"></div>
+
+            <h4>Gear</h4>
+            <div id="gear-list" class="gear-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SETTINGS ================= -->
+    <div id="settings" class="layer overlay hidden">
+      <div class="panel">
+        <h2>Settings</h2>
+        <label class="setting">
+          <span>Quality</span>
+          <select id="set-quality">
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </label>
+        <label class="setting">
+          <span>Audio</span>
+          <input id="set-audio" type="checkbox" checked />
+        </label>
+        <label class="setting">
+          <span>Show FPS</span>
+          <input id="set-fps" type="checkbox" />
+        </label>
+        <div class="button-row">
+          <button id="btn-settings-close" class="btn btn-primary">Done</button>
+          <button id="btn-wipe" class="btn btn-danger">Erase progress</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast-host" class="toast-host"></div>
+    <div id="flash" class="flash"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

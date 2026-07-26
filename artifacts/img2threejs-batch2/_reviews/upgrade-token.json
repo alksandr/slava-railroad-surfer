@@ -1,0 +1,22 @@
+[
+  {
+    "id": "hex-medallion-silhouette",
+    "score": 0.82,
+    "notes": "flat-top hexagon, vertices left and right, correct thickness; holds up when orbited"
+  },
+  {
+    "id": "amber-chevron",
+    "score": 0.72,
+    "notes": "raised amber chevron of the right shape and placement; missing the dark shadow groove around it"
+  },
+  {
+    "id": "bolt-border",
+    "score": 0.66,
+    "notes": "six proud hex bolts at the vertices"
+  },
+  {
+    "id": "knurled-side-wall",
+    "score": 0.25,
+    "notes": "knurl teeth are too small to register; the side wall reads smooth"
+  }
+]

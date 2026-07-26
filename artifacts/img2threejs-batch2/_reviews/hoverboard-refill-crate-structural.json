@@ -1,0 +1,17 @@
+[
+  {
+    "id": "case-lid-split",
+    "score": 0.8200000000000001,
+    "notes": "component hierarchy, parents and sockets resolve for this system"
+  },
+  {
+    "id": "recess-panel-relief",
+    "score": 0.76,
+    "notes": "component hierarchy, parents and sockets resolve for this system"
+  },
+  {
+    "id": "toggle-latches",
+    "score": 0.74,
+    "notes": "component hierarchy, parents and sockets resolve for this system"
+  }
+]

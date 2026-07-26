@@ -1,0 +1,17 @@
+[
+  {
+    "id": "twin-tank-silhouette",
+    "score": 0.8,
+    "notes": "two tank masses either side of a narrower spine, with the gap between them held open"
+  },
+  {
+    "id": "thruster-bell-flare",
+    "score": 0.74,
+    "notes": "both bell masses flare below the tanks and break the lower silhouette"
+  },
+  {
+    "id": "tank-banding",
+    "score": 0.72,
+    "notes": "banding steps are present as real relief in the clay pass"
+  }
+]

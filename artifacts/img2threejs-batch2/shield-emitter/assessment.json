@@ -1,0 +1,478 @@
+{
+  "targetName": "Shield Emitter",
+  "sourceImage": "assets/img2threejs/shield-emitter.png",
+  "preSpecAssessment": {
+    "objectClass": {
+      "primaryType": "energy shield projector device",
+      "primaryDomain": "object",
+      "formLanguage": [
+        "concentric machined rings",
+        "recessed emissive channels",
+        "radial wedge fins",
+        "domed lens"
+      ],
+      "structureKind": [
+        "radially symmetric assembled machine",
+        "three-fold rotational fin symmetry"
+      ],
+      "motionPotential": [
+        "fin rotation about the disc axis",
+        "arc ring pulse animation",
+        "lens brightness cycling"
+      ],
+      "materialFamilies": [
+        "cast gunmetal",
+        "recessed shadowed steel",
+        "emissive energy",
+        "glazed lens"
+      ],
+      "notes": "A disc-shaped emitter: bolted outer rim, stepped concentric plates, a field of four green emissive channels, a central hub with a domed green lens, and three chamfered wedge fins at 120 degrees carrying green edge strips."
+    },
+    "complexity": {
+      "tier": "complex",
+      "scores": {
+        "silhouetteComplexity": 2,
+        "componentCount": 2,
+        "hierarchyDepth": 2,
+        "repetitionDensity": 3,
+        "materialLayerCount": 2,
+        "localDetailDensity": 2,
+        "occlusionRisk": 2,
+        "actionReadinessNeed": 2
+      },
+      "estimatedCounts": {
+        "macroComponents": 3,
+        "mesoComponents": 8,
+        "microFeatureGroups": 2,
+        "materialLayers": 4,
+        "repetitionSystems": 3
+      },
+      "reasoning": [
+        "Radial symmetry drives three strong repetition systems (bolt circle, arc rings, fin triad).",
+        "The identity is carried by recessed emissive relief, so surface-relief topology must be explicit.",
+        "Rear face is entirely hidden in the single reference."
+      ]
+    },
+    "specDepthDecision": {
+      "requiredDepth": "complex",
+      "minimumComponentLevels": [
+        "macro",
+        "meso",
+        "micro"
+      ],
+      "needsRepetitionSystems": true,
+      "needsMaterialLocalOverrides": true,
+      "needsMultipleReviewViews": true,
+      "needsActionReadyHierarchy": true,
+      "rationale": "Choose simple/moderate/complex/ultra-complex from observed structure, not from a hardcoded domain."
+    },
+    "unknownsToResolveBeforeImplementation": [],
+    "detailInventory": {
+      "scanMethod": "grid-3x3 zone scan plus full-frame inspection",
+      "targetMinDetails": 10,
+      "note": "Enumerate every identity-defining small detail before authoring the spec. Each detail must map to a component.localFeatures entry or material.localOverrides entry, never prose only. Use forge/stage1_intake/build_detail_inventory.py to scan zones.",
+      "details": [
+        {
+          "id": "d-arc-rings",
+          "kind": "emissive",
+          "description": "four concentric green emissive channels filling the recessed face",
+          "region": {
+            "x": 0.2,
+            "y": 0.2,
+            "width": 0.6,
+            "height": 0.6,
+            "units": "normalized"
+          },
+          "scale": "macro",
+          "affects": "the single most identity-defining feature of the emitter",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "arc-groove-ring"
+          },
+          "evidenceRef": "zones/zone-r1c1.png",
+          "confidence": 0.95
+        },
+        {
+          "id": "d-lens",
+          "kind": "gloss",
+          "description": "domed green lens at the hub centre with a saturated hot core",
+          "region": {
+            "x": 0.42,
+            "y": 0.4,
+            "width": 0.18,
+            "height": 0.2,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "focal point of the whole disc",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "lens-hot-core"
+          },
+          "evidenceRef": "zones/zone-r1c1.png",
+          "confidence": 0.94
+        },
+        {
+          "id": "d-fin-edge",
+          "kind": "emissive",
+          "description": "green emissive strip inset along one long edge of each fin",
+          "region": {
+            "x": 0.18,
+            "y": 0.06,
+            "width": 0.64,
+            "height": 0.86,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "ties the fins into the energy system",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "fin-edge-strip-1"
+          },
+          "evidenceRef": "zones/zone-r0c1.png",
+          "confidence": 0.9
+        },
+        {
+          "id": "d-rim-bolts",
+          "kind": "fastener",
+          "description": "twelve hex bolts spaced around the outer rim face",
+          "region": {
+            "x": 0.12,
+            "y": 0.1,
+            "width": 0.76,
+            "height": 0.8,
+            "units": "normalized"
+          },
+          "scale": "micro",
+          "affects": "industrial rhythm around the silhouette",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "rim-bolt-head"
+          },
+          "evidenceRef": "zones/zone-r0c1.png",
+          "confidence": 0.9
+        },
+        {
+          "id": "d-rim-cuts",
+          "kind": "linework",
+          "description": "short radial cut lines dividing the rim into plates",
+          "region": {
+            "x": 0.12,
+            "y": 0.12,
+            "width": 0.76,
+            "height": 0.76,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "stops the rim reading as one smooth annulus",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "rim-panel-cuts"
+          },
+          "evidenceRef": "zones/zone-r0c0.png",
+          "confidence": 0.85
+        },
+        {
+          "id": "d-step-rings",
+          "kind": "bevel",
+          "description": "the disc steps back through three concentric levels toward the hub",
+          "region": {
+            "x": 0.1,
+            "y": 0.1,
+            "width": 0.8,
+            "height": 0.8,
+            "units": "normalized"
+          },
+          "scale": "macro",
+          "affects": "gives the disc real depth from orbit angles",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "disc-stack-profile"
+          },
+          "evidenceRef": "zones/zone-r1c0.png",
+          "confidence": 0.88
+        },
+        {
+          "id": "d-fin-chamfer",
+          "kind": "bevel",
+          "description": "each fin tip is cut back at a steep chamfer",
+          "region": {
+            "x": 0.6,
+            "y": 0.44,
+            "width": 0.34,
+            "height": 0.26,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "sharpens the three-point silhouette",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "fin-tip-chamfer-3"
+          },
+          "evidenceRef": "zones/zone-r1c2.png",
+          "confidence": 0.86
+        },
+        {
+          "id": "d-hub-port",
+          "kind": "contour",
+          "description": "small rectangular port block and label plate on the hub crown",
+          "region": {
+            "x": 0.44,
+            "y": 0.3,
+            "width": 0.16,
+            "height": 0.14,
+            "units": "normalized"
+          },
+          "scale": "micro",
+          "affects": "hand-built machine read at the centre",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "hub-port-block"
+          },
+          "evidenceRef": "zones/zone-r1c1.png",
+          "confidence": 0.76
+        },
+        {
+          "id": "d-hub-studs",
+          "kind": "fastener",
+          "description": "four small studs ringing the lens collar",
+          "region": {
+            "x": 0.4,
+            "y": 0.36,
+            "width": 0.22,
+            "height": 0.22,
+            "units": "normalized"
+          },
+          "scale": "micro",
+          "affects": "fastener detail at the focal point",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "hub-stud-ring"
+          },
+          "evidenceRef": "zones/zone-r1c1.png",
+          "confidence": 0.8
+        },
+        {
+          "id": "d-collar-slots",
+          "kind": "groove",
+          "description": "spanner slots cut into the lens retaining collar",
+          "region": {
+            "x": 0.42,
+            "y": 0.38,
+            "width": 0.18,
+            "height": 0.18,
+            "units": "normalized"
+          },
+          "scale": "micro",
+          "affects": "machined-part credibility at the hub",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "collar-slot-cuts"
+          },
+          "evidenceRef": "zones/zone-r1c1.png",
+          "confidence": 0.72
+        },
+        {
+          "id": "d-mid-notch",
+          "kind": "groove",
+          "description": "notched cut-outs interrupting the mid ring at four points",
+          "region": {
+            "x": 0.16,
+            "y": 0.16,
+            "width": 0.68,
+            "height": 0.68,
+            "units": "normalized"
+          },
+          "scale": "meso",
+          "affects": "asymmetry against the otherwise pure rings",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "mid-ring-notch"
+          },
+          "evidenceRef": "zones/zone-r0c2.png",
+          "confidence": 0.74
+        },
+        {
+          "id": "d-plate-grime",
+          "kind": "stain",
+          "description": "dark grime pooling in the plate cut lines and bolt seats",
+          "region": {
+            "x": 0.1,
+            "y": 0.1,
+            "width": 0.8,
+            "height": 0.8,
+            "units": "normalized"
+          },
+          "scale": "micro",
+          "affects": "keeps the metal from reading as clean CG",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "rim-bolt-seat"
+          },
+          "evidenceRef": "zones/zone-r2c1.png",
+          "confidence": 0.7
+        }
+      ]
+    },
+    "anatomy": {
+      "applies": false,
+      "styleHeads": 0.0,
+      "proportions": {
+        "headUnit": 0.0,
+        "torso": 0.0,
+        "legs": 0.0,
+        "shoulderWidth": 0.0,
+        "hipWidth": 0.0
+      },
+      "pose": {
+        "type": "unassessed",
+        "jointAngles": {}
+      },
+      "faceLandmarks": {
+        "eyeLine": 0.0,
+        "eyeSpacing": 0.0,
+        "noseBase": 0.0,
+        "mouthLine": 0.0,
+        "hairline": 0.0
+      },
+      "features": [],
+      "confidence": 0.0,
+      "note": "Only meaningful when objectClass.primaryDomain is character or hybrid. Set applies=true and fill from forge/stage1_intake/extract_landmarks.py. See grimoire/character/reconstruction.md and grimoire/character/likeness_maximization.md."
+    },
+    "sourceImage": "assets/img2threejs/shield-emitter.png",
+    "approximations": [
+      "The entire rear face is hidden; the dished back shell is inferred (confidence 0.55).",
+      "Fin cross-section behind the disc face is occluded; constant thickness is assumed.",
+      "Arc channel count is read as four from the reference; a fifth faint ring near the hub is possible."
+    ]
+  },
+  "qualityContract": {
+    "qualityBar": "complex",
+    "definitionOfDone": [
+      "The rendered model matches the reference silhouette, primary proportions, visible component hierarchy, material response, and most recognizable local features for the selected fidelity tier."
+    ],
+    "minimumSpecDepth": {
+      "macroComponents": 3,
+      "mesoComponents": 8,
+      "microFeatureGroups": 5,
+      "materialLayers": 3,
+      "repetitionSystems": 1,
+      "reviewViewpoints": 4
+    },
+    "featureGroups": [
+      {
+        "id": "overall-silhouette",
+        "name": "Overall silhouette and proportions",
+        "required": true,
+        "qualityCriteria": [
+          "Bounding shape, dominant curves, negative spaces, and scale relationships are explicitly described."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "model reads as a generic placeholder instead of the reference object",
+          "major proportions are guessed without evidence"
+        ]
+      },
+      {
+        "id": "primary-structure",
+        "name": "Primary structure and hierarchy",
+        "required": true,
+        "qualityCriteria": [
+          "Major parts, joints, seams, contact points, and parent-child relationships are named before code generation."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "large visible parts are merged into one mesh",
+          "component hierarchy is too shallow for the observed complexity"
+        ]
+      },
+      {
+        "id": "attachment-joint-correctness",
+        "name": "Attachment and joint correctness",
+        "required": true,
+        "qualityCriteria": [
+          "Every visible child appendage, branch, limb, handle, connector, tube, cable, horn, wing, leg, or hinged part has an attachment contract with parent socket, localStart/localEnd, contact type, embed/overlap, and gap tolerance."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "child part root floats away from the parent",
+          "branch/limb/tube is centered in space instead of pivoting from its root",
+          "parent-child transform mixes world and local coordinates"
+        ]
+      },
+      {
+        "id": "surface-material-response",
+        "name": "Surface material response",
+        "required": true,
+        "qualityCriteria": [
+          "Albedo zones, roughness, normal/bump/displacement intent, cavity dirt, edge wear, and local overrides are specified where visible.",
+          "Important materials define independent albedo, roughness, height/normal, and AO responses instead of reusing one texture for unrelated PBR channels.",
+          "Surface response is decomposed into macro, meso, and micro frequency bands with scale and amplitude tied to object scale."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "surface looks like flat plastic",
+          "local material variation is missing or not tied to image evidence"
+        ]
+      },
+      {
+        "id": "reference-lookdev",
+        "name": "Reference color, material, and lighting response",
+        "required": true,
+        "qualityCriteria": [
+          "Material-pass names the reference-derived albedo palette, roughness variation, tactile normal/bump/displacement response, and local masks.",
+          "When a source image is available, run reference PBR extraction and require confidence >= 0.7 before treating maps as implementation-ready.",
+          "Lighting-pass names key/fill/rim or environment light, exposure, tone mapping, background, and contact shadow behavior.",
+          "Neutral, grazing-angle, and reference-matched renders prove that surface relief survives relighting and is not painted into albedo."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "model has acceptable shape but reads as flat shaded or plastic",
+          "colors are a generic average instead of reference-observed local color zones",
+          "lighting is evenly ambient and cannot reproduce the source value range"
+        ]
+      }
+    ],
+    "visualDeltaChecks": [
+      "silhouette and negative-space delta",
+      "component hierarchy depth delta",
+      "repetition density and distribution delta",
+      "material albedo/roughness/normal response delta",
+      "local feature placement and scale delta"
+    ],
+    "antiShallowSpecRules": [
+      "Do not proceed to code if qualityContract.qualityBar is unassessed.",
+      "Do not proceed to code if the spec only contains a root component for a moderate or complex object.",
+      "Do not proceed to code if required featureGroups are not represented by componentTree, materials, or repetitionSystems.",
+      "Do not proceed to code if visible local features are described only in prose and not attached to components/materials/evidenceRefs.",
+      "Do not proceed past structural-pass if attached child parts lack attachment.parentSocket, localStart, localEnd, embedDepth/overlap, and gapTolerance.",
+      "Do not pass material look-dev when albedo is reused as roughness, height, normal, or AO.",
+      "Do not pass material look-dev without macro, meso, and micro surface frequency bands for close-up materials.",
+      "Do not pass reference-fidelity material look-dev from a source image without usable referencePbr maps or an explicit documented limitation.",
+      "Do not patch a spec with extracted PBR maps when extraction confidence is below the target threshold unless the user explicitly accepts lower fidelity.",
+      "Do not place adjacent separate-geometry parts below 0.02 world-unit seam overlap (source: grimoire/build/geometry_patterns.md).",
+      "Do not satisfy raised or recessed relief, fasteners, or grip structure with a map alone when the feature affects form; use geometry or displacement (source: grimoire/build/geometry_patterns.md)."
+    ]
+  },
+  "authoringInstruction": "Fill observed object class, complexity reasoning, featureGroups, visualDeltaChecks, and unknowns before generating or implementing ObjectSculptSpec.",
+  "localSpecSearch": {
+    "collection": "core_3d",
+    "query": "Shield Emitter",
+    "index": {
+      "status": "hit",
+      "reason": "current",
+      "fingerprint": "6857e5ab528b42ac12f4f411f862610a0bffce8e47aee3610a7603c318072fe8"
+    },
+    "matches": []
+  }
+}
